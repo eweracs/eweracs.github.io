@@ -7,289 +7,345 @@
 <meta name="generator" content="rednotes">
 <title>rednotes</title>
 <style>:root {
-  --bg: #f4f4f1; --panel: #ffffff; --panel2: #fafaf8; --line: #e2e2dc; --line2: #ececE7;
-  --ink: #18181b; --ink2: #3f3f46; --muted: #5f5f66; --faint: #6b6b73;
-  --seg: #ebebe6; --chip: #efefeb; --sel: #eaf0fd; --blue: #1d4ed8; --prev: #0d9488;
+  --bg: #ffffff; --soft: #f7f7f5; --soft2: #efefec; --line: #e4e4df; --line2: #eeeeea;
+  --ink: #141416; --ink2: #38383e; --muted: #67676e; --faint: #8a8a90;
+  --red: #dc2626; --blue: #1d4ed8; --prev: #0d9488;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2367676e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-feature-settings: var(--sans-features); font-size: 14px; line-height: 1.45; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-feature-settings: var(--sans-features); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 button, select, textarea, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--blue); }
-a:hover { color: #163a9e; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; }
 .mono { font-family: var(--mono); font-feature-settings: var(--mono-features); }
 .muted { color: var(--muted); }
-.small { font-size: 12px; }
-.xs { font-size: 11px; }
+.small { font-size: 15px; }
+.xs { font-size: 14px; }
 .spacer { flex: 1 1 24px; }
 .hidden { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 
-/* header */
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
-.top .left { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-feature-settings: var(--mono-features); font-weight: 600; font-size: 15px; letter-spacing: -0.02em; }
-button.brand { border: 0; background: transparent; padding: 0; color: inherit; cursor: pointer; }
-.brand .mark { display: inline-flex; }
-.btn:disabled { opacity: .6; cursor: default; }
+/* ------------------------------------------------------------ header */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px 24px; padding: 16px 32px; border-bottom: 1px solid var(--line); }
+.top .title { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+.top .tabs { grid-column: 2; }
+.top .send { grid-column: 3; justify-self: end; }
+.brand { display: inline-flex; align-items: center; padding: 6px; margin-left: -6px; border: 0; border-radius: 10px; background: transparent; color: inherit; }
+button.brand:hover { background: var(--soft2); }
+.brand .mark, .brand svg { display: block; width: 28px; height: 28px; }
+.title h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+.stylepick { position: relative; display: inline-flex; align-items: center; margin-left: -8px; padding: 2px 32px 2px 8px; border-radius: 10px; background: var(--chev) no-repeat right 10px center / 14px 9px; font-size: 28px; line-height: 1.15; letter-spacing: -0.015em; color: var(--ink2); cursor: pointer; }
+.stylepick:hover { background-color: var(--soft2); }
+.stylepick:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.stylepick select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.proofname { font-size: 15px; color: var(--muted); white-space: nowrap; }
+.tabs { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--soft2); }
+.tab { min-height: 40px; padding: 0 22px; border: 0; border-radius: 999px; background: transparent; font-size: 16px; font-weight: 500; color: var(--ink2); }
+.tab:hover { color: var(--ink); }
+.tab[aria-current="page"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+@media (max-width: 980px) {
+  .top { display: flex; flex-wrap: wrap; padding: 14px 20px; }
+  .top .title { flex: 1 1 100%; }
+  .top .send { margin-left: auto; }
+}
 
-/* website: open a proof */
-.landing { max-width: 520px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 24px; }
-.dropzone { display: flex; align-items: center; justify-content: center; min-height: 180px; border: 1.5px dashed #c9c9c3; border-radius: 14px; background: var(--panel); }
-body.dragging .dropzone { border-color: #dc2626; background: #fef2f2; }
-.landing-msg { margin: 0; color: #b91c1c; font-size: 13px; }
-.recent { display: flex; flex-direction: column; gap: 6px; }
-.recent .cap { margin-bottom: 2px; }
-.recent-row { display: flex; align-items: center; gap: 6px; }
-.recent-open { flex: 1; display: flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-align: left; color: var(--ink); }
-.recent-open:hover { border-color: #c9c9c3; }
-.recent-open span { color: var(--muted); font-size: 13px; }
-.vsep { width: 1px; height: 28px; background: var(--line); }
-.family { display: flex; flex-direction: column; }
-.family b { font-weight: 600; font-size: 15px; }
-.family span { font-size: 12px; color: var(--muted); }
+/* ------------------------------------------------------------ buttons and fields */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 500; white-space: nowrap; }
+.btn:hover { background: var(--soft); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn.primary { border-color: var(--ink); background: var(--ink); color: #fff; }
+.btn.primary:hover { background: #2c2c31; }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--ink2); padding: 0 14px; }
+.btn.ghost:hover, .btn.ghost[aria-pressed="true"] { background: var(--soft2); color: var(--ink); }
+.btn.dashed { border-style: dashed; border-color: #c4c4be; }
+.btn.sm { min-height: 36px; padding: 0 14px; font-size: 15px; }
+.btn .count { min-width: 24px; padding: 0 7px; border-radius: 999px; background: rgba(255,255,255,.22); font-size: 14px; font-weight: 600; line-height: 24px; }
+.iconbtn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--ink2); font-size: 22px; }
+.iconbtn:hover, .iconbtn[aria-expanded="true"] { background: var(--soft2); color: var(--ink); }
+.iconbtn:disabled { opacity: .35; cursor: default; background: transparent; }
+.select { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 40px 0 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff var(--chev) no-repeat right 16px center / 12px 8px; font-size: 16px; font-weight: 500; color: var(--ink); cursor: pointer; }
+.select:hover { background-color: var(--soft); }
+.select.bare { min-height: 36px; padding: 0 30px 0 8px; border-color: transparent; background-color: transparent; background-position: right 10px center; font-weight: 600; }
+.select.bare:hover { background-color: rgba(0,0,0,.05); }
+.check { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-size: 16px; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.linkbtn { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 4px 2px; color: var(--muted); font-size: 14px; font-weight: 500; }
+.linkbtn:hover { color: var(--ink); }
+.linkbtn.strong { color: var(--ink2); }
+.linkbtn svg { width: 16px; height: 16px; }
+kbd { font-family: var(--sans); font-feature-settings: var(--sans-features); font-size: 13px; padding: 1px 6px; border-radius: 5px; border: 1px solid #c9c9c3; background: #fff; }
 
 /* segmented controls */
-.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--seg); border-radius: 8px; }
-.seg button { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 6px; padding: 0 10px; min-height: 32px; font-size: 13px; font-weight: 500; background: transparent; color: #55555c; }
-.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.14); }
-.seg button .n { font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 11px; color: var(--muted); }
-.seg.dark { background: var(--chip); }
-.seg.dark button { min-height: 34px; padding: 0 12px; color: var(--ink2); }
-.seg.dark button[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
-.seg.full button { flex: 1 1 auto; font-size: 12px; font-weight: 600; min-height: 34px; }
-.select { min-height: 34px; padding: 0 8px; border: 1px solid #d6d6d0; border-radius: 6px; background: #fff; font-size: 13px; font-weight: 500; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 999px; background: var(--soft2); }
+.seg button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 500; color: var(--ink2); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.seg button .n { font-size: 14px; color: var(--muted); font-feature-settings: "tnum"; }
+.seg.big button { min-height: 40px; padding: 0 18px; font-size: 16px; }
+.seg.full { display: flex; }
+.seg.full button { flex: 1 1 auto; padding: 0 10px; }
 
-/* nav */
-.modes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
-.tab { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border-radius: 8px; color: var(--ink2); text-decoration: none; font-weight: 500; border: 0; background: transparent; font-size: 14px; }
-.tab:hover { background: var(--chip); color: var(--ink2); }
-.tab.on { background: var(--ink); color: #fff; }
-.badge { font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 12px; padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--ink2); }
-.tab.on .badge { background: #3a3a40; color: #fff; }
-.comparebox { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 10px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
-.comparebox input { width: 16px; height: 16px; margin: 0; accent-color: var(--prev); }
-.modes .select, .subbar .select { min-height: 34px; }
+/* ------------------------------------------------------------ toolbar */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 32px 4px; }
+.tgroup { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pager { display: inline-flex; align-items: center; gap: 2px; font-size: 15px; color: var(--muted); font-feature-settings: "tnum"; }
+.sizer { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); cursor: pointer; }
+.sizer .a { line-height: 1; font-weight: 500; }
+.sizer .a.small { font-size: 14px; }
+.sizer .a.big { font-size: 24px; }
+.sizer input { width: 150px; margin: 0; accent-color: var(--ink); }
 
-/* toolbars */
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 10px 24px; background: var(--panel2); border-bottom: 1px solid var(--line); }
-.toolbar .lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
-.field { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
-.check { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 13px; }
-.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
-.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #d6d6d0; background: #fff; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; }
-.btn:hover { background: var(--chip); color: var(--ink); }
-.btn.primary { border: 0; background: var(--ink); color: #fff; }
-.btn.primary:hover { background: #2f2f35; color: #fff; }
-.btn.dashed { border-style: dashed; border-color: #b9b9b2; font-weight: 500; }
-.btn.sm { min-height: 32px; padding: 0 10px; font-size: 12px; }
-.pager { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+/* compare and the view options: one group, wide enough for Compare while it's on */
+.tend { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.tend.withcmp { min-width: min(100%, 520px); }
+.tend .menuwrap { margin-left: auto; }
 
-/* layout */
+/* compare */
+.cmp { display: inline-flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: 4px; min-height: 48px; padding: 4px 6px 4px 4px; border-radius: 999px; transition: background .15s; }
+.cmp.on { background: #e6f5f2; }
+.switch { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 4px 0 6px; border: 0; background: transparent; font-size: 16px; font-weight: 500; color: var(--ink2); }
+.switch .track { position: relative; width: 42px; height: 26px; border-radius: 999px; background: #d3d3ce; transition: background .15s; }
+.switch .knob { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s; }
+.switch[aria-checked="true"] .track { background: var(--prev); }
+.switch[aria-checked="true"] .knob { transform: translateX(16px); }
+.basename { font-size: 16px; font-weight: 600; padding-right: 8px; }
+.cmp .swatch { width: 16px; height: 16px; margin: 0 6px 0 2px; border-radius: 4px; background: var(--prev); opacity: .5; }
+.cmp .btn.dashed, .subbar .btn.dashed { min-height: 36px; padding: 0 12px; font-size: 15px; background: rgba(255,255,255,.7); }
+.cmp .seg { background: rgba(255,255,255,.6); }
+
+/* view options */
+.menuwrap { position: relative; }
+.menu { position: absolute; z-index: 30; right: 0; top: calc(100% + 8px); width: 320px; display: flex; flex-direction: column; gap: 4px; padding: 12px 18px 14px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 16px 48px rgba(20,20,22,.14); }
+.menu hr { width: 100%; margin: 8px 0; border: 0; border-top: 1px solid var(--line2); }
+.menu .seg { margin: 4px 0; }
+
+/* ------------------------------------------------------------ layout */
 .body { display: flex; flex-wrap: wrap; flex: 1; align-items: stretch; }
-.main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; background: var(--panel); }
-.side { flex: 1 1 300px; max-width: 100%; background: var(--panel2); border-left: 1px solid var(--line); padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 20px; }
-.side.wide { flex-basis: 380px; background: var(--panel); }
-.list { flex: 1 1 290px; max-width: 100%; align-self: flex-start; background: var(--panel); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+.main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; background: #fff; }
+.margin { flex: 1 1 340px; max-width: 440px; display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 48px; border-left: 1px solid var(--line); background: var(--soft); }
+@media (max-width: 940px) { .margin { max-width: none; border-left: 0; border-top: 1px solid var(--line); } }
+.side { flex: 1 1 320px; max-width: 100%; display: flex; flex-direction: column; gap: 22px; padding: 22px 24px 32px; border-left: 1px solid var(--line); background: var(--soft); }
+.side.wide { flex-basis: 400px; }
+.list { flex: 1 1 300px; max-width: 100%; align-self: flex-start; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 /* sticky only while list, stage and side panel sit side by side; stacked, it would cover the panel */
 @media (min-width: 1180px) { .list { position: sticky; top: 0; } }
-.list .rows { max-height: calc(100vh - 210px); min-height: 240px; overflow-y: auto; }
-.list .head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 14px 16px 10px; border-bottom: 1px solid var(--line2); }
-.list .foot { margin-top: auto; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line2); }
-h1, h2, h3 { margin: 0; }
-h2.h { font-size: 13px; font-weight: 600; }
-h3.cap, h2.cap { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-section.blk { display: flex; flex-direction: column; gap: 8px; }
+.list .rows { max-height: calc(100vh - 220px); min-height: 240px; overflow-y: auto; }
+.list .head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line2); }
+.list .foot { margin-top: auto; padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line2); }
+h2.h { font-size: 16px; font-weight: 600; }
+h3.cap, h2.cap { font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+section.blk { display: flex; flex-direction: column; gap: 10px; }
 
-/* text field */
-.textfield { padding: 16px 28px 0; display: flex; flex-direction: column; gap: 6px; }
-.textfield label { font-size: 12px; font-weight: 600; color: var(--ink2); }
-.textfield textarea { resize: vertical; width: 100%; padding: 8px 12px; border: 1px solid #d6d6d0; border-radius: 8px; font-size: 16px; line-height: 1.35; }
-.lines { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 18px 28px 20px; overflow-x: auto; }
-.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 28px 16px; border-top: 1px solid var(--line2); background: var(--panel2); font-size: 12px; color: var(--ink2); }
-.dot { display: inline-block; width: 12px; height: 12px; border-radius: 999px; }
-.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+/* ------------------------------------------------------------ the proof */
+.textfield { padding: 16px 32px 0; }
+.textfield textarea { display: block; width: 100%; resize: vertical; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); font-size: 20px; line-height: 1.4; }
+.textfield textarea:focus { outline: none; background: #fff; border-color: var(--ink); }
+.stagewrap { position: relative; flex: 1; display: flex; flex-direction: column; }
+.lines { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px 32px 56px; overflow-x: auto; }
 
 /* glyph runs */
 .run { position: relative; flex: 0 0 auto; align-self: flex-start; }
 .run svg { position: absolute; left: 0; overflow: visible; }
-.gapbtn { position: absolute; padding: 0; border: 0; border-radius: 5px; background: transparent; }
-.gapbtn:hover { background: rgba(24,24,27,.10); }
-.gapbtn[aria-pressed="true"] { background: rgba(29,78,216,.16); box-shadow: inset 0 0 0 1.5px var(--blue); }
-.pin { position: absolute; transform: translate(-50%, -55%); min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; border: 2px solid #fff; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; pointer-events: none; white-space: nowrap; }
-.lab { position: absolute; transform: translateX(-50%); font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 11px; font-weight: 600; line-height: 1; padding: 3px 5px; border-radius: 4px; pointer-events: none; white-space: nowrap; border: 1px solid transparent; }
+/* where to click: a red proofreader's caret between letters, a soft wash on a letter */
+.gapbtn, .glyphbtn { position: absolute; padding: 0; border: 0; border-radius: 6px; background: transparent; }
+.gapbtn::after { content: ""; position: absolute; left: 50%; top: 4%; bottom: 4%; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--red); opacity: 0; transition: opacity .12s; }
+.gapbtn:hover::after { opacity: .5; }
+.gapbtn[aria-pressed="true"]::after { opacity: 1; width: 3px; margin-left: -1.5px; }
+.gapbtn:hover { background: rgba(220,38,38,.05); }
+.gapbtn[aria-pressed="true"] { background: rgba(220,38,38,.08); }
+.glyphbtn:hover { background: rgba(220,38,38,.045); }
+.glyphbtn[aria-pressed="true"] { background: rgba(220,38,38,.06); box-shadow: inset 0 0 0 2px var(--red); }
+.pin { position: absolute; transform: translate(-50%, -60%); min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; border: 2px solid #fff; color: #fff; font-size: 13px; font-weight: 700; line-height: 22px; text-align: center; pointer-events: none; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.pin.glyph { border-radius: 8px; }
+.lab { position: absolute; transform: translateX(-50%); font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 13px; font-weight: 600; line-height: 1; padding: 4px 6px; border-radius: 6px; pointer-events: none; white-space: nowrap; border: 1px solid transparent; }
 .lab.dashed { border-style: dashed; background: #fff; }
-.lab.strong { font-size: 12px; padding: 4px 6px; }
+.lab.strong { font-size: 14px; padding: 5px 7px; }
 .lab.fadeable { transition: opacity .18s ease; }
 .lab.fadeable.out { opacity: 0; }
-.stack { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; padding: 6px 0 10px; }
-.stacklab { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.emptystate { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px dashed #d6d6d0; border-radius: 10px; font-size: 13px; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; padding: 6px 0 12px; }
+.stacklab { font-size: 14px; font-weight: 600; color: var(--muted); }
+
+/* ------------------------------------------------------------ the note box */
+.pop { position: absolute; z-index: 20; left: 32px; top: 0; width: 440px; max-width: calc(100% - 16px); display: flex; flex-direction: column; gap: 14px; padding: 14px 18px 18px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 20px 56px rgba(20,20,22,.16), 0 2px 8px rgba(20,20,22,.06); cursor: default; }
+.pop::before { content: ""; position: absolute; top: -9px; left: var(--arrow, 50%); width: 16px; height: 16px; margin-left: -8px; transform: rotate(45deg); border-left: 1px solid var(--line); border-top: 1px solid var(--line); background: #fff; }
+.pop.wide { width: 480px; }
+.pop.sheet { position: fixed; left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 86vh; overflow-y: auto; border-radius: 22px 22px 0 0; padding-bottom: 24px; }
+.pop.sheet::before { display: none; }
+.pophead { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-right: -8px; }
+.pophead .run { align-self: center; }
+.glyphname { font-size: 18px; font-weight: 600; }
+.popthread { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+textarea.note { display: block; width: 100%; min-height: 100px; resize: vertical; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; font-size: 17px; line-height: 1.45; }
+textarea.note:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(20,20,22,.07); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.typechip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500; color: var(--ink2); }
+.typechip:hover { border-color: #cfcfc9; }
+.typechip .dot { width: 10px; height: 10px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 999px; }
+.nudge { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: var(--soft); font-size: 15px; color: var(--muted); }
+.nudge .seg { flex: 1 1 100%; display: flex; background: var(--soft2); }
+.nudge .seg button { flex: 1 1 0; }
+.stepper { display: inline-flex; align-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.stepper button { width: 44px; min-height: 40px; border: 0; background: #fff; font-size: 19px; color: var(--ink2); }
+.stepper button:hover { background: var(--soft2); }
+.stepper input { width: 64px; min-height: 40px; padding: 0 4px; border: 0; border-left: 1px solid var(--line2); border-right: 1px solid var(--line2); text-align: center; font-size: 16px; font-weight: 600; font-feature-settings: "tnum"; background: #fff; }
+.stepper input:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.popfoot { display: flex; justify-content: flex-end; gap: 8px; }
+.pad { position: relative; min-width: 0; border: 1px solid var(--line2); border-radius: 14px; background: #fcfcfb; overflow: hidden; }
+.pad .unmark { position: absolute; right: 12px; bottom: 8px; }
+.changebtn { border: 0; border-radius: 999px; padding: 3px 11px; font-size: 14px; font-weight: 600; color: #7a4b00; background: #fdf0d3; }
+
+/* ------------------------------------------------------------ notes */
+.mhead { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.mhead .count { min-width: 28px; padding: 0 9px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; line-height: 26px; text-align: center; }
+.hint { margin: 4px 0 0; max-width: 17em; font-size: 20px; line-height: 1.4; color: var(--muted); }
+.ncard { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: 18px; background: #fff; cursor: pointer; transition: border-color .12s, box-shadow .12s; }
+.ncard:hover { border-color: #cdcdc7; }
+.ncard.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.ncard.compact { gap: 6px; padding: 10px 14px 6px; border-color: transparent; border-radius: 14px; background: var(--soft); cursor: default; }
+.ncard.res .ntext, .ncard.res .reply { color: var(--muted); }
+.ncard.res .num { opacity: .5; }
+.ncard.fresh { animation: fresh 1.8s ease-out; }
+@keyframes fresh { 0% { box-shadow: 0 0 0 5px rgba(220,38,38,.3); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
+.nhead { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+.num { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 700; }
+.ntype { font-size: 15px; font-weight: 600; }
+.npic { display: inline-flex; align-items: center; height: 36px; }
+.npic .run { align-self: center; }
+.ntext { margin: 0; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+.nsug { font-size: 15px; font-weight: 500; color: var(--blue); }
+.reply { display: flex; flex-direction: column; gap: 1px; padding: 6px 12px; border-left: 3px solid var(--line); font-size: 16px; color: var(--ink2); }
+.reply b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.nfoot { display: flex; align-items: center; gap: 14px; min-height: 32px; font-size: 14px; color: var(--muted); }
+.foldbtn { align-self: flex-start; margin-top: 2px; font-size: 15px; }
+.tchip { font-size: 13px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+.tchip.since { color: #115e59; background: #dff5f1; }
+.tchip.resolved { color: #166534; background: #e7f6ec; }
+.thread { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+.empty { margin: 0; font-size: 16px; color: var(--muted); }
+
+/* ------------------------------------------------------------ changes */
+.subbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 32px; border-bottom: 1px solid var(--line); }
+.subbar .l, .subbar .r { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.since { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; color: var(--muted); }
+.since b { color: var(--ink); font-weight: 600; }
+.changes .toolbar { padding-bottom: 14px; border-bottom: 1px solid var(--line2); }
+.field { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 32px 16px; font-size: 15px; color: var(--ink2); }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.emptystate { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px dashed #d6d6d0; border-radius: 14px; font-size: 16px; color: var(--muted); }
 .emptystate b { color: var(--ink); font-weight: 600; }
-.iconbtn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
-.iconbtn:hover { background: var(--chip); color: var(--ink); }
-
-/* inspector */
 .pairhead { display: flex; align-items: center; gap: 14px; }
-.pairpic { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline; column-gap: 14px; padding-top: 6px; }
-.pairpic .run { align-self: baseline; font-size: 0; line-height: 0; }
-.pairpic .strut { display: inline-block; width: 0; vertical-align: baseline; }
-.pairpic .grp { min-width: 0; overflow: clip; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 13px; color: var(--muted); }
-.pairpic .grp.l { text-align: right; }
-.pairpic .iconbtn { position: absolute; top: -6px; right: -10px; }
-.pairhead h2 { font-size: 17px; font-weight: 600; }
-.cells { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; }
-.cell { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px; border-bottom: 1px solid var(--line2); }
-.cell:last-child { border-bottom: 0; background: #f7f7f4; }
-.cell .op { width: 14px; font-family: var(--mono); font-feature-settings: var(--mono-features); color: var(--faint); }
-.cell .what { flex: 1; display: flex; flex-direction: column; font-size: 13px; }
-.cell .what small { font-size: 11px; color: var(--muted); }
-.cell .val { font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 15px; }
-.cell .was { font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 12px; color: var(--muted); text-decoration: line-through; }
-.sug { font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 999px; border: 1px dashed var(--blue); color: var(--blue); white-space: nowrap; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 12px; font-weight: 500; }
+.pairhead h2 { font-size: 20px; font-weight: 600; }
+.sug { font-size: 14px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--blue); color: var(--blue); white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
 .chip .dot { width: 8px; height: 8px; }
-.typechip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid #d6d6d0; background: #fff; color: var(--ink2); font-size: 12px; font-weight: 600; }
-.typechip .dot { width: 8px; height: 8px; }
-.box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
-.stepper { display: inline-flex; align-items: center; border: 1px solid #d6d6d0; border-radius: 8px; overflow: hidden; background: #fff; }
-.stepper button { width: 40px; min-height: 36px; border: 0; background: #fff; font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 15px; }
-.stepper button:hover { background: var(--chip); }
-.stepper input { width: 64px; min-height: 36px; padding: 0 4px; border: 0; border-left: 1px solid #e6e6e0; border-right: 1px solid #e6e6e0; text-align: center; font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 14px; font-weight: 600; background: #fff; }
-.stepper input:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-textarea.note { resize: vertical; min-height: 64px; padding: 8px 10px; border: 1px solid #d6d6d0; border-radius: 6px; font-size: 13px; line-height: 1.4; width: 100%; }
-.thread { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
-.thread .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-.thread p { margin: 0; font-size: 13px; }
-.num { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; color: #fff; font-size: 11px; font-weight: 700; }
-.tchip { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
-.reply { margin-left: 10px; padding-left: 10px; border-left: 2px solid var(--line); font-size: 12px; color: var(--ink2); }
-.reply b { font-weight: 600; }
-.linkbtn { border: 0; background: none; padding: 0; color: var(--muted); font-size: 11px; text-decoration: underline; }
-
-/* lists of pairs */
+.box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .rows { display: flex; flex-direction: column; }
-.prow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 16px; border: 0; border-bottom: 1px solid var(--line2); background: #fff; text-align: left; }
-.prow:hover { filter: brightness(.975); }
-.prow[aria-pressed="true"] { background: var(--sel); }
+.prow { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 18px; border: 0; border-bottom: 1px solid var(--line2); background: #fff; text-align: left; }
+.prow:hover { background: var(--soft); }
+.prow[aria-pressed="true"] { background: #fdf0f0; box-shadow: inset 3px 0 0 var(--red); }
 .prow .g { flex: 0 0 auto; min-width: 54px; }
 .prow .t { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 2px; }
-.prow .t b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.prow .t span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prow .t b { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prow .t span { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; }
-.tag { font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 4px; color: var(--ink2); background: var(--chip); }
+.tag { font-size: 13px; font-weight: 600; padding: 1px 7px; border-radius: 5px; color: var(--ink2); background: var(--soft2); }
 .tag.kon { color: #9a3412; background: #fff1e3; }
 .tag.warn { color: #8a4b00; background: #fff1d6; }
-.pill { flex: 0 0 auto; font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
-.more { margin: 10px 16px; }
-
-/* changes */
-.subbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 8px 24px; background: var(--panel2); border-bottom: 1px solid var(--line); }
-.subbar.on { background: #effaf8; border-bottom-color: #cdebe6; }
-.subbar .opts { display: contents; }
-.subbar .opts:disabled > * { opacity: .4; }
-.subbar .opts:disabled * { cursor: default; }
-.subbar .seg button { gap: 4px; padding: 0 6px; min-height: 28px; font-size: 12.5px; }
-.subbar .check { font-size: 12.5px; gap: 6px; }
-.subbar .btn { min-height: 34px; font-size: 12.5px; }
-.subbar .l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
-.stagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding: 18px 28px 14px; }
-.stagehead .k { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.stagehead h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.pill { flex: 0 0 auto; font-size: 15px; font-weight: 600; padding: 3px 10px; border-radius: 999px; font-feature-settings: "tnum"; }
+.pill.delta { color: #7a4b00; background: #fdf0d3; }
+.more { margin: 12px 18px; }
+.stagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding: 22px 32px 16px; }
+.stagehead .k { font-size: 14px; font-weight: 600; color: var(--muted); }
+.stagehead h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
 .stagehead h1 span { font-weight: 400; color: var(--muted); }
-.ctxbtn { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #d6d6d0; background: #fff; display: inline-flex; align-items: center; }
+.ctxbtn { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; display: inline-flex; align-items: center; }
 /* runs default to the top (proof lines); centre them inside boxes */
 .ctxbtn .run, .btn .run, .gchip .run, .gcard .pic .run { align-self: center; }
 .ctxbtn[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.stage { flex: 1; min-height: 360px; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 24px 28px 36px; overflow-x: auto; border-top: 1px solid var(--line2); }
-.formula { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; padding: 16px 20px 20px; border-top: 1px solid var(--line2); background: var(--panel2); }
-.fcell { display: flex; flex-direction: column; gap: 2px; min-width: 150px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.stage { flex: 1; min-height: 360px; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 24px 32px 36px; overflow-x: auto; border-top: 1px solid var(--line2); }
+.formula { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; padding: 18px 24px 22px; border-top: 1px solid var(--line2); background: var(--soft); }
+.fcell { display: flex; flex-direction: column; gap: 2px; min-width: 170px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
 .fcell.strong { border-color: var(--ink); }
-.fop { padding: 0 10px; font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 18px; color: var(--faint); }
+.fop { padding: 0 10px; font-size: 20px; color: var(--faint); }
 .gchips { display: flex; flex-wrap: wrap; gap: 4px; }
-.gchip { min-width: 30px; height: 32px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; border: 1.5px solid #dcdcd6; background: #fff; }
+.gchip { min-width: 34px; height: 36px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1.5px solid #dcdcd6; background: #fff; }
 .gchip.key { border-color: var(--ink); }
 .gchip.exc { border-color: #e8a463; background: #fff4e6; }
-.warnbox { display: flex; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #fff4e6; border: 1px solid #f0c595; font-size: 12px; color: #431407; }
-kbd { font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 12px; padding: 1px 6px; border-radius: 4px; border: 1px solid #c9c9c3; }
-
-/* glyph cards */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.gcard { display: flex; flex-direction: column; gap: 8px; padding: 0 0 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; text-align: left; overflow: hidden; }
+button.gchip { cursor: pointer; }
+.warnbox { display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #fff4e6; border: 1px solid #f0c595; font-size: 15px; color: #431407; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.gcard { display: flex; flex-direction: column; gap: 8px; padding: 0 0 14px; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; text-align: left; overflow: hidden; }
 .gcard[aria-pressed="true"] { border-color: var(--ink); }
-.gcard .pic { height: 150px; display: flex; align-items: center; justify-content: center; background: #fbfbf9; border-bottom: 1px solid var(--line2); }
-.gcard .nm { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 14px; }
-.gcard .rows2 { display: flex; flex-direction: column; gap: 4px; padding: 0 14px; font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 12px; }
+.gcard .pic { height: 160px; display: flex; align-items: center; justify-content: center; background: #fbfbf9; border-bottom: 1px solid var(--line2); }
+.gcard .nm { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 16px; }
+.gcard .rows2 { display: flex; flex-direction: column; gap: 4px; padding: 0 16px; font-size: 14px; font-feature-settings: "tnum"; }
 .gcard .rows2 > span { display: flex; align-items: center; gap: 8px; }
-.gcard .rows2 .k { width: 42px; font-family: var(--sans); font-feature-settings: var(--sans-features); font-weight: 500; color: var(--muted); }
-.strbox { padding: 6px 12px 4px; border-radius: 10px; border: 1px solid var(--line2); overflow-x: auto; }
+.gcard .rows2 .k { width: 46px; font-weight: 500; color: var(--muted); }
+.strbox { padding: 6px 12px 4px; border-radius: 12px; border: 1px solid var(--line2); background: #fff; overflow-x: auto; }
 
-/* shapes */
-.glyphbtn { position: absolute; padding: 0; border: 0; border-radius: 5px; background: transparent; }
-.glyphbtn:hover { background: rgba(24,24,27,.05); }
-.glyphbtn[aria-pressed="true"] { background: rgba(220,38,38,.07); box-shadow: inset 0 0 0 1.5px #dc2626; }
-.pin.glyph { border-radius: 6px; }
+/* glyph drawings */
 .glyphsvg { display: block; width: 100%; overflow: hidden; }
-.glyphsvg.small { height: 240px; }
-.glyphsvg.big { height: clamp(260px, calc(100vh - 430px), 640px); }
+.glyphsvg.small { height: 260px; }
+.glyphsvg.big { height: clamp(260px, calc(100vh - 440px), 640px); }
 .glyphsvg.mini { width: 118px; height: 118px; }
-.glyphsvg.thumb { flex: 0 0 auto; width: 42px; height: 44px; }
+.glyphsvg.thumb { flex: 0 0 auto; width: 44px; height: 46px; }
 .glyphsvg.edit { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
-.glyphsvg .halo, .glyphsvg .pen { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.glyphsvg .halo { stroke-width: 16px; opacity: .45; }
+.glyphsvg .pen { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .glyphsvg .pen { stroke-width: 3px; }
 .glyphsvg.mini .pen { stroke-width: 2px; }
 .markpin { pointer-events: none; }
 .markpin text { font-family: var(--sans); font-feature-settings: var(--sans-features); font-size: 11px; font-weight: 700; }
-.pad { position: relative; min-width: 0; }
-.side .pad { border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; }
+.side .pad { background: #fff; }
 .glyphhead { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.glyphhead h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 17px; font-weight: 600; }
-.glyphhead .spacer { flex-basis: 0; }
-.changebtn, .pill.delta { color: #7a4b00; background: #fdf0d3; }
-.changebtn { border: 0; border-radius: 999px; padding: 2px 9px; font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 12px; font-weight: 600; }
+.glyphhead h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 20px; font-weight: 600; }
 .formfoot { display: flex; align-items: center; gap: 8px; }
-.tchip.since { color: #115e59; background: #dff5f1; }
-.list .head.kinds { padding: 10px 12px; }
-.list .kinds .seg button { padding: 0 8px; min-height: 28px; font-size: 12.5px; }
-.stage.shape { flex: 0 0 auto; min-height: 0; justify-content: flex-start; gap: 10px; padding: 16px 28px; }
+.list .head.kinds { padding: 12px 14px; }
+.stage.shape { flex: 0 0 auto; min-height: 0; justify-content: flex-start; gap: 12px; padding: 18px 32px; }
 .sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-.shapelegend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; color: var(--ink2); }
+.shapelegend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: var(--ink2); }
 .shapelegend .item { display: inline-flex; align-items: center; gap: 6px; }
-.shapectx { display: flex; flex-wrap: wrap; gap: 4px 36px; padding: 14px 28px 18px; border-top: 1px solid var(--line2); background: var(--panel2); overflow-x: auto; }
-.pill-btn { min-height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12px; }
+.shapectx { display: flex; flex-wrap: wrap; gap: 4px 36px; padding: 16px 32px 20px; border-top: 1px solid var(--line2); background: var(--soft); overflow-x: auto; }
+.pill-btn { min-height: 36px; padding: 0 14px; font-size: 15px; }
 .pill-btn[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-button.gchip { cursor: pointer; }
 .notefigs { display: flex; flex-wrap: wrap; gap: 12px; }
 .notefig { margin: 0; display: flex; flex-direction: column; gap: 4px; }
 
-/* notes */
-.ncard { display: flex; flex-wrap: wrap; gap: 14px 20px; padding: 16px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
-.ncard.res, .thread.res { background: var(--panel2); }
-.ncard.res .lft { opacity: .5; }
-.ncard.res .rgt p, .thread.res p { color: var(--muted); }
-.tchip.resolved { color: #166534; background: #e7f6ec; }
-.ncard .lft { flex: 0 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.ncard .rgt { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.ncard .rgt p { margin: 0; font-size: 14px; }
-.nmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-.nline { display: flex; align-items: center; gap: 10px; }
-.nline > span { flex: 0 0 64px; font-size: 11px; font-weight: 600; }
-pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
-.empty { margin: 0; font-size: 13px; color: var(--muted); }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+/* ------------------------------------------------------------ website: open a proof */
+.landing { max-width: 560px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px; }
+.landing .brand { gap: 10px; font-size: 22px; font-weight: 600; }
+.dropzone { display: flex; align-items: center; justify-content: center; min-height: 220px; border: 2px dashed #cfcfc9; border-radius: 22px; background: var(--soft); }
+body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
+.landing .btn.primary { min-height: 52px; padding: 0 28px; font-size: 18px; }
+.landing-msg { margin: 0; color: #b91c1c; font-size: 16px; }
+.recent { display: flex; flex-direction: column; gap: 8px; }
+.recent .cap { margin-bottom: 2px; }
+.recent-row { display: flex; align-items: center; gap: 6px; }
+.recent-open { flex: 1; display: flex; align-items: baseline; gap: 12px; min-height: 56px; padding: 0 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; text-align: left; color: var(--ink); font-size: 18px; }
+.recent-open:hover { border-color: #c9c9c3; }
+.recent-open span { color: var(--muted); font-size: 15px; }
+
+.toast { position: fixed; z-index: 50; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+
+@media (max-width: 760px) {
+  .toolbar, .subbar, .textfield { padding-left: 20px; padding-right: 20px; }
+  .lines { padding-left: 20px; padding-right: 20px; }
+  .title h1, .stylepick { font-size: 24px; }
+  .cmp { border-radius: 24px; }
+}
 
 @media print {
-  .top, .modes, .toolbar, .side, .btn, .linkbtn { display: none !important; }
+  .top, .toolbar, .subbar, .margin, .side, .btn, .linkbtn, .pop { display: none !important; }
   body, .app, .main { background: #fff; }
-  .ncard { break-inside: avoid; }
 }
 </style>
 <style>/* Website only (tools/build.py --site). The plug-in and standalone HTML proofs keep
@@ -1401,27 +1457,31 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
     var hasChanges = M.earlier(M.cur).length > 0;
 
     var S = {
-      view: 'proof', // proof | notes | pairs | glyphs | shapes (the last three only while comparing)
+      view: 'proof', // proof | pairs | glyphs | shapes (the last three make up Changes)
       mid: M.masters[0].id,
       compare: false,
       baseId: M.defaultBase ? M.defaultBase.id : (hasChanges ? M.earlier(M.cur).slice(-1)[0].id : null),
-      cmp: { view: 'overlay', measure: 'net', exag: false, deltas: true, highlight: true, showPrev: false, hold: false },
-      proof: { preset: 'kern', text: SD.PRESETS[0].text, size: 96, values: false, pins: true, applyAll: false,
+      cmp: { view: 'overlay', measure: 'net', exag: false, deltas: false, showPrev: false, hold: false },
+      proof: { preset: 'kern', text: SD.PRESETS[0].text, size: 112, values: false, pins: true, applyAll: false,
         sel: null, glyph: null, target: 'gap', type: null, sug: 0, preview: true, scope: 'group', draft: '', page: 0 },
+      // menu: the view options; editText: the text box is open; focus: put the cursor in the note box after the next render
+      ui: { menu: false, editText: false, showResolved: false, focus: false, fresh: null, changes: 'shapes' },
       notes: { filter: 'all', anchor: 'all', hideResolved: false },
-      pairs: { filter: 'all', keyOnly: true, hideComp: true, thr: 0, sel: null, ctx: 0, type: 'question', draft: '', limit: 300 },
+      pairs: { filter: 'all', keyOnly: true, hideComp: true, thr: 0, sel: null, ctx: 0, type: null, draft: '', limit: 300 },
       glyphs: { filter: 'all', showComp: false, sel: null, side: 'right', type: 'too-loose', sug: -6, preview: false, draft: '' },
       shapes: { filter: 'drawn', sel: null, zoom: false, limit: 150 },
       form: { glyph: null, mid: null, type: null, draft: '', mark: null } // the glyph note being written
     };
     var prefs = SD.storage.get('rednotes:prefs:' + M.proofId) || {};
+    // the text fits the width until the size is set by hand
+    S.proof.fit = !prefs.size;
     if (prefs.size) S.proof.size = prefs.size;
     if (prefs.mid && M.masters.some(function (m) { return m.id === prefs.mid; })) S.mid = prefs.mid;
     if (M.samples.length) { S.proof.preset = 'font:0'; S.proof.text = M.samples[0].text; }
     function savePrefs() { SD.storage.set('rednotes:prefs:' + M.proofId, { size: S.proof.size, mid: S.mid }); }
 
-    /** the snapshot we compare against, or null when not comparing */
-    function B() { return S.compare && S.baseId ? M.byId[S.baseId] : null; }
+    /** the snapshot we compare against, or null when not comparing; Changes always compares */
+    function B() { return (S.compare || comparisonOnly(S.view)) && S.baseId ? M.byId[S.baseId] : null; }
     function picked() { return S.baseId ? M.byId[S.baseId] : null; }
 
     // ------------------------------------------------------------------ dom helpers
@@ -1460,6 +1520,16 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
         sv('path', { d: d, fill: 'none', stroke: color || 'currentColor', 'stroke-width': 1.75, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     }
     var ICON_SEND = 'M21 3 3 10.5l7.5 2.5L13 20.5 21 3ZM10.5 13 15 8.5';
+    var ICON_EDIT = 'M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4';
+    var ICON_MORE = 'M5 12h.01M12 12h.01M19 12h.01';
+    var ICON_CLOSE = 'M6 6l12 12M18 6L6 18';
+    var ICON_CHECK = 'M5 12.5l4.5 4.5L19 7';
+    function bigIcon(d, color) {
+      var s = icon(d, color);
+      s.setAttribute('width', 20); s.setAttribute('height', 20);
+      if (d === ICON_MORE) s.firstChild.setAttribute('stroke-width', 3);
+      return s;
+    }
     function fmtDate(d) {
       if (!d) return '';
       var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
@@ -1663,24 +1733,47 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
     // the client knows the designer by name; the data keeps "designer"
     function authorName(author) { return author === 'designer' ? 'Sebastian' : 'Client'; }
     function who(a) { return a.local ? 'You' : authorName(a.author); }
-    function threadItem(a) {
-      var t = SD.TYPES[a.type] || SD.TYPES.question;
-      return h('article', { class: 'thread' + (a.status === 'resolved' ? ' res' : '') },
-        h('div', { class: 'meta' },
+    function threadItem(a) { return noteCard(a, true); }
+
+    /** what a note is about, drawn: the pair or the glyph */
+    function notePic(a) {
+      var an = a.anchor || {};
+      if (an.type === 'pair' && M.cur.has(an.l) && M.cur.has(an.r)) return pic([an.l, an.r], 30);
+      if ((an.type === 'glyph' || an.type === 'side') && M.cur.has(an.glyph)) return pic([an.glyph], 30);
+      return null;
+    }
+    function suggestText(v) { return v < 0 ? 'Tighter by ' + -v : 'Looser by ' + v; }
+    /** does this note belong to what is selected in the text? */
+    function isSelectedNote(a) {
+      var an = a.anchor || {}, P = S.proof;
+      if (P.sel && an.type === 'pair') return SD.noteHits(a, M.cur, P.sel.L, P.sel.R) > 0;
+      if (P.glyph && (an.type === 'glyph' || an.type === 'side')) return an.glyph === P.glyph;
+      return false;
+    }
+    /**
+     * A note as a card. In the margin (compact false) it shows what it is about and
+     * clicking it finds that place in the text; in the note box it is just the words.
+     */
+    function noteCard(a, compact) {
+      var t = typeOf(a), res = a.status === 'resolved';
+      var cls = 'ncard' + (res ? ' res' : '') + (compact ? ' compact' : '') + (!compact && isSelectedNote(a) ? ' on' : '') + (a.id === S.ui.fresh ? ' fresh' : '');
+      var text = a.text && a.text !== '(no comment)' ? a.text : null;
+      return h('article', { class: cls, onclick: compact ? null : function (e) { if (!e.target.closest('button')) focusNote(a); } },
+        h('div', { class: 'nhead' },
           h('span', { class: 'num', style: 'background:' + t.pin }, a.n),
-          h('span', { class: 'tchip', style: 'color:' + t.fg + ';background:' + t.bg }, t.label),
-          resolvedChip(a),
+          h('span', { class: 'ntype', style: 'color:' + t.fg }, a.type === 'change-note' ? 'From Sebastian' : t.label),
           sinceChip(a),
-          a.suggest ? h('span', { class: 'sug' }, 'suggests ' + SD.fmt(a.suggest)) : null,
           h('span', { class: 'spacer' }),
-          h('span', { class: 'xs muted' }, who(a) + ' · ' + fmtDate(a.date))),
-        h('p', null, a.text),
-        (a.replies || []).map(function (r) { return h('div', { class: 'reply' }, h('b', null, authorName(r.author) + ': '), r.text); }),
-        h('div', { class: 'meta' },
-          h('span', { class: 'xs muted' }, SD.scopeText(M, a)),
+          compact ? null : h('span', { class: 'npic' }, notePic(a))),
+        text ? h('p', { class: 'ntext' }, text) : null,
+        a.suggest ? h('span', { class: 'nsug' }, suggestText(a.suggest)) : null,
+        (a.replies || []).map(function (r) { return h('div', { class: 'reply' }, h('b', null, authorName(r.author)), r.text); }),
+        h('div', { class: 'nfoot' },
+          h('span', null, who(a) + ' · ' + fmtDate(a.date)),
           h('span', { class: 'spacer' }),
           a.local ? h('button', { type: 'button', class: 'linkbtn', onclick: function () { N.remove(a.id); render(); } }, 'Delete') : null,
-          a.type !== 'change-note' ? h('button', { type: 'button', class: 'linkbtn', onclick: function () { N.setStatus(a.id, a.status === 'resolved' ? 'open' : 'resolved'); render(); } }, a.status === 'resolved' ? 'Reopen' : 'Mark resolved') : null));
+          a.type !== 'change-note' ? h('button', { type: 'button', class: 'linkbtn' + (res ? '' : ' strong'), onclick: function () { N.setStatus(a.id, res ? 'open' : 'resolved'); render(); } },
+            res ? 'Reopen' : [bigIcon(ICON_CHECK), 'Resolve']) : null));
     }
     function resolvedChip(a) {
       return a.status === 'resolved' ? h('span', { class: 'tchip resolved' }, '\u2713 Resolved') : null;
@@ -1735,85 +1828,124 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
 
     // ------------------------------------------------------------------ chrome
 
+    /**
+     * One quiet line: the font and the style being looked at, the proof, the two
+     * views (only when there is something to compare) and Send notes.
+     */
     function Header() {
       var cur = M.cur;
-      var masterCtl = M.masters.length <= 4
-        ? seg(M.masters.map(function (m) { return [m.id, m.name]; }), S.mid, function (id) { S.mid = id; savePrefs(); render(); }, 'dark')
-        : h('select', { class: 'select', 'aria-label': 'Master', value: S.mid, onchange: function (e) { S.mid = e.target.value; savePrefs(); render(); } },
-          M.masters.map(function (m) { return h('option', { value: m.id }, m.name); }));
+      var style = M.masters.length > 1
+        ? h('label', { class: 'stylepick' },
+          h('span', { class: 'sr' }, 'Style'),
+          h('span', { 'aria-hidden': 'true' }, M.masterName(S.mid)),
+          h('select', { value: S.mid, onchange: function (e) { S.mid = e.target.value; savePrefs(); render(); } },
+            M.masters.map(function (m) { return h('option', { value: m.id }, m.name); })))
+        : h('span', { class: 'stylepick' }, M.masters[0].name);
       return h('header', { class: 'top' },
-        h('div', { class: 'left' },
+        h('div', { class: 'title' },
           brandMark(),
-          h('span', { class: 'vsep', 'aria-hidden': 'true' }),
-          h('div', { class: 'family' }, h('b', null, M.family), h('span', null, cur.label + ' · ' + fmtDate(cur.date) + ' · ' + M.upm + ' UPM')),
-          masterCtl),
+          h('h1', null, M.family),
+          style,
+          h('span', { class: 'proofname' }, cur.label + ' · ' + fmtDate(cur.date))),
+        hasChanges ? Tabs() : null,
         sendButton());
     }
 
-    function Nav() {
-      function tab(label, view, badge) {
-        var on = view === 'proof' ? S.view !== 'notes' : S.view === view;
-        return h('button', { type: 'button', class: 'tab' + (on ? ' on' : ''), 'aria-current': on ? 'page' : null, onclick: function () { go(view); } },
-          label, badge != null ? h('span', { class: 'badge' }, badge) : null);
+    function Tabs() {
+      var inChanges = comparisonOnly(S.view);
+      function tab(label, on, onclick) {
+        return h('button', { type: 'button', class: 'tab', 'aria-current': on ? 'page' : null, onclick: onclick }, label);
       }
-      return h('nav', { class: 'modes', 'aria-label': 'Modes' },
-        tab('Proof', 'proof'),
-        tab('Notes', 'notes', N.all().length));
+      return h('nav', { class: 'tabs', 'aria-label': 'Views' },
+        tab('Proof', !inChanges, function () { go('proof'); }),
+        tab('Changes', inChanges, function () { go(S.ui.changes); }));
     }
 
     function setCompare(on) {
       S.compare = on;
       S.cmp.hold = false;
-      if (!on && comparisonOnly(S.view)) S.view = 'proof';
       render();
     }
 
-    /**
-     * The compare line sits under Proof (it has no effect on Notes). The
-     * checkbox and version picker are always usable; the options after them
-     * only work while Compare is ticked.
-     */
-    function CompareRow() {
-      if (!hasChanges || S.view === 'notes') return null;
-      var on = !!B(), base = picked(), C = S.cmp, cur = M.cur;
-      var earlier = M.earlier(cur);
-      // comparing every outline takes a moment, so they are only counted while comparing
-      var showItems = [['proof', 'Text'], ['pairs', 'Pairs', pairsDiff().length, 'Changed pairs'], ['glyphs', 'Respaced', glyphsDiff().length, 'Respaced glyphs'],
-        ['shapes', 'Shapes', on ? shapesDiff().filter(function (r) { return !r.added && !r.removed; }).length : null, 'Changed shapes']];
-      var switchable = S.view === 'proof' || S.view === 'pairs' || S.view === 'shapes';
-      var measures = [['net', 'Net'], ['kern', 'Kerning'], ['space', 'Spacing']];
-      if (S.view === 'proof') measures.push(['shape', 'Outlines', null, 'Only what was redrawn: the text holds still']);
-      var showing = on && (C.showPrev || C.hold);
-      return h('div', { class: 'subbar' + (on ? ' on' : ''), role: 'region', 'aria-label': 'Compare' },
-        h('div', { class: 'l' },
-          h('label', { class: 'comparebox' },
-            h('input', { type: 'checkbox', checked: on, onchange: function (e) { setCompare(e.target.checked); } }),
-            'Compare'),
-          h('select', { class: 'select', 'aria-label': 'Compare with', value: S.baseId,
+    /** Compare with an earlier proof: a switch, and which proof when there is a choice */
+    function CompareSwitch() {
+      var on = !!B(), base = picked(), earlier = M.earlier(M.cur), C = S.cmp;
+      return h('div', { class: 'cmp' + (on ? ' on' : '') },
+        h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-checked': String(on), onclick: function () { setCompare(!on); } },
+          h('span', { class: 'track', 'aria-hidden': 'true' }, h('span', { class: 'knob' })), 'Compare with'),
+        earlier.length > 1
+          ? h('select', { class: 'select bare', 'aria-label': 'Earlier proof', value: S.baseId,
             onchange: function (e) { S.baseId = e.target.value; S.pairs.sel = null; S.glyphs.sel = null; setCompare(true); } },
-            earlier.slice().reverse().map(function (s) { return h('option', { value: s.id, title: s.commit && s.commit.summary ? s.commit.summary : null }, 'with ' + s.label + ' \u00b7 ' + fmtDate(s.date)); })),
-          h('span', { class: 'vsep', style: 'height:24px', 'aria-hidden': 'true' }),
-          h('fieldset', { class: 'opts', disabled: !on, 'aria-label': 'Compare options' },
-            labelled('Show', seg(showItems, S.view, function (v) { go(v); })),
-            switchable ? labelled('View', seg([['overlay', 'Overlay'], ['switch', 'Switch'], ['stacked', S.view === 'shapes' ? 'Side by side' : 'Stacked']], C.view, function (v) { C.view = v; C.showPrev = false; render(); })) : null,
-            S.view === 'proof' || S.view === 'pairs' ? labelled('Measure', seg(measures, C.measure, function (v) { C.measure = v; render(); })) : null,
-            S.view === 'proof' ? check('\u0394 labels', C.deltas, function (v) { C.deltas = v; render(); }) : null,
-            S.view === 'proof' && C.measure !== 'shape' ? check('Exaggerate \u00d74', C.exag, function (v) { C.exag = v; render(); }) : null,
-            S.view === 'shapes' && C.view !== 'switch' && (S.shapes.filter === 'drawn' || S.shapes.filter === 'moved') ? check('Highlight', C.highlight, function (v) { C.highlight = v; render(); }) : null,
-            switchable && C.view === 'switch' ? h('div', { class: 'chips' },
-              h('button', { type: 'button', class: 'btn sm' + (!showing ? ' primary' : ''), 'aria-pressed': String(!showing), onclick: function () { C.showPrev = false; render(); } }, h('kbd', null, '1'), CURRENT),
-              h('button', { type: 'button', class: 'btn sm' + (showing ? ' primary' : ''), 'aria-pressed': String(showing), onclick: function () { C.showPrev = true; render(); } }, h('kbd', null, '2'), base.label)) : null,
-            switchable && C.view === 'overlay' ? holdButton('Hold for ' + base.label) : null)));
+            earlier.slice().reverse().map(function (s) { return h('option', { value: s.id }, s.label); }))
+          : h('span', { class: 'basename' }, base.label),
+        on && C.view === 'overlay' ? h('span', { class: 'swatch', title: base.label + ' is drawn in this colour, under ' + CURRENT.toLowerCase(), 'aria-hidden': 'true' }) : null,
+        on && C.view === 'overlay' ? holdButton('Hold') : null,
+        on && C.view === 'switch' ? switchButtons(base) : null);
+    }
+    function switchButtons(base) {
+      var C = S.cmp, showing = C.showPrev || C.hold;
+      return h('div', { class: 'seg' },
+        h('button', { type: 'button', 'aria-pressed': String(!showing), onclick: function () { C.showPrev = false; render(); } }, M.cur.label),
+        h('button', { type: 'button', 'aria-pressed': String(showing), onclick: function () { C.showPrev = true; render(); } }, base.label));
+    }
+
+    /**
+     * Everything a client rarely needs sits behind one button: numbers, pins, the
+     * suggestions all at once and, while comparing, how the comparison is drawn.
+     */
+    function ViewMenu() {
+      var P = S.proof, C = S.cmp, on = !!B();
+      var measures = [['net', 'Net'], ['kern', 'Kerning'], ['space', 'Spacing'], ['shape', 'Outlines', null, 'Only what was redrawn: the text holds still']];
+      return h('div', { class: 'menuwrap' },
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'View options', title: 'View options', 'aria-expanded': String(S.ui.menu),
+          onclick: function () { S.ui.menu = !S.ui.menu; render(); } }, bigIcon(ICON_MORE)),
+        S.ui.menu ? h('div', { class: 'menu', role: 'group', 'aria-label': 'View options' },
+          check('Note numbers', P.pins, function (v) { P.pins = v; render(); }),
+          check('Kerning values', P.values, function (v) { P.values = v; render(); }),
+          check('Apply all suggestions', P.applyAll, function (v) { P.applyAll = v; render(); }),
+          on ? [h('hr'),
+            labelled('Comparison', seg([['overlay', 'Overlay'], ['switch', 'Switch'], ['stacked', 'Stacked']], C.view, function (v) { C.view = v; C.showPrev = false; render(); }, 'full')),
+            labelled('Measure', seg(measures, C.measure, function (v) { C.measure = v; render(); }, 'full')),
+            check('Show differences in units', C.deltas, function (v) { C.deltas = v; render(); }),
+            C.measure !== 'shape' ? check('Exaggerate ×4', C.exag, function (v) { C.exag = v; render(); }) : null] : null) : null);
+    }
+
+    /**
+     * Changes: what moved since an earlier proof, as lists. Shapes first, since
+     * that is what a designer looks at; kerning and spacing after.
+     */
+    function ChangesBar() {
+      var base = picked(), C = S.cmp, earlier = M.earlier(M.cur);
+      var items = [['shapes', 'Shapes', shapesDiff().filter(function (r) { return !r.added && !r.removed; }).length],
+        ['pairs', 'Kerning', pairsDiff().length], ['glyphs', 'Spacing', glyphsDiff().length]];
+      var switchable = S.view === 'pairs' || S.view === 'shapes';
+      return h('div', { class: 'subbar' },
+        h('div', { class: 'l' },
+          labelled('Changes', seg(items, S.view, function (v) { go(v); }, 'big')),
+          h('label', { class: 'since' }, 'since',
+            earlier.length > 1
+              ? h('select', { class: 'select bare', value: S.baseId, onchange: function (e) { S.baseId = e.target.value; S.pairs.sel = null; S.glyphs.sel = null; render(); } },
+                earlier.slice().reverse().map(function (s) { return h('option', { value: s.id }, s.label); }))
+              : h('b', null, base.label))),
+        h('div', { class: 'r' },
+          switchable ? labelled('Comparison', seg([['overlay', 'Overlay'], ['switch', 'Switch'], ['stacked', S.view === 'shapes' ? 'Side by side' : 'Stacked']], C.view, function (v) { C.view = v; C.showPrev = false; render(); })) : null,
+          S.view === 'pairs' ? labelled('Measure', seg([['net', 'Net'], ['kern', 'Kerning'], ['space', 'Spacing']], C.measure, function (v) { C.measure = v; render(); })) : null,
+          switchable && C.view === 'switch' ? switchButtons(base) : null,
+          switchable && C.view === 'overlay' ? holdButton('Hold for ' + base.label) : null));
     }
     /** a segmented control named for screen readers, without a visible label */
     function labelled(name, el) { el.setAttribute('aria-label', name); return el; }
 
     function comparisonOnly(view) { return view === 'pairs' || view === 'glyphs' || view === 'shapes'; }
     function go(view) {
-      if (comparisonOnly(view) && !B()) view = 'proof';
-      // pairs have no outlines to measure
-      if (view === 'pairs' && S.cmp.measure === 'shape') S.cmp.measure = 'net';
+      if (comparisonOnly(view) && !picked()) view = 'proof';
+      if (comparisonOnly(view)) {
+        S.ui.changes = view;
+        // the lists have no outlines to measure
+        if (S.cmp.measure === 'shape') S.cmp.measure = 'net';
+      }
       S.view = view;
+      S.ui.menu = false;
       render();
       window.scrollTo(0, 0);
     }
@@ -1823,8 +1955,8 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
     function presetOptions() {
       var opts = SD.PRESETS.map(function (p) { return [p.id, p.label]; });
       M.samples.forEach(function (s, i) { opts.push(['font:' + i, s.name || 'Sample ' + (i + 1)]); });
-      opts.push(['allpairs', 'Every kerned group pair']);
-      opts.push(['custom', 'Custom']);
+      opts.push(['allpairs', 'All kerning pairs']);
+      opts.push(['custom', 'Your own text']);
       return opts;
     }
     function setPreset(id) {
@@ -1863,62 +1995,71 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
     function pickGap(gap) {
       var P = S.proof;
       if (P.sel && P.sel.L === gap.L && P.sel.R === gap.R) P.sel = null;
-      else { P.sel = { L: gap.L, R: gap.R }; P.glyph = null; P.draft = ''; }
+      else { P.sel = { L: gap.L, R: gap.R }; P.glyph = null; P.draft = ''; P.type = null; P.sug = 0; P.target = 'gap'; S.ui.focus = true; }
       render();
     }
     function pickGlyph(name) {
       var P = S.proof;
       P.glyph = P.glyph === name ? null : name;
       P.sel = null;
+      if (P.glyph) S.ui.focus = true;
+      render();
+    }
+    function closeComposer() {
+      S.proof.sel = null;
+      S.proof.glyph = null;
+      S.form.mark = null;
       render();
     }
 
+    /**
+     * The proof: the text as large as it goes, and the notes beside it. Clicking in
+     * the text opens a note box right there, so there is nothing to find first.
+     */
     function ProofView() {
       var P = S.proof, base = B(), cur = M.cur, C = S.cmp;
       var lines = M.parse(P.text);
       if (P.sel && (!cur.has(P.sel.L) || !cur.has(P.sel.R))) P.sel = null;
+      if (P.glyph && !cur.has(P.glyph)) P.glyph = null;
       var outlinesOnly = !!base && C.measure === 'shape';
       var ex = base && C.exag && !outlinesOnly ? 4 : 1;
       var selKey = P.sel ? P.sel.L + ' ' + P.sel.R : null;
       var allTotal = P.preset === 'allpairs' ? M.allPairs(S.mid).length : 0;
       var showBase = base && (C.view === 'switch' ? (C.showPrev || C.hold) : C.view === 'overlay' && C.hold);
+      var textOpen = S.ui.editText;
 
       var toolbar = h('div', { class: 'toolbar', 'data-keep': 'proof-toolbar' },
-        h('label', { class: 'field' }, 'Sample',
-          h('select', { class: 'select', value: P.preset, onchange: function (e) { setPreset(e.target.value); render(); } },
-            presetOptions().map(function (o) { return h('option', { value: o[0] }, o[1]); }))),
-        P.preset === 'allpairs' ? h('span', { class: 'pager' },
-          h('button', { type: 'button', class: 'btn sm', disabled: P.page === 0 ? true : null, onclick: function () { P.page--; P.text = M.allPairsText(S.mid, P.page, 120).text; render(); } }, '‹'),
-          'Pairs ' + (P.page * 120 + 1) + '–' + Math.min(allTotal, (P.page + 1) * 120) + ' of ' + allTotal,
-          h('button', { type: 'button', class: 'btn sm', disabled: (P.page + 1) * 120 >= allTotal ? true : null, onclick: function () { P.page++; P.text = M.allPairsText(S.mid, P.page, 120).text; render(); } }, '›')) : null,
-        h('label', { class: 'field' }, 'Size',
-          h('input', { type: 'range', min: 24, max: 200, step: 4, value: P.size, style: 'width:140px;accent-color:#18181b', 'data-fk': 'size',
+        h('div', { class: 'tgroup' },
+          h('select', { class: 'select', 'aria-label': 'Sample text', value: P.preset, onchange: function (e) { setPreset(e.target.value); if (e.target.value === 'custom') { S.ui.editText = true; S.ui.focusText = true; } render(); } },
+            presetOptions().map(function (o) { return h('option', { value: o[0] }, o[1]); })),
+          h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': String(textOpen), title: 'Type your own text',
+            onclick: function () { S.ui.editText = !textOpen; S.ui.focusText = S.ui.editText; render(); } },
+            bigIcon(ICON_EDIT), 'Edit text'),
+          P.preset === 'allpairs' ? h('span', { class: 'pager' },
+            h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Previous pairs', disabled: P.page === 0 ? true : null, onclick: function () { P.page--; P.text = M.allPairsText(S.mid, P.page, 120).text; render(); } }, '‹'),
+            (P.page * 120 + 1) + '–' + Math.min(allTotal, (P.page + 1) * 120) + ' of ' + allTotal,
+            h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Next pairs', disabled: (P.page + 1) * 120 >= allTotal ? true : null, onclick: function () { P.page++; P.text = M.allPairsText(S.mid, P.page, 120).text; render(); } }, '›')) : null),
+        h('label', { class: 'sizer', title: 'Text size' },
+          h('span', { class: 'a small', 'aria-hidden': 'true' }, 'A'),
+          h('input', { type: 'range', min: 32, max: 240, step: 4, value: P.size, 'aria-label': 'Text size', 'data-fk': 'size',
             // while dragging, redraw everything but this toolbar: replacing the slider would end the drag
-            oninput: function (e) { P.size = parseInt(e.target.value, 10); e.target.nextSibling.textContent = P.size + ' px'; savePrefs(); render('proof-toolbar'); },
+            oninput: function (e) { P.size = parseInt(e.target.value, 10); P.fit = false; savePrefs(); render('proof-toolbar'); },
             onchange: function () { render(); } }),
-          h('span', { class: 'mono', style: 'font-size:12px;color:#18181b;min-width:44px' }, P.size + ' px')),
-        check('Kerning values', P.values, function (v) { P.values = v; render(); }),
-        check('Annotations', P.pins, function (v) { P.pins = v; render(); }),
-        check('Apply all suggestions', P.applyAll, function (v) { P.applyAll = v; render(); }));
+          h('span', { class: 'a big', 'aria-hidden': 'true' }, 'A')),
+        // the switch leads its group, which has room for what comparing adds, so turning it on moves nothing
+        h('div', { class: 'tend' + (hasChanges ? ' withcmp' : '') },
+          hasChanges ? CompareSwitch() : null,
+          h('span', { class: 'spacer' }),
+          ViewMenu()));
 
       function label(g, i, prev) {
         var prevName = prev && !prev.space ? prev.name : null;
         var pv = previewExtra(prevName, g.space ? null : g.name);
         var isSel = g.gap && g.gap.L + ' ' + g.gap.R === selKey;
-        if (isSel) {
-          var k = g.gap.k.v;
-          if (pv && P.target === 'gap') return { text: SD.fmtv(k) + ' → ' + SD.fmtv(k + pv), fg: '#1d4ed8', dashed: true };
-          if (base && base.has(g.gap.L) && base.has(g.gap.R)) {
-            var kb = base.kern(S.mid, g.gap.L, g.gap.R).v;
-            if (kb !== k) return { text: SD.fmtv(kb) + ' → ' + SD.fmtv(k), fg: '#18181b', bg: '#e8eefc', strong: true };
-          }
-          if (pv) return { text: SD.fmtv(k) + '  ' + SD.fmt(pv), fg: '#1d4ed8', dashed: true };
-          return { text: SD.fmtv(k), fg: '#18181b', bg: '#e8eefc', strong: true };
-        }
         if (pv && !g.space) return { text: SD.fmt(pv), fg: '#1d4ed8', dashed: true };
         if (!g.gap) return null;
         if (base && C.deltas && !outlinesOnly) { var d = netDelta(base, cur, S.mid, g.gap.L, g.gap.R, C.measure); if (d) { var t = SD.tone(d); return { text: 'Δ' + SD.fmt(d), fg: t.fg, bg: t.bg, fade: true }; } }
-        if (P.values && g.gap.k.v) return { text: SD.fmtv(g.gap.k.v), fg: '#55555c', bg: '#f3f3f0' };
+        if (P.values && (g.gap.k.v || isSel)) return { text: SD.fmtv(g.gap.k.v), fg: isSel ? '#18181b' : '#55555c', bg: isSel ? '#fde8e8' : '#f3f3f0', strong: isSel };
         return null;
       }
 
@@ -1935,7 +2076,7 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
         if (base && C.view === 'stacked') {
           runs.push(h('div', { class: 'stack' },
             h('span', { class: 'stacklab' }, base.label),
-            renderRun({ tokens: tokens, size: P.size, cur: baseSpecFor(base), padTop: 4, padBottom: 4, ink: '#6b6b73' }),
+            renderRun({ tokens: tokens, size: P.size, cur: baseSpecFor(base), padTop: 4, padBottom: 4, ink: '#8a8a90' }),
             h('span', { class: 'stacklab' }, CURRENT),
             renderRun(Object.assign({}, common, { cur: curSpecFor(base), base: baseSpecFor(base), ex: ex, padTop: 22 }))));
         } else {
@@ -1946,112 +2087,167 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
         }
       });
 
-      var main = h('main', { class: 'main', onclick: function (e) {
-        if (!P.sel && !P.glyph) return;
-        if (e.target.closest && e.target.closest('button, textarea, input, select, a, label')) return;
-        P.sel = null;
-        P.glyph = null;
-        render();
-      } },
-        h('div', { class: 'textfield' },
-          h('label', { for: 'sd-text' }, 'Text ', h('span', { style: 'font-weight:400;color:#5f5f66' }, '· type or paste, one line per row · /glyphname for unencoded glyphs')),
-          h('textarea', { id: 'sd-text', rows: 2, 'data-fk': 'text', value: P.text, oninput: function (e) { P.text = e.target.value; P.preset = 'custom'; render(); } })),
-        fadeLabels(h('div', { class: 'lines', 'data-sk': 'lines' }, runs), !!showBase, P),
-        h('div', { class: 'legend' },
-          h('b', null, 'Annotations'),
-          ['too-tight', 'too-loose', 'collision', 'question', 'looks-good'].concat(shapeTypesUsed()).map(function (id) {
-            return h('span', { class: 'item' }, h('span', { class: 'dot', style: 'background:' + SD.TYPES[id].pin }), SD.TYPES[id].label);
-          }),
-          base && C.view === 'overlay' ? [
-            h('span', { class: 'item', style: 'margin-left:8px' }, swatch('#18181b', CUR_OPACITY), CURRENT),
-            h('span', { class: 'item' }, swatch(PREV, PREV_OPACITY), base.label)] : null));
+      var composer = P.glyph ? GlyphComposer(P.glyph) : P.sel ? PairComposer() : null;
+      if (P.fit) afterRender.push(fitText);
+      if (S.ui.focusText) afterRender.push(function () { S.ui.focusText = false; var t = root.querySelector('.textfield textarea'); if (t) { t.focus(); t.select(); } });
+      if (composer) afterRender.push(placeComposer);
 
-      return [toolbar, h('div', { class: 'body' }, main, Inspector())];
+      var main = h('main', { class: 'main proofmain', onclick: function (e) {
+        if (!P.sel && !P.glyph) return;
+        if (e.target.closest && e.target.closest('button, textarea, input, select, a, label, .pop')) return;
+        closeComposer();
+      } },
+        toolbar,
+        textOpen ? h('div', { class: 'textfield' },
+          h('textarea', { 'aria-label': 'Text', rows: Math.min(6, Math.max(2, P.text.split('\n').length)), 'data-fk': 'text', value: P.text,
+            oninput: function (e) { P.text = e.target.value; P.preset = 'custom'; render(); } })) : null,
+        h('div', { class: 'stagewrap' + (composer ? ' composing' : '') },
+          fadeLabels(h('div', { class: 'lines', 'data-sk': 'lines' }, runs), !!showBase, P),
+          composer));
+
+      return h('div', { class: 'body' }, main, Margin());
     }
 
-    function Inspector() {
-      var P = S.proof, cur = M.cur, mid = S.mid;
-      if (P.glyph && cur.has(P.glyph)) return GlyphInspector(P.glyph);
-      if (!P.sel) {
-        return h('aside', { class: 'side', 'aria-label': 'Gap inspector' },
-          h('div', { class: 'emptystate' },
-            h('b', null, 'Nothing selected'),
-            h('span', null, 'Click a letter, or the space between two letters.')));
-      }
-      var L = P.sel.L, R = P.sel.R;
-      var gl = cur.groupL(L), gr = cur.groupR(R);
-      var kon = konChip(cur, mid, L, R);
-      var hasGroups = gl && gr;
-      var targets = [['gap', 'Gap ' + L + ' / ' + R], ['rsb', L + ' · right side'], ['lsb', R + ' · left side']];
-      var thread = notesFor(L, R);
-      // the pair, centred, with its kerning groups either side; an empty strut puts the
-      // picture's text baseline on the glyph baseline so the group names line up with it
-      var PAIR_SIZE = 56;
-      var pairPic = pic([L, R], PAIR_SIZE);
-      pairPic.insertBefore(h('span', { class: 'strut', style: 'height:' + (M.ascender * PAIR_SIZE / M.upm).toFixed(1) + 'px' }), pairPic.firstChild);
+    /** as large as the widest line allows, within reason */
+    function fitText() {
+      var P = S.proof, box = root.querySelector('.lines');
+      if (!box || !P.fit) return;
+      var cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var widest = 0;
+      Array.prototype.forEach.call(box.querySelectorAll(':scope > .run, :scope > .stack > .run'), function (r) { widest = Math.max(widest, r.offsetWidth); });
+      if (!widest || room <= 0) return;
+      var size = Math.max(40, Math.min(160, Math.floor(P.size * room / widest / 4) * 4));
+      if (Math.abs(size - P.size) >= 4) { P.size = size; render(); }
+    }
 
-      return h('aside', { class: 'side', 'aria-label': 'Gap inspector' },
-        h('div', { class: 'pairpic' },
-          h('h2', { class: 'sr' }, L + ' / ' + R + (gl || gr ? ' (' + (gl || L) + ' \u00d7 ' + (gr || R) + ')' : '')),
-          h('span', { class: 'grp l', title: gl ? 'Left kerning group' : null, 'aria-hidden': 'true' }, gl || ''),
-          pairPic,
-          h('span', { class: 'grp r', title: gr ? 'Right kerning group' : null, 'aria-hidden': 'true' }, gr || ''),
-          h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Deselect', title: 'Deselect', onclick: function () { P.sel = null; render(); } },
-            icon('M6 6l12 12M18 6L6 18'))),
-        kon ? h('div', { class: 'chips' }, kon) : null,
-        h('section', { class: 'blk', style: 'gap:10px' },
-          h('h3', { class: 'cap' }, 'Annotate'),
-          seg(targets, P.target, function (t) { P.target = t; P.sug = !P.type ? 0 : t === 'gap' ? SD.TYPES[P.type].sug : Math.round(SD.TYPES[P.type].sug * 0.6); render(); }, 'full'),
-          typeChips(P.type, function (t) { P.type = t; P.sug = P.target === 'gap' ? SD.TYPES[t].sug : Math.round(SD.TYPES[t].sug * 0.6); render(); }),
-          h('div', { class: 'box' },
-            h('span', { class: 'small', style: 'font-weight:600' }, 'Suggest'),
-            stepper(P.sug, function (v) { P.sug = v; render(); }, P.target === 'gap' ? 5 : 2, 'proof-sug'),
-            P.target === 'gap' && hasGroups ? labelled('Scope', seg([['pair', 'Pair only', null, 'Just ' + L + ' / ' + R], ['group', 'All members', null, 'Every ' + gl + ' \u00d7 ' + gr + ' pair']], P.scope, function (v) { P.scope = v; render(); })) : null,
-            h('label', { class: 'check', style: 'font-size:12px;min-height:0;flex-basis:100%' }, h('input', { type: 'checkbox', checked: P.preview, style: 'accent-color:#1d4ed8', onchange: function (e) { P.preview = e.target.checked; render(); } }), 'Preview in text')),
-          h('label', { for: 'sd-note', class: 'small', style: 'font-weight:600' }, 'Comment'),
-          h('textarea', { id: 'sd-note', class: 'note', rows: 3, 'data-fk': 'proof-note', value: P.draft, oninput: function (e) { P.draft = e.target.value; } }),
-          h('button', { type: 'button', class: 'btn primary', style: 'align-self:flex-end', onclick: addProofNote }, 'Add')),
-        h('section', { class: 'blk' },
-          h('h3', { class: 'cap' }, 'This pair'),
-          thread.length ? thread.map(function (a) { return threadItem(a); }) : h('p', { class: 'empty', style: 'font-size:12px' }, 'No annotations for this pair yet.')));
+    /**
+     * Put the note box under what was clicked, with its arrow pointing at it; on a
+     * phone it is a sheet at the bottom of the screen instead.
+     */
+    function placeComposer() {
+      var pop = root.querySelector('.pop'), wrap = root.querySelector('.stagewrap');
+      if (!pop || !wrap) return;
+      var anchor = wrap.querySelector('.gapbtn[aria-pressed="true"], .glyphbtn[aria-pressed="true"]');
+      if (window.innerWidth < 760 || !anchor) {
+        pop.classList.add('sheet');
+      } else {
+        var wr = wrap.getBoundingClientRect(), ar = anchor.getBoundingClientRect();
+        var w = pop.offsetWidth, mid = ar.left + ar.width / 2 - wr.left;
+        var left = Math.max(8, Math.min(wr.width - w - 8, mid - w / 2));
+        // below the kerning label that sits under the gap
+        pop.style.left = left + 'px';
+        pop.style.top = (ar.bottom - wr.top + 26) + 'px';
+        pop.style.setProperty('--arrow', Math.max(24, Math.min(w - 24, mid - left)) + 'px');
+        wrap.style.minHeight = (ar.bottom - wr.top + 26 + pop.offsetHeight + 24) + 'px';
+      }
+      if (S.ui.focus) {
+        S.ui.focus = false;
+        var box = pop.querySelector('textarea');
+        if (box) box.focus({ preventScroll: true });
+        var r = pop.getBoundingClientRect();
+        if (r.bottom > window.innerHeight || r.top < 0) pop.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+    function submitOnCmdEnter(add) {
+      return function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); add(); } };
+    }
+    function popHead(pictureEl, extra) {
+      return h('div', { class: 'pophead' }, pictureEl, extra, h('span', { class: 'spacer' }),
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Close', title: 'Close (Esc)', onclick: closeComposer }, bigIcon(ICON_CLOSE)));
+    }
+
+    /** the note box for the space between two letters */
+    function PairComposer() {
+      var P = S.proof, cur = M.cur, L = P.sel.L, R = P.sel.R;
+      var gl = cur.groupL(L), gr = cur.groupR(R);
+      var thread = notesFor(L, R);
+      var spacing = P.type === 'too-tight' || P.type === 'too-loose' || P.type === 'collision';
+      function pickType(t) {
+        if (P.type === t) { P.type = null; P.sug = 0; }
+        else { P.type = t; P.sug = SD.TYPES[t].sug; }
+        S.ui.focus = true; // back to the words
+        render();
+      }
+      return h('div', { class: 'pop', role: 'dialog', 'aria-label': 'Note on ' + L + ' ' + R },
+        popHead(pic([L, R], 44)),
+        thread.length ? h('div', { class: 'popthread' }, thread.map(threadItem)) : null,
+        h('textarea', { class: 'note', rows: 3, 'aria-label': 'Note', 'data-fk': 'proof-note', value: P.draft,
+          oninput: function (e) { P.draft = e.target.value; }, onkeydown: submitOnCmdEnter(addProofNote) }),
+        typeChips(P.type, pickType, ['too-tight', 'too-loose', 'collision', 'question', 'looks-good']),
+        spacing ? h('div', { class: 'nudge' },
+          h('span', null, 'Tighter'),
+          stepper(P.sug, function (v) { P.sug = v; render(); }, 5, 'proof-sug'),
+          h('span', null, 'Looser'),
+          gl && gr ? labelled('Applies to', seg([['pair', 'Just this pair', null, 'Only ' + L + ' and ' + R], ['group', 'Similar pairs too', null, 'Every ' + gl + ' × ' + gr + ' pair']], P.scope, function (v) { P.scope = v; render(); })) : null) : null,
+        h('div', { class: 'popfoot' },
+          h('button', { type: 'button', class: 'btn ghost', onclick: closeComposer }, 'Cancel'),
+          h('button', { type: 'button', class: 'btn primary', onclick: addProofNote }, 'Add note')));
     }
 
     function addProofNote() {
       var P = S.proof, cur = M.cur, L = P.sel.L, R = P.sel.R;
       var text = (P.draft || '').trim();
-      if (!P.type) { toast('Pick what kind of note this is first: too tight, too loose, …'); return; }
-      if (!text && !P.sug) { toast('Write a comment or suggest a value first.'); return; }
-      var anchor = P.target === 'gap'
-        ? { type: 'pair', l: L, r: R, kl: cur.groupL(L), kr: cur.groupR(R), scope: cur.groupL(L) && cur.groupR(R) ? P.scope : 'pair' }
-        : { type: 'side', glyph: P.target === 'rsb' ? L : R, side: P.target === 'rsb' ? 'right' : 'left' };
-      N.add({ anchor: anchor, master: S.mid, type: P.type, suggest: P.sug || null, text: text || '(no comment)' });
-      P.draft = '';
-      P.type = null;
-      P.sug = 0;
+      if (!text && !P.type) { toast('Write a note, or pick one of the buttons.'); var box = root.querySelector('.pop textarea'); if (box) box.focus(); return; }
+      var anchor = { type: 'pair', l: L, r: R, kl: cur.groupL(L), kr: cur.groupR(R), scope: cur.groupL(L) && cur.groupR(R) ? P.scope : 'pair' };
+      var spacing = P.type === 'too-tight' || P.type === 'too-loose' || P.type === 'collision';
+      var note = N.add({ anchor: anchor, master: S.mid, type: P.type || 'question', suggest: spacing && P.sug ? P.sug : null, text: text || '(no comment)' });
+      P.draft = ''; P.type = null; P.sug = 0; P.sel = null;
+      S.ui.fresh = note.id;
       render();
-      toast('Annotation added. It is kept in this browser until you export it.');
+      toast('Note added');
     }
 
-    // ------------------------------------------------------------------ notes view
+    /** the note box for a letter: its drawing, to click or circle a spot on, and the words */
+    function GlyphComposer(name) {
+      var base = B(), C = S.cmp, F = formFor(name), fig = figureFor(name, base);
+      var changed = fig.diff && !fig.diff.same, show = 'cur';
+      if (changed && !fig.diff.added && C.view !== 'stacked') show = C.hold || (C.view === 'switch' && C.showPrev) ? 'base' : C.view === 'overlay' ? 'both' : 'cur';
+      var thread = glyphNotes(name);
+      return h('div', { class: 'pop wide', role: 'dialog', 'aria-label': 'Note on ' + name },
+        popHead(h('span', { class: 'glyphname' }, name),
+          changed ? h('button', { type: 'button', class: 'changebtn', title: 'Show in Changes', onclick: function () { openShape(name); } }, fig.diff.added ? 'New' : 'Changed') : null),
+        fig.to ? h('div', { class: 'pad', title: 'Click or circle a spot' },
+          glyphSvg({ frame: fig.frame, from: fig.from, to: fig.to, dx: fig.dx, show: show, edges: { cur: fig.edges.cur }, marks: marksOn(name, S.mid, F), edit: F, cls: 'small', label: name }),
+          F.mark ? h('button', { type: 'button', class: 'linkbtn unmark', onclick: function () { F.mark = null; render(); } }, 'Remove mark') : null) : null,
+        thread.length ? h('div', { class: 'popthread' }, thread.map(threadItem)) : null,
+        h('textarea', { class: 'note', rows: 3, 'aria-label': 'Note', 'data-fk': 'glyph-note', value: F.draft,
+          oninput: function (e) { F.draft = e.target.value; }, onkeydown: submitOnCmdEnter(addGlyphNote) }),
+        typeChips(F.type, function (t) { F.type = F.type === t ? null : t; S.ui.focus = true; render(); }, SD.GLYPH_TYPES),
+        h('div', { class: 'popfoot' },
+          h('button', { type: 'button', class: 'btn ghost', onclick: closeComposer }, 'Cancel'),
+          h('button', { type: 'button', class: 'btn primary', onclick: addGlyphNote }, 'Add note')));
+    }
 
+    // ------------------------------------------------------------------ notes beside the proof
 
-    function noteLines(a) {
-      var an = a.anchor || {}, mid = a.master || S.mid, out = [];
-      if (!M.masters.some(function (m) { return m.id === mid; })) mid = S.mid;
-      var tokens, extra;
-      if (an.type === 'pair' && M.cur.has(an.l) && M.cur.has(an.r)) {
-        tokens = M.parse(M.contexts(an.l, an.r)[0])[0];
-        extra = function (p, n) { return p === an.l && n === an.r ? a.suggest : 0; };
-      } else if (an.type === 'side' && M.cur.has(an.glyph)) {
-        tokens = M.parse(M.spacingStrings(an.glyph)[0] || M.tok(an.glyph))[0];
-        extra = function (p, n) { return a.suggest * SD.noteHits(a, M.cur, p, n); };
-      } else if (an.type === 'glyph') return glyphNoteLines(a, mid);
-      else return out;
-      out.push(h('div', { class: 'nline' }, h('span', { style: 'color:#5f5f66' }, a.suggest ? 'Now' : ''),
-        renderRun({ tokens: tokens, size: 40, mid: mid, cur: same(M.cur), padTop: 2, padBottom: 2 })));
-      if (a.suggest) out.push(h('div', { class: 'nline' }, h('span', { style: 'color:#1d4ed8' }, 'Suggested'),
-        renderRun({ tokens: tokens, size: 40, mid: mid, cur: same(M.cur), extra: extra, padTop: 2, padBottom: 2, ink: '#1d4ed8' })));
-      return out;
+    /** the notes, in the order of their numbers; resolved ones folded away */
+    function Margin() {
+      var all = N.all().sort(function (a, b) { return a.n - b.n; });
+      var open = all.filter(function (a) { return a.status !== 'resolved'; });
+      var done = all.filter(function (a) { return a.status === 'resolved'; });
+      return h('aside', { class: 'margin', 'aria-label': 'Notes' },
+        h('h2', { class: 'mhead' }, 'Notes', open.length ? h('span', { class: 'count' }, open.length) : null),
+        open.length ? open.map(function (a) { return noteCard(a); })
+          : h('p', { class: 'hint' }, 'Click a letter, or the space between two letters.'),
+        done.length ? h('button', { type: 'button', class: 'linkbtn foldbtn', 'aria-expanded': String(S.ui.showResolved), onclick: function () { S.ui.showResolved = !S.ui.showResolved; render(); } },
+          (S.ui.showResolved ? 'Hide ' : 'Show ') + done.length + ' resolved') : null,
+        S.ui.showResolved ? done.map(function (a) { return noteCard(a); }) : null);
+    }
+
+    /** from a note in the margin to its place in the text: in the text shown if it is there, else in its own */
+    function focusNote(a) {
+      var an = a.anchor || {}, P = S.proof;
+      if (a.master && a.master !== S.mid && M.masters.some(function (m) { return m.id === a.master; })) S.mid = a.master;
+      var lines = M.parse(P.text);
+      function shownPair(L, R) { return lines.some(function (t) { return t.some(function (x, i) { return i > 0 && t[i - 1].name === L && x.name === R; }); }); }
+      function shownGlyph(g) { return lines.some(function (t) { return t.some(function (x) { return x.name === g; }); }); }
+      if (an.type === 'pair' && shownPair(an.l, an.r)) { P.sel = { L: an.l, R: an.r }; P.glyph = null; P.draft = ''; P.type = null; P.sug = 0; }
+      else if ((an.type === 'glyph' || an.type === 'side') && shownGlyph(an.glyph)) { P.glyph = an.glyph; P.sel = null; }
+      else { showInContext(a); return; }
+      if (S.view !== 'proof') S.view = 'proof';
+      render();
+      var pop = root.querySelector('.pop');
+      if (pop) pop.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
     function showInContext(a) {
@@ -2062,67 +2258,13 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
         S.proof.sel = { L: an.l, R: an.r };
         S.proof.glyph = null;
         S.proof.target = 'gap';
-      } else if (an.type === 'glyph' && M.cur.has(an.glyph)) {
+      } else if ((an.type === 'glyph' || an.type === 'side') && M.cur.has(an.glyph)) {
         S.proof.text = glyphStrings(an.glyph).join('\n');
         S.proof.sel = null;
         S.proof.glyph = an.glyph;
-      } else if (an.type === 'side' && M.cur.has(an.glyph)) {
-        S.proof.glyph = null;
-        var strs = M.spacingStrings(an.glyph);
-        S.proof.text = strs.join('\n');
-        var t = M.parse(strs[0])[0], idx = t.findIndex(function (x) { return x.name === an.glyph; });
-        if (idx > 0 && t[idx - 1].name) S.proof.sel = { L: t[idx - 1].name, R: an.glyph };
-        if (an.side === 'right' && t[idx + 1] && t[idx + 1].name) S.proof.sel = { L: an.glyph, R: t[idx + 1].name };
-        S.proof.target = an.side === 'right' ? 'rsb' : 'lsb';
       }
       S.proof.preset = 'custom';
       go('proof');
-    }
-
-    function NotesView() {
-      var Q = S.notes, all = N.all();
-      var byAnchor = function (a) { return Q.anchor === 'all' || (a.anchor && a.anchor.type === Q.anchor); };
-      var counts = function (f) { return all.filter(function (a) { return byAnchor(a) && (f === 'all' || a.type === f); }).length; };
-      var shown = all.filter(function (a) { return byAnchor(a) && (Q.filter === 'all' || a.type === Q.filter) && !(Q.hideResolved && a.status === 'resolved'); });
-      shown.sort(function (a, b) { return SD.TYPE_ORDER.indexOf(a.type) - SD.TYPE_ORDER.indexOf(b.type) || a.n - b.n; });
-      // the shape types get a filter once a note has one
-      var types = SD.TYPE_ORDER.filter(function (t) { return SD.SHAPE_TYPES.indexOf(t) < 0 || Q.filter === t || all.some(function (a) { return a.type === t; }); });
-
-      var toolbar = h('div', { class: 'toolbar' },
-        seg([['all', 'All', counts('all')]].concat(types.map(function (t) { return [t, t === 'change-note' ? 'Change notes' : SD.TYPES[t].label, counts(t)]; })), Q.filter, function (v) { Q.filter = v; render(); }),
-        seg([['all', 'All anchors'], ['pair', 'Pairs'], ['side', 'Glyph sides'], ['glyph', 'Glyphs']], Q.anchor, function (v) { Q.anchor = v; render(); }),
-        check('Hide resolved', Q.hideResolved, function (v) { Q.hideResolved = v; render(); }));
-
-      var cards = shown.map(function (a) {
-        var t = SD.TYPES[a.type] || SD.TYPES.question, an = a.anchor || {};
-        var isModel = an.type === 'pair' && M.cur.has(an.l) && M.cur.has(an.r) && M.cur.kernOnStatus(a.master || S.mid, an.l, an.r) === 'model';
-        return h('article', { class: 'ncard' + (a.status === 'resolved' ? ' res' : '') },
-          h('div', { class: 'lft' }, noteLines(a)),
-          h('div', { class: 'rgt' },
-            h('div', { class: 'nmeta' },
-              h('span', { class: 'num', style: 'background:' + t.pin + ';min-width:22px;height:22px' }, a.n),
-              h('span', { class: 'tchip', style: 'color:' + t.fg + ';background:' + t.bg }, t.label),
-              resolvedChip(a),
-              sinceChip(a),
-              h('b', { style: 'font-size:13px' }, SD.anchorText(M, a)),
-              h('span', { class: 'small muted' }, SD.scopeText(M, a)),
-              h('span', { class: 'spacer' }),
-              h('span', { class: 'small muted' }, who(a) + ' · ' + fmtDate(a.date))),
-            h('p', null, a.text),
-            (a.replies || []).map(function (r) { return h('div', { class: 'reply' }, h('b', null, authorName(r.author) + ': '), r.text); }),
-            h('div', { class: 'chips', style: 'align-items:center' },
-              a.suggest ? h('span', { class: 'sug' }, 'suggests ' + SD.fmt(a.suggest)) : null,
-              isModel && a.suggest ? h('span', { class: 'tag kon', style: 'font-size:12px;padding:2px 8px;border-radius:999px' }, 'Kern On model: edit the model in Kern On') : null,
-              h('span', { class: 'spacer' }),
-              h('button', { type: 'button', class: 'btn', onclick: function () { showInContext(a); } }, 'Show in context'),
-              a.type !== 'change-note' ? h('button', { type: 'button', class: 'btn', 'aria-pressed': String(a.status === 'resolved'), onclick: function () { N.setStatus(a.id, a.status === 'resolved' ? 'open' : 'resolved'); render(); } }, a.status === 'resolved' ? 'Reopen' : 'Mark resolved') : null,
-              a.local ? h('button', { type: 'button', class: 'linkbtn', onclick: function () { N.remove(a.id); render(); } }, 'Delete') : null)));
-      });
-
-      return [toolbar, h('div', { class: 'body' },
-        h('main', { class: 'main', style: 'background:transparent;padding:20px 24px 28px;gap:12px' },
-          h('h1', { style: 'font-size:18px;font-weight:600;margin-bottom:4px' }, 'Annotations'),
-          cards.length ? cards : h('p', { class: 'empty' }, all.length ? 'No annotations match these filters.' : 'No annotations yet. Click a letter or a gap in Proof to add one.')))];
     }
 
     // ------------------------------------------------------------------ sending notes
@@ -2130,10 +2272,10 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
     function brandMark() {
       var mark = h('span', { class: 'mark', 'aria-hidden': 'true' });
       mark.innerHTML = BRAND_SVG;
-      // on the website the name leads back to the list of opened proofs
+      // on the website the mark leads back to the list of opened proofs
       return HOSTED
-        ? h('button', { type: 'button', class: 'brand', title: 'All proofs', onclick: function () { location.href = location.pathname; } }, mark, 'rednotes')
-        : h('div', { class: 'brand' }, mark, 'rednotes');
+        ? h('button', { type: 'button', class: 'brand', title: 'All proofs', 'aria-label': 'rednotes: all proofs', onclick: function () { location.href = location.pathname; } }, mark)
+        : h('span', { class: 'brand', title: 'rednotes' }, mark);
     }
 
     var SYNC = DATA.sync || null;
@@ -2187,9 +2329,9 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
     }
     /** filled while there are notes that have not been sent yet */
     function sendButton() {
-      var pending = unsent();
-      return h('button', { type: 'button', class: 'btn' + (pending ? ' primary' : ''), disabled: sending ? true : null, onclick: sendNotes },
-        icon(ICON_SEND, pending ? '#fff' : null), sending ? 'Sending…' : 'Send notes');
+      var pending = unsent(), n = annotationList().length;
+      return h('button', { type: 'button', class: 'btn send' + (pending ? ' primary' : ''), disabled: sending ? true : null, onclick: sendNotes },
+        bigIcon(ICON_SEND, pending ? '#fff' : null), sending ? 'Sending…' : 'Send notes', pending && n ? h('span', { class: 'count' }, n) : null);
     }
     /** encrypt in the browser, then post to the Worker; a proof exported without sync settings saves a file instead */
     function sendNotes() {
@@ -2453,20 +2595,19 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
           h('div', { class: 'gchips' }, Rs.slice(0, 40).map(function (g) { return chip(g, g === e.R, excR.indexOf(g) >= 0 && e.level === 'group-group'); }), Rs.length > 40 ? h('span', { class: 'xs muted' }, '+' + (Rs.length - 40)) : null),
           warn.map(function (w) { return h('div', { class: 'warnbox' }, icon('M12 3 2.5 20h19L12 3ZM12 10v4.5M12 17.2v.3', '#9a3412'), h('span', null, w)); }),
           h('span', { class: 'xs muted' }, 'Dark outline: key glyph, the one listed. Orange: has an exception.')),
-        h('section', { class: 'blk' }, h('h3', { class: 'cap' }, 'Annotations'),
-          anns.length ? anns.map(function (a) { return threadItem(a); }) : h('p', { class: 'empty', style: 'font-size:12px' }, 'No annotations for this pair yet.'),
-          h('div', { class: 'thread', style: 'gap:8px' },
-            typeChips(Q.type, function (t) { Q.type = t; render(); }),
-            h('label', { for: 'sd-chg-note', class: 'small', style: 'font-weight:600' }, 'Comment on this change'),
-            h('textarea', { id: 'sd-chg-note', class: 'note', rows: 2, 'data-fk': 'chg-note', value: Q.draft, oninput: function (ev) { Q.draft = ev.target.value; } }),
-            h('button', { type: 'button', class: 'btn primary', style: 'align-self:flex-end', onclick: function () {
+        h('section', { class: 'blk' }, h('h2', { class: 'mhead' }, 'Notes'),
+          anns.map(function (a) { return threadItem(a); }),
+          h('textarea', { class: 'note', rows: 3, 'aria-label': 'Note on ' + e.L + ' ' + e.R, 'data-fk': 'chg-note', value: Q.draft, oninput: function (ev) { Q.draft = ev.target.value; } }),
+          typeChips(Q.type, function (t) { Q.type = Q.type === t ? null : t; render(); }),
+          h('div', { class: 'popfoot' },
+            h('button', { type: 'button', class: 'btn primary', onclick: function () {
               var text = (Q.draft || '').trim();
-              if (!text) { toast('Write a comment first.'); return; }
-              N.add({ anchor: { type: 'pair', l: e.L, r: e.R, kl: cur.groupL(e.L), kr: cur.groupR(e.R), scope: cur.groupL(e.L) && cur.groupR(e.R) ? 'group' : 'pair' }, master: mid, type: Q.type, suggest: null, text: text });
+              if (!text) { toast('Write a note first.'); return; }
+              N.add({ anchor: { type: 'pair', l: e.L, r: e.R, kl: cur.groupL(e.L), kr: cur.groupR(e.R), scope: cur.groupL(e.L) && cur.groupR(e.R) ? 'group' : 'pair' }, master: mid, type: Q.type || 'question', suggest: null, text: text });
               Q.draft = '';
               render();
-              toast('Annotation added.');
-            } }, 'Add'))));
+              toast('Note added');
+            } }, 'Add note'))));
     }
 
     // ------------------------------------------------------------------ compare: respaced glyphs
@@ -2560,29 +2701,29 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
             return h('button', { type: 'button', class: 'btn', style: 'padding:0 10px', onclick: function () { S.pairs.sel = e.id; S.pairs.filter = 'all'; go('pairs'); } },
               pic([e.L, e.R], 20), h('span', { class: 'pill', style: 'font-size:12px;padding:0 6px;color:' + t.fg + ';background:' + t.bg }, SD.fmt(e.net)));
           })) : h('span', { class: 'small muted' }, 'No kerned pair with this glyph changed. Only its spacing moved.')),
-        h('section', { class: 'blk', style: 'gap:10px' }, h('h3', { class: 'cap' }, 'Annotate a side'),
-          seg([['left', 'Left (LSB)'], ['right', 'Right (RSB)'], ['both', 'Both']], Q.side, function (v) { Q.side = v; render(); }),
+        h('section', { class: 'blk', style: 'gap:12px' }, h('h2', { class: 'mhead' }, 'Notes'),
+          thread.map(function (a) { return threadItem(a); }),
+          seg([['left', 'Left side'], ['right', 'Right side'], ['both', 'Both sides']], Q.side, function (v) { Q.side = v; render(); }, 'full'),
           typeChips(Q.type, function (t) { Q.type = t; Q.sug = Math.round(SD.TYPES[t].sug * 0.6); render(); }, ['too-tight', 'too-loose', 'question', 'looks-good']),
-          h('div', { class: 'chips', style: 'align-items:center;gap:8px 12px' },
-            h('span', { class: 'small', style: 'font-weight:600' }, 'Suggest'),
+          h('div', { class: 'nudge' },
+            h('span', null, 'Tighter'),
             stepper(Q.sug, function (v) { Q.sug = v; render(); }, 2, 'side-sug'),
-            h('label', { class: 'check', style: 'font-size:12px;min-height:0' }, h('input', { type: 'checkbox', checked: Q.preview, style: 'accent-color:#1d4ed8', onchange: function (ev) { Q.preview = ev.target.checked; render(); } }), 'Preview in strings')),
-          h('label', { for: 'sd-side-note', class: 'small', style: 'font-weight:600' }, 'Comment'),
-          h('textarea', { id: 'sd-side-note', class: 'note', rows: 2, 'data-fk': 'side-note', value: Q.draft, oninput: function (ev) { Q.draft = ev.target.value; } }),
+            h('span', null, 'Looser'),
+            check('Preview', Q.preview, function (v) { Q.preview = v; render(); })),
+          h('textarea', { class: 'note', rows: 3, 'aria-label': 'Note on ' + r.name, 'data-fk': 'side-note', value: Q.draft, oninput: function (ev) { Q.draft = ev.target.value; } }),
           h('button', { type: 'button', class: 'btn primary', style: 'align-self:flex-end', onclick: function () {
             var text = (Q.draft || '').trim();
-            if (!text && !Q.sug) { toast('Write a comment or suggest a value first.'); return; }
+            if (!text && !Q.sug) { toast('Write a note, or make it tighter or looser.'); return; }
             N.add({ anchor: { type: 'side', glyph: r.name, side: Q.side }, master: mid, type: Q.type, suggest: Q.sug || null, text: text || '(no comment)' });
             Q.draft = '';
             render();
-            toast('Annotation added.');
-          } }, 'Add'),
-          thread.map(function (a) { return threadItem(a); })));
+            toast('Note added');
+          } }, 'Add note')));
     }
 
     // ------------------------------------------------------------------ glyphs: drawing and marking
 
-    var PEN = '#dc2626', HIGHLIGHT = '#f59e0b';
+    var PEN = '#dc2626';
 
     var units = SD.units;
     function typeOf(a) { return SD.TYPES[a.type] || SD.TYPES.question; }
@@ -2635,7 +2776,7 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
     /**
      * One glyph, in the coordinates of its current outline (y up).
      * opts: frame [x0,y0,x1,y1], from, to, dx (moves from onto to), show 'cur' | 'base' | 'both',
-     *       edges {cur, base}, halos [points], marks [{pts, color, n, faded}], edit (S.form), cls, ink, label
+     *       edges {cur, base}, marks [{pts, color, n, faded}], edit (S.form), cls, ink, label
      */
     function glyphSvg(opts) {
       var f = opts.frame, both = opts.show === 'both', g = sv('g', { transform: 'scale(1 -1)' });
@@ -2648,8 +2789,6 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
         if (e.cur) e.cur.forEach(function (x) { line(x, lo, x, hi, '#b9b9b2'); });
         if (e.base) e.base.forEach(function (x) { line(x, lo, x, hi, PREV, '4 3'); });
       }
-      // under the fills, so the slivers that differ keep their colour
-      if (opts.halos && opts.halos.length) g.appendChild(sv('path', { class: 'halo', d: opts.halos.map(pathOf).join(''), fill: 'none', stroke: HIGHLIGHT }));
       if ((both || opts.show === 'base') && opts.from && ensure(opts.from)) {
         g.appendChild(sv('use', { href: '#o-' + opts.from, transform: 'translate(' + (opts.dx || 0) + ' 0)', fill: both ? PREV : opts.ink || '#18181b', opacity: both ? PREV_OPACITY : null }));
       }
@@ -2759,47 +2898,30 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
 
     function GlyphForm(name) {
       var F = formFor(name);
-      return h('section', { class: 'blk', style: 'gap:10px' },
-        h('h3', { class: 'cap' }, 'Annotate'),
-        typeChips(F.type, function (t) { F.type = t; render(); }, SD.GLYPH_TYPES),
-        h('label', { for: 'sd-glyph-note', class: 'small', style: 'font-weight:600' }, 'Comment'),
-        h('textarea', { id: 'sd-glyph-note', class: 'note', rows: 3, 'data-fk': 'glyph-note', value: F.draft, oninput: function (e) { F.draft = e.target.value; } }),
+      return h('section', { class: 'blk', style: 'gap:12px' },
+        h('textarea', { class: 'note', rows: 3, 'aria-label': 'Note on ' + name, 'data-fk': 'glyph-note', value: F.draft,
+          oninput: function (e) { F.draft = e.target.value; }, onkeydown: submitOnCmdEnter(addGlyphNote) }),
+        typeChips(F.type, function (t) { F.type = F.type === t ? null : t; render(); }, SD.GLYPH_TYPES),
         h('div', { class: 'formfoot' },
           F.mark ? h('button', { type: 'button', class: 'linkbtn', onclick: function () { F.mark = null; render(); } }, 'Remove mark') : null,
           h('span', { class: 'spacer' }),
-          h('button', { type: 'button', class: 'btn primary', onclick: addGlyphNote }, 'Add')));
+          h('button', { type: 'button', class: 'btn primary', onclick: addGlyphNote }, 'Add note')));
     }
     function addGlyphNote() {
       var F = S.form, text = (F.draft || '').trim(), lay = M.cur.layer(F.mid, F.glyph);
-      if (!F.type) { toast('Pick what kind of note this is first: too heavy, shape, …'); return; }
-      if (!text && !F.mark) { toast('Write a comment or mark the glyph first.'); return; }
+      if (!text && !F.mark && !F.type) { toast('Write a note, or mark a spot on the letter.'); return; }
       var anchor = { type: 'glyph', glyph: F.glyph, o: lay ? lay.o : null };
       if (F.mark) anchor[F.mark.length > 2 ? 'path' : 'at'] = F.mark;
-      N.add({ anchor: anchor, master: F.mid, type: F.type, suggest: null, text: text || '(no comment)' });
+      var note = N.add({ anchor: anchor, master: F.mid, type: F.type || 'question', suggest: null, text: text || '(no comment)' });
       F.type = null; F.draft = ''; F.mark = null;
+      if (S.view === 'proof') S.proof.glyph = null;
+      S.ui.fresh = note.id;
       render();
-      toast('Annotation added.');
+      toast('Note added');
     }
     function GlyphThread(name) {
       var list = glyphNotes(name);
-      return list.length ? h('section', { class: 'blk' }, h('h3', { class: 'cap' }, 'This glyph'), list.map(threadItem)) : null;
-    }
-
-    function GlyphInspector(name) {
-      var base = B(), C = S.cmp, F = formFor(name), fig = figureFor(name, base);
-      var changed = fig.diff && !fig.diff.same, show = 'cur';
-      if (changed && !fig.diff.added && C.view !== 'stacked') show = C.hold || (C.view === 'switch' && C.showPrev) ? 'base' : C.view === 'overlay' ? 'both' : 'cur';
-      return h('aside', { class: 'side', 'aria-label': 'Glyph inspector' },
-        h('div', { class: 'glyphhead' },
-          h('h2', null, name),
-          changed ? h('button', { type: 'button', class: 'changebtn', title: 'Show in Changed shapes', onclick: function () { openShape(name); } },
-            fig.diff.added ? 'New' : 'Δ' + units(fig.diff.max)) : null,
-          h('span', { class: 'spacer' }),
-          h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Deselect', title: 'Deselect', onclick: function () { S.proof.glyph = null; render(); } }, icon('M6 6l12 12M18 6L6 18'))),
-        fig.to ? h('div', { class: 'pad', title: 'Click or circle a spot' },
-          glyphSvg({ frame: fig.frame, from: fig.from, to: fig.to, dx: fig.dx, show: show, edges: { cur: fig.edges.cur }, marks: marksOn(name, S.mid, F), edit: F, cls: 'small', label: name })) : null,
-        GlyphForm(name),
-        GlyphThread(name));
+      return list.length ? h('section', { class: 'blk' }, list.map(threadItem)) : null;
     }
 
     /** in Notes: the drawing the note was written on, and today's if it was redrawn */
@@ -2891,25 +3013,24 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
       var detail = d && !d.added && !d.removed ? changeFrame(d, fig.frame) : null;
       var frame = Q.zoom && detail ? detail : fig.frame;
       var editable = cur.has(name) && !!fig.to, F = editable ? formFor(name) : null, marks = marksOn(name, mid, F);
-      function pane(show, halos, edit) {
+      function pane(show, edit) {
         return h('div', { class: 'pad', title: edit ? 'Click or circle a spot' : null },
-          glyphSvg({ frame: frame, from: fig.from, to: fig.to, dx: fig.dx, show: show, halos: C.highlight && d ? halos : null,
+          glyphSvg({ frame: frame, from: fig.from, to: fig.to, dx: fig.dx, show: show,
             edges: show === 'both' ? fig.edges : { cur: show === 'cur' ? fig.edges.cur : null, base: show === 'base' ? fig.edges.base : null },
             marks: marks, edit: edit, cls: 'big', label: name }));
       }
       var stage;
       if (C.view === 'stacked') {
         stage = h('div', { class: 'sides' },
-          h('div', null, h('span', { class: 'stacklab' }, base.label), pane('base', d && d.was, null)),
-          h('div', null, h('span', { class: 'stacklab' }, CURRENT), pane('cur', d && d.now, F)));
+          h('div', null, h('span', { class: 'stacklab' }, base.label), pane('base', null)),
+          h('div', null, h('span', { class: 'stacklab' }, CURRENT), pane('cur', F)));
       } else if (C.view === 'switch') {
-        stage = [h('span', { class: 'stacklab' }, showing ? base.label : CURRENT), pane(showing ? 'base' : 'cur', null, F)];
+        stage = [h('span', { class: 'stacklab' }, showing ? base.label : CURRENT), pane(showing ? 'base' : 'cur', F)];
       } else {
-        stage = [pane(showing ? 'base' : d && d.added ? 'cur' : 'both', showing ? null : d && d.was.concat(d.now), F),
+        stage = [pane(showing ? 'base' : d && d.added ? 'cur' : 'both', F),
           h('div', { class: 'shapelegend' },
             h('span', { class: 'item' }, swatch('#18181b', CUR_OPACITY), CURRENT),
-            h('span', { class: 'item' }, swatch(PREV, PREV_OPACITY), base.label),
-            C.highlight && d && !d.added && !d.removed ? h('span', { class: 'item' }, swatch(HIGHLIGHT, 0.45), 'Changed') : null)];
+            h('span', { class: 'item' }, swatch(PREV, PREV_OPACITY), base.label))];
       }
 
       // the glyph in words, with the text held still
@@ -2940,8 +3061,9 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
         context);
 
       var comps = row.composites, side = h('aside', { class: 'side', 'aria-label': 'Shape details' },
-        editable ? GlyphForm(name) : null,
+        h('h2', { class: 'mhead' }, 'Notes'),
         GlyphThread(name),
+        editable ? GlyphForm(name) : null,
         comps.length ? h('section', { class: 'blk' }, h('h3', { class: 'cap' }, 'Same change'),
           h('div', { class: 'gchips' }, [row.name].concat(comps.slice(0, 60)).map(function (g) {
             return h('button', { type: 'button', class: 'gchip' + (g === name ? ' key' : ''), title: g, 'aria-label': g, onclick: function () { Q.sel = g; Q.zoom = false; render(); } }, pic([g], 19));
@@ -2954,8 +3076,9 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
 
     function App() {
       if (comparisonOnly(S.view) && !B()) S.view = 'proof';
-      var view = S.view === 'notes' ? NotesView() : S.view === 'pairs' ? PairsChanges() : S.view === 'glyphs' ? GlyphsChanges() : S.view === 'shapes' ? ShapesChanges() : ProofView();
-      return h('div', { class: 'app' }, Header(), Nav(), CompareRow(), view);
+      var changes = comparisonOnly(S.view);
+      var view = S.view === 'pairs' ? PairsChanges() : S.view === 'glyphs' ? GlyphsChanges() : S.view === 'shapes' ? ShapesChanges() : ProofView();
+      return h('div', { class: 'app' + (changes ? ' changes' : '') }, Header(), changes ? ChangesBar() : null, view);
     }
 
     /**
@@ -2973,16 +3096,9 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
       var y = window.scrollY;
       var next = App();
       var oldApp = root.firstChild;
-      var keepOld = keep && oldApp ? oldApp.querySelector(':scope > [data-keep="' + keep + '"]') : null;
-      var keepNew = keep ? next.querySelector(':scope > [data-keep="' + keep + '"]') : null;
-      if (keepOld && keepNew) {
-        var kids = Array.prototype.slice.call(next.children), k = kids.indexOf(keepNew);
-        Array.prototype.slice.call(oldApp.children).forEach(function (c) { if (c !== keepOld) c.remove(); });
-        kids.slice(0, k).forEach(function (c) { oldApp.insertBefore(c, keepOld); });
-        kids.slice(k + 1).forEach(function (c) { oldApp.appendChild(c); });
-      } else {
-        root.replaceChildren(next);
-      }
+      var keepOld = keep && oldApp ? oldApp.querySelector('[data-keep="' + keep + '"]') : null;
+      var keepNew = keep ? next.querySelector('[data-keep="' + keep + '"]') : null;
+      if (!(keepOld && keepNew && graft(oldApp, next, keepOld, keepNew))) root.replaceChildren(next);
       Array.prototype.forEach.call(root.querySelectorAll('[data-sk]'), function (el) { var k = el.getAttribute('data-sk'); if (scrolls[k]) { el.scrollLeft = scrolls[k][0]; el.scrollTop = scrolls[k][1]; } });
       if (fk) {
         var el = root.querySelector('[data-fk="' + fk + '"]');
@@ -2993,16 +3109,38 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
       }
       window.scrollTo(0, y);
       afterRender.splice(0).forEach(function (fn) { fn(); });
+      S.ui.fresh = null; // a new note glows once
       fitMarks();
     }
     var afterRender = [];
+
+    /**
+     * Put the new page in place of the old one around keepOld, which stays in the
+     * document with its ancestors; keepNew marks its place in the new page. False,
+     * with nothing changed, when the two don't sit in matching places.
+     */
+    function graft(oldApp, next, keepOld, keepNew) {
+      var olds = [keepOld], news = [keepNew], i;
+      while (olds[0] !== oldApp) olds.unshift(olds[0].parentNode);
+      while (news[0] !== next) news.unshift(news[0].parentNode);
+      if (olds.length !== news.length) return false;
+      for (i = 0; i < olds.length - 1; i++) if (olds[i].tagName !== news[i].tagName || olds[i].className !== news[i].className) return false;
+      for (i = 0; i < olds.length - 1; i++) {
+        var op = olds[i], np = news[i], ok = olds[i + 1], nk = news[i + 1];
+        var kids = Array.prototype.slice.call(np.childNodes), k = kids.indexOf(nk);
+        Array.prototype.slice.call(op.childNodes).forEach(function (c) { if (c !== ok) c.remove(); });
+        kids.slice(0, k).forEach(function (c) { op.insertBefore(c, ok); });
+        kids.slice(k + 1).forEach(function (c) { op.appendChild(c); });
+      }
+      return true;
+    }
 
     // the Changed pairs string is sized to its stage; refit when the window changes size
     var resizeTimer = null;
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
       fitMarks();
-      resizeTimer = setTimeout(function () { if (S.view === 'pairs') render(); }, 120);
+      resizeTimer = setTimeout(function () { if (S.view === 'pairs' || (S.view === 'proof' && (S.proof.fit || S.proof.sel || S.proof.glyph))) render(); }, 120);
     });
 
     // Option (Alt) on its own works like holding the Hold button, also while typing in the
@@ -3016,6 +3154,10 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
       if (later) setTimeout(render, 0); else render();
     }
     document.addEventListener('keyup', function (e) { if (e.key === 'Alt') releaseKeyHold(false); });
+    // the view options close on a click anywhere else
+    document.addEventListener('pointerdown', function (e) {
+      if (S.ui.menu && !(e.target.closest && e.target.closest('.menuwrap'))) { S.ui.menu = false; render(); }
+    });
     window.addEventListener('blur', function () { releaseKeyHold(false); });
 
     document.addEventListener('keydown', function (e) {
@@ -3030,8 +3172,11 @@ pre.export { margin: 0; max-height: 480px; overflow: auto; padding: 14px 16px; b
       // a combination: give the key to the page first, then redraw
       releaseKeyHold(true);
       var t = e.target;
+      // Esc in the note box closes it, like Cancel
+      if (e.key === 'Escape' && t && t.closest && t.closest('.pop') && S.view === 'proof') { closeComposer(); return; }
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
       if (e.key === 'Escape') {
+        if (S.ui.menu) { S.ui.menu = false; render(); return; }
         // the mark first, then the selection
         if (S.form.mark && ((S.view === 'proof' && S.proof.glyph) || S.view === 'shapes')) { S.form.mark = null; render(); return; }
         if (S.view === 'proof' && (S.proof.sel || S.proof.glyph)) { S.proof.sel = null; S.proof.glyph = null; render(); return; }
