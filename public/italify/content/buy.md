@@ -9,27 +9,31 @@
 
 ## Organisation size {#size}
 
-Are you freelancing for a foundry? Working on a custom font? Then your client’s organisation size is what counts.
+Count everyone who works for the organisation, employed or freelance. Freelancing for a foundry, or working on a custom font? Then your client’s organisation size is what counts – whichever is larger.
 
 <!-- The size picker is wired up in buy: the chosen size prices
      every option below and the order. Keep the names in sync with the
-     table headings below, which is what the script matches on. -->
+     table headings below, which is what the script matches on.
+     data-max-seats: the most seats the size can have (a seat is a
+     person; none = only the stepper's own cap). The Worker holds the
+     same numbers (SIZE_SEATS) and refuses more; test.mjs checks the
+     two agree. -->
 <div class="choice-grid size-picker" id="size-picker" role="radiogroup" aria-label="Organisation size">
-	<button type="button" class="choice-card size-option" data-size="thin" role="radio" aria-checked="true">
+	<button type="button" class="choice-card size-option" data-size="thin" data-max-seats="1" role="radio" aria-checked="true">
 		<span class="choice-name">Thin</span>
-		<span class="choice-desc">1 employee</span>
+		<span class="choice-desc">1 person</span>
 	</button>
-	<button type="button" class="choice-card size-option" data-size="light" role="radio" aria-checked="false">
+	<button type="button" class="choice-card size-option" data-size="light" data-max-seats="3" role="radio" aria-checked="false">
 		<span class="choice-name">Light</span>
-		<span class="choice-desc">2–3 employees</span>
+		<span class="choice-desc">2–3 people</span>
 	</button>
-	<button type="button" class="choice-card size-option" data-size="medium" role="radio" aria-checked="false">
+	<button type="button" class="choice-card size-option" data-size="medium" data-max-seats="7" role="radio" aria-checked="false">
 		<span class="choice-name">Medium</span>
-		<span class="choice-desc">4–7 employees</span>
+		<span class="choice-desc">4–7 people</span>
 	</button>
 	<button type="button" class="choice-card size-option" data-size="bold" role="radio" aria-checked="false">
 		<span class="choice-name">Bold</span>
-		<span class="choice-desc">8+ employees</span>
+		<span class="choice-desc">8+ people</span>
 	</button>
 </div>
 
@@ -95,15 +99,18 @@ Unlimited masters while the pass runs. It starts when you start it in Italify.
 
 ## Seats {#seats}
 
-One seat is one person, on up to three Macs. Each extra seat is 80% off.
+One seat is one person, on up to three Macs – and no more seats than your organisation size has people. Each extra seat is 80% off.
 
 <!-- Seats: the first at full price, each further one at 20 % – the
-     same rule the Worker prices from, server-side. -->
+     same rule the Worker prices from, server-side. The stepper stops at
+     the chosen size's data-max-seats; buy then fills in the note
+     below to say why. -->
 <div class="seat-stepper" id="seat-stepper">
 	<button type="button" id="seats-down" aria-label="One seat fewer">−</button>
 	<output id="seats-value" aria-live="polite">1 seat</output>
 	<button type="button" id="seats-up" aria-label="One seat more">+</button>
 </div>
+<p class="seat-note" id="seat-note" aria-live="polite" hidden></p>
 
 ## Your details {#order}
 
@@ -218,6 +225,14 @@ For the invoice. Your licence key is sent to the email you enter during payment.
 **Student, or working on a minority script?** Get in touch for free master credits for your whole project: sebastian.carewe<span class="email-protected"></span>
 
 ## FAQ {#faq}
+
+#### Which organisation size is mine?
+
+Count everyone who works for the organisation, employees and freelancers alike. Working alone, that’s Thin. A one-person studio working with two freelancers is three people: Light. If you freelance for a foundry or make a custom font for a client, the client’s size counts.
+
+#### How many seats can I buy?
+
+One for each person who uses Italify, up to as many people as your organisation size covers: one for Thin, three for Light, seven for Medium. Bold covers eight people or more.
 
 #### Is a credit tied to a single file or project?
 

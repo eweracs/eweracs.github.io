@@ -2,7 +2,7 @@
 
 @lede The End User Licence Agreement for Italify.
 
-Copyright © 2026 Sebastian Carewe. All rights reserved. Last updated 10 October 2026.
+Copyright © 2026 Sebastian Carewe. All rights reserved. Last updated 3 December 2026.
 
 Italify (the “Software”, comprising the Glyphs plugin bundle and its documentation) is commercial, proprietary software. It is licensed, not sold. By downloading, installing or using the Software, or by purchasing a licence, you agree to these terms.
 
@@ -17,9 +17,11 @@ Subject to these terms, Sebastian Carewe (the “Licensor”) grants you a non-e
 
 Fonts and other works you produce with the Software are yours. This agreement places no restrictions on them.
 
-## 2. Seats and devices {#seats}
+## 2. Organisation size, seats and devices {#seats}
 
-A licence is sold per **seat**. One seat is intended for one person and covers up to **three Macs** registered to the licence. Additional seats extend that allowance by three Macs each. The Macs covered by a licence must belong to the individual, studio or foundry the licence was issued to.
+Licences are priced by the size of the **organisation** they are for: the individual, studio or foundry the licence is issued to – or, where you work for a client (for example as a freelancer, or on a commissioned font), that client. An organisation’s size counts everyone who works for it, employed or freelance: **Thin** is one person, **Light** two or three, **Medium** four to seven and **Bold** eight or more. A licence must be bought at the size of the organisation it is for; a licence bought at a smaller size does not cover that organisation’s use of the Software.
+
+A licence is sold per **seat**. One seat is intended for one person and covers up to **three Macs** registered to the licence. Additional seats extend that allowance by three Macs each. A licence can have no more seats than its size has people: one for Thin, three for Light and seven for Medium. Seats may be used by anyone who works for the organisation, employed or freelance, for the organisation’s work.
 
 When a licence key or code is entered, the Software registers the Mac with the Licensor’s licence server and receives a signed confirmation. A code counts on a Mac only with such a confirmation. Macs unused for six months release their place automatically; the Licensor can also release a Mac on request, for example when a computer is replaced. Circumventing the device allowance is a breach of these terms.
 
@@ -38,7 +40,7 @@ Each request carries the licence code or key (with the identifiers of the licenc
 You may not:
 
 - redistribute, resell, rent, lease, host or otherwise make the Software, licence codes or licence keys available to third parties;
-- share licence codes or keys outside the individual, studio or foundry they were issued to, or use one seat for several people;
+- share licence codes or keys with anyone who does not work for the organisation they were issued to, or use one seat for several people;
 - reverse engineer, decompile or disassemble the Software, or circumvent or attempt to circumvent its licence enforcement or device registration, except to the extent such a restriction is prohibited by applicable law;
 - remove or alter proprietary notices.
 

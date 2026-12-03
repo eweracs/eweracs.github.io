@@ -296,6 +296,9 @@
 	.seat-stepper button:hover:not(:disabled) { background: var(--color-muted); }
 	.seat-stepper button:disabled { color: var(--color-border); cursor: default; }
 	.seat-stepper output { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+	/* Why the stepper stops: the chosen size has no more people. */
+	.seat-note { margin: 12px 0 0; font-size: 16px; line-height: 24px; color: var(--color-secondary); }
+	.seat-note[hidden] { display: none; }
 
 	/* ---- Your details ---- */
 	.order-form {
@@ -563,7 +566,9 @@ var DEFAULT_PASS = "month";
 
 // Seats: the first at the package price, every further one at 20 % of
 // it. The Worker recomputes the same figure from the package key and the
-// seat count, so this is display only.
+// seat count, so this is display only. MAX_SEATS is the stepper's own
+// cap; a size may have fewer (its card's data-max-seats – a seat is a
+// person), which the Worker enforces too.
 var EXTRA_SEAT_FACTOR = 0.2;
 var MAX_SEATS = 10;
 
@@ -651,6 +656,7 @@ document.addEventListener("italify:rendered", function () {
 	var seatsDown = document.getElementById("seats-down");
 	var seatsUp = document.getElementById("seats-up");
 	var seatsValue = document.getElementById("seats-value");
+	var seatNote = document.getElementById("seat-note");
 	var country = document.getElementById("order-country");
 	var vatRow = document.getElementById("order-vat-row");
 	var vatInput = document.getElementById("order-vat");
@@ -722,6 +728,24 @@ document.addEventListener("italify:rendered", function () {
 				.map(function (key) { return passColumns[key].name; }),
 		};
 	}).filter(Boolean);
+
+	// ---- Seats per size, read off the size cards ----------------------------
+	// A seat is a person, so a size has at most as many seats as it has
+	// people: its card's data-max-seats (none: no limit of its own).
+	var sizeSeats = {}, sizeNames = {};
+	if (sizePicker) Array.prototype.forEach.call(sizePicker.querySelectorAll(".size-option"), function (card) {
+		var most = Number(card.dataset.maxSeats);
+		var name = card.querySelector(".choice-name");
+		sizeSeats[card.dataset.size] = most > 0 ? most : Infinity;
+		sizeNames[card.dataset.size] = name ? name.textContent.trim() : card.dataset.size;
+	});
+	function seatsCovered(key) {
+		return sizeSeats[key] || Infinity;
+	}
+	// The smallest size that can have `n` seats.
+	function sizeFor(n) {
+		return SIZES.filter(function (key) { return seatsCovered(key) >= n; })[0] || SIZES[SIZES.length - 1];
+	}
 
 	// ---- State ----------------------------------------------------------
 	var size = SIZES[0];
@@ -819,7 +843,7 @@ document.addEventListener("italify:rendered", function () {
 	if (kindPicker) radioGroup(kindPicker, ".kind-option", function (card) { kind = card.dataset.kind; update(); });
 	if (renewBox) renewBox.addEventListener("change", update);
 	if (seatsDown) seatsDown.addEventListener("click", function () { seats = Math.max(1, seats - 1); update(); });
-	if (seatsUp) seatsUp.addEventListener("click", function () { seats = Math.min(MAX_SEATS, seats + 1); update(); });
+	if (seatsUp) seatsUp.addEventListener("click", function () { seats = Math.min(MAX_SEATS, seatsCovered(size), seats + 1); update(); });
 
 	// ---- Pricing -------------------------------------------------------------------
 	function passFor(slug) {
@@ -841,6 +865,8 @@ document.addEventListener("italify:rendered", function () {
 	}
 	// What goes to the Worker: { package, base, label, renewing, per }.
 	function chosen() {
+		// More seats than the size has people: the Worker would refuse it.
+		if (seatsChosen() > seatsCovered(size)) return null;
 		if (kind === "credits") {
 			var pack = packs[packIndex];
 			if (!pack || pack.prices[size] === null) return null;
@@ -871,7 +897,19 @@ document.addEventListener("italify:rendered", function () {
 		// credits can be added to it.
 		var noPasses = !!(topUp && topUp.renews);
 		if (noPasses) kind = "credits";
-		if (sizePicker) markChosen(sizePicker, ".size-option", function (card) { return card.dataset.size === size; });
+		// A top-up's seats are the licence's, so a size with fewer people
+		// is out; otherwise the seats come down to what the size covers.
+		if (topUp) {
+			if (seatsCovered(size) < topUp.seats) size = sizeFor(topUp.seats);
+		} else {
+			seats = Math.min(seats, seatsCovered(size));
+		}
+		if (sizePicker) {
+			Array.prototype.forEach.call(sizePicker.querySelectorAll(".size-option"), function (card) {
+				card.disabled = !!topUp && seatsCovered(card.dataset.size) < topUp.seats;
+			});
+			markChosen(sizePicker, ".size-option", function (card) { return card.dataset.size === size; });
+		}
 		if (kindPicker) {
 			markChosen(kindPicker, ".kind-option", function (card) { return card.dataset.kind === kind; });
 			var timeCard = kindPicker.querySelector('[data-kind="time"]');
@@ -923,8 +961,19 @@ document.addEventListener("italify:rendered", function () {
 		// Seats.
 		var n = seatsChosen();
 		if (seatsValue) seatsValue.textContent = n === 1 ? "1 seat" : n + " seats";
+		var covered = seatsCovered(size);
 		if (seatsDown) seatsDown.disabled = !!topUp || n <= 1;
-		if (seatsUp) seatsUp.disabled = !!topUp || n >= MAX_SEATS;
+		if (seatsUp) seatsUp.disabled = !!topUp || n >= Math.min(MAX_SEATS, covered);
+		// Stopped by the size rather than the stepper: say why.
+		if (seatNote) {
+			var atSizeLimit = !topUp && covered < MAX_SEATS && n >= covered;
+			var why = !atSizeLimit ? "" : (covered === 1
+				? sizeNames[size] + " covers one person, so it has one seat."
+				: sizeNames[size] + " covers up to " + covered + " people, so it has up to " + covered + " seats.")
+				+ " For more, choose a larger organisation size.";
+			seatNote.hidden = !atSizeLimit;
+			if (seatNote.textContent !== why) seatNote.textContent = why;
+		}
 
 		// Summary.
 		var item = chosen();
@@ -1021,9 +1070,12 @@ document.addEventListener("italify:rendered", function () {
 				}
 				applyTopUp({ key: data.key, seats: data.seats, renews: !!data.renews });
 				// A top-up is for all the licence's seats; fewer seats are a
-				// licence of their own.
+				// licence of their own. Its seats rule out the smaller sizes.
+				var least = sizeFor(data.seats);
 				setLicenceNote("Adding to " + (data.key || "your licence") + ", "
 					+ data.seats + (data.seats === 1 ? " seat." : " seats.")
+					+ (least !== SIZES[0] ? " With that many seats, it takes " + sizeNames[least]
+						+ (seatsCovered(least) < Infinity ? " or larger." : ".") : "")
 					+ (data.renews ? " Its pass renews automatically, so only master credits can be added." : "")
 					+ " For a different number of seats, leave the field empty to get a separate licence.",
 					false);
