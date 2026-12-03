@@ -85,13 +85,15 @@ Selecting several glyphs that resolve to **different** values shows “Multiple 
 
 You can keep your sources upright and let Italify run when instances are generated. This can be useful while the upright masters are still in development and a quick italic is needed for previewing.
 
-Add a `Filter` custom parameter to an instance (Font Info → Exports) with a value like:
+Add a `PreFilter` custom parameter to an instance (Font Info → Exports) with a value like:
 
 ```
 Italify;angle:9.5;curveCorrection:0.8;diagonalCorrection:0.9;stemCompensation:1;keepTerminalAngle:1;keepTerminalPosition:1;taggedDiagonalsOnly:1;keepExtremes:0;autoDetectTerminals:1;nonOrthogonalTerminalsOnly:0
 ```
 
-Instead of typing this out, simply open the filter dialogue, set your desired parameters, and choose *Copy Filter Parameter* from the dialogue’s gear menu. All arguments are optional and named, so partial parameters like `Italify;angle:10` work and fall back to the defaults above.
+**Important:** Using a *Filter* parameter instead of a *PreFilter* will make Italify run on the outlines after overlap removal, which can jumble tags. Run Italify as a PreFilter.
+
+Instead of typing this out, simply open the filter dialogue, set your desired parameters, and choose *Copy PreFilter Parameter* from the dialogue’s gear menu. All arguments are optional and named, so partial parameters like `Italify;angle:10` work and fall back to the defaults above.
 
 Four arguments are **switches** rather than values: **`keepExtremes`**, **`taggedDiagonalsOnly`**, **`autoDetectTerminals`** and **`nonOrthogonalTerminalsOnly`**. Write them as `1` or `0` (`true`/`false` and `yes`/`no` are accepted too). `taggedDiagonalsOnly` mirrors the [advanced setting](#hidden-settings) *Correct tagged diagonals only* and is on unless you set it to `0`. `autoDetectTerminals` and `nonOrthogonalTerminalsOnly` mirror the advanced settings *Auto-detect terminals* and *Only detect non-orthogonal terminals*: left out, every terminal is detected.
 
