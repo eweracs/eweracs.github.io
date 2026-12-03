@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "build": 1,
-  "date": "2026-11-11",
-  "notes": "First release."
+  "version": "1.1",
+  "build": 2,
+  "date": "2026-11-12",
+  "notes": "Particles: targets that are never built, only combined in other targets' extends (e.g. VAR + Web). Targets have a flavour (CFF, TT) and a type (static, variable); variable CFF needs Glyphs 4. The proof PDF is opt-in, and Font Proofer is checked for before a build."
 }
