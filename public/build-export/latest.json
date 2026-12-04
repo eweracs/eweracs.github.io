@@ -1,6 +1,6 @@
 {
-  "version": "1.1",
-  "build": 2,
-  "date": "2026-11-12",
-  "notes": "Particles: targets that are never built, only combined in other targets' extends (e.g. VAR + Web). Targets have a flavour (CFF, TT) and a type (static, variable); variable CFF needs Glyphs 4. The proof PDF is opt-in, and Font Proofer is checked for before a build."
+  "version": "1.2",
+  "build": 3,
+  "date": "2026-12-04",
+  "notes": "The proof PDF is made with Font Proofer's command-line tool (Font Proofer 1.9 or later): Style Comparison sections, each style's pages numbered, and italic glyph boxes measured as in Glyphs. Any saved font can be built; foundry settings, a folder layout and the build configurator; Terminal launchers are optional. New in the Export pane: Clear target folders first and Build all sources in config. Roman and Italic variable fonts from one source each get their own slope."
 }
