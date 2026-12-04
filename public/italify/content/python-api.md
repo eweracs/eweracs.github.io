@@ -389,6 +389,8 @@ Remove nodes from whichever diagonal owns them.
 
 Handles whose curve has **both** on-curve ends in the diagonal are locked in as extras; removing one is refused with `lockedHandle` until you take an end out of the diagonal.
 
+An off-curve handle can only be an extra while the on-curve node it belongs to is a corner or an extra of the same diagonal. `add_extras` (and `add_diagonal` / `add_diagonal_explicit` for their extras) skips handles whose node isn’t – pass the node in the same call to add both; when only such handles are left, `add_extras` refuses with [`handleWithoutOncurve`](#refusals). Likewise, `remove_extras` on an on-curve node also removes the handle extras that would be left without it.
+
 ## Diagonal objects {#diagonal-objects}
 
 An `ItalifyDiagonal` reference lets you read and drive a diagonal directly instead of using methods to define and read it.
@@ -637,7 +639,7 @@ Run the diagonal [auto-tagger](handbook/diagonals#creating-diagonals) on the lay
 
 **`auto_link_anchors(layer, anchor_names=None, exclude=None, all_masters=False)`**
 
-Run the [anchor auto-linker](handbook/anchor-links#auto-link) on the layer: an anchor sitting on a path intersection links to it, an anchor sitting on a curve gets an x/y-intersection link onto it, every other anchor links to its nearest on-curve node – limited to the kinds ticked under *Auto-link anchors to* in the Advanced settings. Anchors that already have a link are never touched. Unlike the menu, the anchors can be chosen by name – list the ones to link, or the ones to leave alone. Names are **patterns**: `*` matches any run of characters, so `*top*` covers `top`, `_top`, `topright` and `_topright`; a name without `*` must match exactly. Patterns are resolved against each layer’s own anchors.
+Run the [anchor auto-linker](handbook/anchor-links#auto-link) on the layer: an anchor sitting on a path intersection links to it, an anchor sitting on a curve gets an x/y-intersection link onto it, every other anchor links to its nearest on-curve node, if one lies within 220‰ of the UPM (220 units in a 1000 UPM font) – limited to the kinds ticked under *Auto-link anchors to* in the Advanced settings. An anchor farther than that from every node stays unlinked. Anchors that already have a link are never touched. Unlike the menu, the anchors can be chosen by name – list the ones to link, or the ones to leave alone. Names are **patterns**: `*` matches any run of characters, so `*top*` covers `top`, `_top`, `topright` and `_topright`; a name without `*` must match exactly. Patterns are resolved against each layer’s own anchors.
 
 *Parameters:*
 
@@ -886,6 +888,7 @@ When a write is refused, `result.reason` is one of these machine codes (`result.
 | `notLineAdjacent` | The two nodes must be corners joined by one line or curve segment (anchored edge). |
 | `cornersNotDiagonal` | The two corners must be diagonally opposed (hinge). |
 | `lockedHandle` | Those handles stay extras while both ends of their curve belong to the diagonal. |
+| `handleWithoutOncurve` | Handles can only become extras when the on-curve node they belong to is part of the diagonal – select that node too. |
 | `notFound` | No matching diagonal, anchor, or node was found on the layer. |
 | `trialBlocked` | The action requires a licensed copy of Italify. |
 | `masterNotActivated` | The layer’s master hasn’t been activated with a licence credit. |

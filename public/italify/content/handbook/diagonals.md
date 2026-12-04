@@ -65,7 +65,7 @@ alt: Two diagonals, one selected, one unselected, with the extra nodes visible.
 caption: The extra nodes are marked with slightly smaller halos than corner nodes.
 ```
 
-**Note:** Adding offcurve nodes to a diagonal (as extras) opts them out of curve correction. Offcurve nodes belonging to a curve segment whose ends are extras are automatically included as extra nodes.
+**Note:** Adding handles to a diagonal (as extras) opts them out of curve correction.
 
 ## Rearranging corners {#corner-swap}
 

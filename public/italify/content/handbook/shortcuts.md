@@ -21,7 +21,7 @@ The single-letter keys are the defaults: each of them – and the [[C]] that act
 | [[⌫]]               | Remove tag / diagonal / Fix Point / Curve Flow setting; with a corner clicked, delete that corner; with an anchor selected, clear its links |
 | [[↑]] / [[↓]]       | With a Fix Point or terminal knob clicked: raise / lower its value by 1 % ([[⇧]]: 10 %); with Curve Flow clicked (its handle or the extreme’s line): turn it by 0.5° ([[⇧]]: 5°) |
 | [[⌘A]]              | Cycle select-all: nodes → diagonals → tags → anchors and their combinations (present kinds only)           |
-| [[Tab]] / [[⇧Tab]]  | With one mark type selected (diagonal, tag or anchor), select the next / previous item of that type        |
+| [[Tab]] / [[⇧Tab]]  | Select the next / previous node along the path, as in Glyphs’ Select tool (a whole selected path steps to the next path); with a diagonal or anchor selected, select the next / previous diagonal or anchor |
 | [[⌘C]]              | Copy Selection – copies the selected diagonals / tags / anchor links (any mix)
 | [[⌘X]]              | Cut Selection – cuts the selected diagonals / tags / anchor links (any mix)                                        |
 | [[⌘V]] / [[⌘⌥V]]    | Paste whatever Italify items are on the clipboard (additive); [[⌘⌥V]] pastes into all masters          |

@@ -27,6 +27,8 @@ To correct a curve properly, Italify needs to know where it is vertical or horiz
 
 In such a case, select the corner. Drag the round handle to adjust the corner’s tangent, which Italify relies on. Or drag the extreme’s line itself. Handle and line belong together. Click either and use the arrow keys for half a degree at a time – 5° with [[⇧]]. A corner with a setting is marked with a teal diamond. *Reset Curve Flow* [[⌫]] removes it.
 
+**Terminals** are where this is needed most. Right-click and choose *Auto-Set Curve Flow for Terminals* (also in *Glyph ▸ Italify*). Italify will set the Curve Flow based on the terminal’s geometry automatically. Hold [[⌥]] to do it in every master.
+
 ```screenshot
 img: ../images/curveFlow.png
 caption: Curve Flow turns the tangent Italify derives the curve’s next extreme from – by its handle, or by the extreme’s line.
