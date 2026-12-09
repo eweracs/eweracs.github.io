@@ -9,7 +9,7 @@
 
 ## Organisation size {#size}
 
-Count everyone who works for the organisation, employed or freelance. Freelancing for a foundry, or working on a custom font? Then your client’s organisation size is what counts – whichever is larger.
+Count everyone who works for your organisation, whether employed or working freelance on this project. Freelancing for a foundry, or working on a custom font? Then your client’s organisation size counts instead – whichever is larger.
 
 <!-- The size picker is wired up in buy: the chosen size prices
      every option below and the order. Keep the names in sync with the
