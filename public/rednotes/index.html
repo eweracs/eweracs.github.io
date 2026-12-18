@@ -150,7 +150,8 @@ kbd { font-family: var(--sans); font-feature-settings: var(--sans-features); fon
 @media (max-width: 940px) { .margin { max-width: none; border-left: 0; border-top: 1px solid var(--line); } }
 .side { flex: 1 1 320px; max-width: 100%; display: flex; flex-direction: column; gap: 22px; padding: 22px 24px 32px; border-left: 1px solid var(--line); background: var(--soft); }
 .side.wide { flex-basis: 400px; }
-.list { flex: 1 1 300px; max-width: 100%; align-self: flex-start; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+/* min-width 0: the list keeps its width however long the names in it, which truncate */
+.list { flex: 1 1 300px; min-width: 0; max-width: 100%; align-self: flex-start; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 /* sticky only while list, stage and side panel sit side by side; stacked, it would cover the panel */
 @media (min-width: 1180px) { .list { position: sticky; top: 0; } }
 .list .rows { max-height: calc(100vh - 220px); min-height: 240px; overflow-y: auto; }
@@ -342,8 +343,11 @@ button.gchip { cursor: pointer; }
 .glyphhead h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 20px; font-weight: 600; }
 .formfoot { display: flex; align-items: center; gap: 8px; }
 .list .head.kinds { padding: 12px 14px; }
-.list .head.kinds .seg { display: flex; width: 100%; }
-.list .head.kinds .seg button { flex: 1 1 auto; }
+/* two to a row, the same width whatever the counts */
+.list .head.kinds .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+.list .head.kinds .seg.one { grid-template-columns: minmax(0, 1fr); }
+.list .head.kinds .seg button { display: block; min-width: 0; padding: 0 10px; line-height: 36px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list .head.kinds .seg button .n { margin-left: 6px; }
 .stage.shape { flex: 0 0 auto; min-height: 0; justify-content: flex-start; gap: 12px; padding: 18px 32px; }
 .sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
 .shapelegend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: var(--ink2); }
@@ -3719,7 +3723,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           r.added || r.removed ? null : h('span', { class: 'pill delta', title: 'Furthest the outline moved, in units' }, units(r.max)));
       });
       var listEl = h('aside', { class: 'list', 'aria-label': 'Changed shapes' },
-        h('div', { class: 'head kinds' }, seg(kinds, Q.filter, function (v) { Q.filter = v; Q.sel = null; Q.zoom = false; Q.limit = 150; render(); })),
+        h('div', { class: 'head kinds' }, seg(kinds, Q.filter, function (v) { Q.filter = v; Q.sel = null; Q.zoom = false; Q.limit = 150; render(); }, kinds.length === 1 ? 'one' : null)),
         h('div', { class: 'rows', 'data-sk': 'shapes-' + Q.filter },
           rows,
           list.length > Q.limit ? h('button', { type: 'button', class: 'btn more', onclick: function () { Q.limit += 150; render(); } }, 'Show ' + Math.min(150, list.length - Q.limit) + ' more') : null));
