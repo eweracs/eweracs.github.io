@@ -83,11 +83,13 @@ button.brand:hover { background: var(--soft2); }
 kbd { font-family: var(--sans); font-feature-settings: var(--sans-features); font-size: 13px; padding: 1px 6px; border-radius: 5px; border: 1px solid #c9c9c3; background: #fff; }
 
 /* segmented controls */
-.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 999px; background: var(--soft2); }
+/* the radius of one row, so a control that wraps onto two keeps its buttons inside */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 22px; background: var(--soft2); }
 .seg button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 500; color: var(--ink2); }
 .seg button:hover { color: var(--ink); }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .seg button .n { font-size: 14px; color: var(--muted); font-feature-settings: "tnum"; }
+.seg.big { border-radius: 24px; }
 .seg.big button { min-height: 40px; padding: 0 18px; font-size: 16px; }
 .seg.full { display: flex; }
 .seg.full button { flex: 1 1 auto; padding: 0 10px; }
@@ -100,7 +102,16 @@ kbd { font-family: var(--sans); font-feature-settings: var(--sans-features); fon
 .sizer .a { line-height: 1; font-weight: 500; }
 .sizer .a.small { font-size: 14px; }
 .sizer .a.big { font-size: 24px; }
-.sizer input { width: 150px; margin: 0; accent-color: var(--ink); }
+.sizer input[type="range"] { width: 170px; margin: 0; accent-color: var(--ink); }
+.sizenum { width: 58px; min-height: 36px; padding: 0 6px; border: 1px solid transparent; border-radius: 10px; background: transparent; text-align: right; font-size: 15px; font-weight: 500; color: var(--ink2); font-feature-settings: "tnum"; }
+.sizenum:hover { border-color: var(--line); }
+.sizenum:focus { outline: none; border-color: var(--ink); background: #fff; color: var(--ink); }
+.caseset { display: inline-flex; gap: 2px; }
+.btn.casebtn { min-width: 40px; padding: 0 8px; justify-content: center; font-weight: 600; letter-spacing: 0.02em; }
+.sizer.spacing { gap: 6px; }
+.sizer.spacing svg { flex: none; }
+.sizer.spacing input[type="range"] { width: 96px; }
+.sizenum.small { width: 50px; }
 
 /* compare and the view options: one group, wide enough for Compare while it's on */
 .tend { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -123,6 +134,12 @@ kbd { font-family: var(--sans); font-feature-settings: var(--sans-features); fon
 /* view options */
 .menuwrap { position: relative; }
 .menu { position: absolute; z-index: 30; right: 0; top: calc(100% + 8px); width: 320px; display: flex; flex-direction: column; gap: 4px; padding: 12px 18px 14px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 16px 48px rgba(20,20,22,.14); }
+.menu.left { left: 0; right: auto; }
+.menu.features { width: 340px; max-height: min(480px, 70vh); overflow-y: auto; gap: 0; }
+.check.feat { justify-content: flex-start; }
+.check.feat .fname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.check.feat .ftag { font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 13px; color: var(--muted); }
+.btn .count.dark { background: var(--ink); color: #fff; }
 .menu hr { width: 100%; margin: 8px 0; border: 0; border-top: 1px solid var(--line2); }
 .menu .seg { margin: 4px 0; }
 
@@ -149,6 +166,7 @@ section.blk { display: flex; flex-direction: column; gap: 10px; }
 .textfield textarea:focus { outline: none; background: #fff; border-color: var(--ink); }
 .stagewrap { position: relative; flex: 1; display: flex; flex-direction: column; }
 .lines { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px 32px 56px; overflow-x: auto; }
+.lines.leading { gap: 0; }
 
 /* glyph runs */
 .run { position: relative; flex: 0 0 auto; align-self: flex-start; }
@@ -169,6 +187,13 @@ section.blk { display: flex; flex-direction: column; gap: 10px; }
 .lab.strong { font-size: 14px; padding: 5px 7px; }
 .lab.fadeable { transition: opacity .18s ease; }
 .lab.fadeable.out { opacity: 0; }
+/* typing in the text */
+.lines.typing { cursor: text; }
+.lines.typing .run { user-select: none; -webkit-user-select: none; }
+.caret { position: absolute; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--blue); pointer-events: none; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.tsel { position: absolute; background: rgba(29,78,216,.16); pointer-events: none; }
+.typein { position: fixed; left: 0; top: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; resize: none; overflow: hidden; pointer-events: none; font-size: 16px; }
 .stack { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; padding: 6px 0 12px; }
 .stacklab { font-size: 14px; font-weight: 600; color: var(--muted); }
 
@@ -227,6 +252,7 @@ textarea.note:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0
 .foldbtn { align-self: flex-start; margin-top: 2px; font-size: 15px; }
 .tchip { font-size: 13px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
 .tchip.since { color: #115e59; background: #dff5f1; }
+.tchip.master { color: var(--ink2); background: var(--soft2); }
 .tchip.resolved { color: #166534; background: #e7f6ec; }
 .thread { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
 .empty { margin: 0; font-size: 16px; color: var(--muted); }
@@ -272,6 +298,12 @@ textarea.note:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0
 /* runs default to the top (proof lines); centre them inside boxes */
 .ctxbtn .run, .btn .run, .gchip .run, .gcard .pic .run { align-self: center; }
 .ctxbtn[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.ctxbtn.word { font-size: 14px; font-weight: 500; color: var(--ink2); }
+.ctxcustom { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 32px 16px; }
+.ctxfield { width: 190px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 15px; color: var(--ink); }
+.ctxfield:focus { outline: none; border-color: var(--ink); }
+.ctxfield.before { text-align: right; }
+.ctxpair { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .stage { flex: 1; min-height: 360px; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 24px 32px 36px; overflow-x: auto; border-top: 1px solid var(--line2); }
 .formula { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; padding: 18px 24px 22px; border-top: 1px solid var(--line2); background: var(--soft); }
 .fcell { display: flex; flex-direction: column; gap: 2px; min-width: 170px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
@@ -310,6 +342,8 @@ button.gchip { cursor: pointer; }
 .glyphhead h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 20px; font-weight: 600; }
 .formfoot { display: flex; align-items: center; gap: 8px; }
 .list .head.kinds { padding: 12px 14px; }
+.list .head.kinds .seg { display: flex; width: 100%; }
+.list .head.kinds .seg button { flex: 1 1 auto; }
 .stage.shape { flex: 0 0 auto; min-height: 0; justify-content: flex-start; gap: 12px; padding: 18px 32px; }
 .sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
 .shapelegend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: var(--ink2); }
@@ -591,6 +625,104 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     var ch = this.charOf[name];
     if (ch && ch !== '/') return ch;
     return '/' + name + ' ';
+  };
+
+  /** Typed text as tokens: every character is itself, a slash too (only pasted text takes `/name`). */
+  Model.prototype.literal = function (text) {
+    var self = this;
+    return String(text || '').split('\n').map(function (line) {
+      return Array.from(line).map(function (ch) {
+        if (ch === ' ' || ch === '\t') return { space: true, name: self.cmap[' '] || null, text: ' ' };
+        var nm = self.cmap[ch] || null;
+        return { name: nm, text: ch, missing: !nm };
+      });
+    });
+  };
+
+  /** Lines of tokens back to text that parses to the same tokens. */
+  Model.prototype.unparse = function (lines) {
+    var self = this;
+    return lines.map(function (tokens) {
+      return tokens.map(function (t) {
+        if (t.space) return ' ';
+        if (t.text.charAt(0) === '/' && t.text.length > 1) return t.text + ' ';
+        if (t.text === '/') return t.name ? '/' + t.name + ' ' : '/';
+        return t.text;
+      }).join('');
+    }).join('\n');
+  };
+
+  // ------------------------------------------------------------------ OpenType features
+
+  /**
+   * The features of a snapshot that the page can show: substitutions of one glyph by
+   * one (or more), and ligatures, read from the font's feature code by the plug-in.
+   * [{tag, name, lookups: [[[from…], [to…]], …]}]
+   */
+  Snapshot.prototype.features = function () {
+    var list = this.raw.features;
+    return Array.isArray(list) ? list.filter(function (f) { return f && typeof f.tag === 'string' && Array.isArray(f.lookups); }) : [];
+  };
+
+  /**
+   * One line of tokens shown in another case, like CSS text-transform: 'upper' or
+   * 'title' (the first letter of each word). The text itself stays as typed, and each
+   * token stays one token: ß becomes ẞ, and a letter whose capital is two letters is left alone.
+   */
+  Model.prototype.changeCase = function (tokens, mode) {
+    if (mode !== 'upper' && mode !== 'title') return tokens;
+    var self = this, start = true;
+    return tokens.map(function (t) {
+      if (t.space) { start = true; return t; }
+      var ch = t.text;
+      if (!ch || (ch.charAt(0) === '/' && ch.length > 1)) { start = false; return t; }
+      if (!/\p{L}/u.test(ch)) return t;
+      var up = mode === 'upper' || start;
+      start = false;
+      if (!up) return t;
+      var u = ch === '\u00df' ? '\u1e9e' : ch.toUpperCase(); // ß has a capital of its own
+      if (u === ch || Array.from(u).length !== 1 || !self.cmap[u]) return t;
+      return Object.assign({}, t, { name: self.cmap[u], text: u, missing: false });
+    });
+  };
+
+  /**
+   * The glyphs to draw for one line of tokens with the features `on` (tags), in the
+   * font's order. Each glyph keeps the tokens it came from: s (first) and e (after the last).
+   */
+  Model.prototype.applyFeatures = function (tokens, on) {
+    var out = tokens.map(function (t, i) { return Object.assign({}, t, { s: i, e: i + 1 }); });
+    if (!on || !Object.keys(on).some(function (k) { return on[k]; })) return out;
+    var cur = this.cur;
+    cur.features().forEach(function (f) {
+      if (!on[f.tag]) return;
+      f.lookups.forEach(function (rules) {
+        if (!Array.isArray(rules) || !rules.length) return;
+        var next = [];
+        for (var i = 0; i < out.length;) {
+          var hit = null;
+          if (out[i].name && !out[i].space) {
+            for (var r = 0; r < rules.length && !hit; r++) {
+              var from = rules[r][0], to = rules[r][1];
+              if (!Array.isArray(from) || !Array.isArray(to) || !from.length || i + from.length > out.length) continue;
+              var ok = true;
+              for (var k = 0; k < from.length && ok; k++) ok = !out[i + k].space && out[i + k].name === from[k];
+              if (ok && to.every(function (n) { return cur.has(n); })) hit = rules[r];
+            }
+          }
+          if (!hit) { next.push(out[i]); i++; continue; }
+          var first = out[i], last = out[i + hit[0].length - 1];
+          var text = out.slice(i, i + hit[0].length).map(function (t) { return t.text; }).join('');
+          hit[1].forEach(function (n, j) {
+            // a glyph made of several keeps them all; several made of one share it
+            next.push({ name: n, text: j ? '' : text, s: first.s, e: last.e, sub: true });
+          });
+          i += hit[0].length;
+        }
+        out = next;
+      });
+    });
+    return out;
   };
 
   /**
@@ -1220,11 +1352,37 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     return an.l === L && an.r === R ? 1 : 0;
   };
 
-  /** A glyph note's red-pen mark as a point list (one point is a pin), or null. Notes come from outside. */
-  SD.markOf = function (anchor) {
-    var m = anchor && (anchor.path || anchor.at);
+  /**
+   * A glyph note's red-pen marks: a list of point lists (one point is a pin, more a stroke),
+   * or null. Several are kept in `marks`, a single one in `path` or `at` as before.
+   * Notes come from outside. Sources/RednotesCore/Note.swift reads them by the same rules.
+   */
+  SD.MAX_MARKS = 32;
+  function markPoints(m) {
     if (!Array.isArray(m) || m.length < 2 || m.length % 2 || m.length > 256) return null;
     return m.every(function (v) { return typeof v === 'number' && Math.abs(v) < 100000; }) ? m.slice() : null;
+  }
+  SD.marksOf = function (anchor) {
+    var list = anchor && anchor.marks;
+    if (Array.isArray(list) && list.length) {
+      if (list.length > SD.MAX_MARKS) return null;
+      var out = [];
+      for (var i = 0; i < list.length; i++) {
+        var one = markPoints(list[i]);
+        if (!one) return null;
+        out.push(one);
+      }
+      return out;
+    }
+    var single = markPoints(anchor && (anchor.path || anchor.at));
+    return single ? [single] : null;
+  };
+  /** marks as an anchor stores them: one in `at` or `path`, several in `marks` */
+  SD.storeMarks = function (anchor, marks) {
+    if (!marks || !marks.length) return anchor;
+    if (marks.length === 1) anchor[marks[0].length > 2 ? 'path' : 'at'] = marks[0];
+    else anchor.marks = marks.slice(0, SD.MAX_MARKS);
+    return anchor;
   };
 
   SD.anchorText = function (model, a) {
@@ -1463,22 +1621,34 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       baseId: M.defaultBase ? M.defaultBase.id : (hasChanges ? M.earlier(M.cur).slice(-1)[0].id : null),
       cmp: { view: 'overlay', measure: 'net', exag: false, deltas: false, showPrev: false, hold: false },
       proof: { preset: 'kern', text: SD.PRESETS[0].text, size: 112, values: false, pins: true, applyAll: false,
-        sel: null, glyph: null, target: 'gap', type: null, sug: 0, preview: true, scope: 'group', draft: '', page: 0 },
-      // menu: the view options; editText: the text box is open; focus: put the cursor in the note box after the next render
-      ui: { menu: false, editText: false, showResolved: false, focus: false, fresh: null, changes: 'shapes' },
+        sel: null, glyph: null, target: 'gap', type: null, sug: 0, preview: true, scope: 'group', draft: '', page: 0,
+        // typing in the text: the caret and the other end of the selection, as {line, i} (before token i)
+        typing: false, caret: null, mark: null, history: [], future: [], features: {}, room: 0,
+        // line height in ems, letter spacing in thousandths of an em
+        lh: 1.5, track: 0,
+        // shown in capitals ('upper') or with capital initials ('title'), as typed when null
+        textCase: null },
+      // menu: 'view' | 'features' | false; focus: put the cursor in the note box after the next render
+      ui: { menu: false, showResolved: false, focus: false, fresh: null, changes: 'shapes' },
       notes: { filter: 'all', anchor: 'all', hideResolved: false },
-      pairs: { filter: 'all', keyOnly: true, hideComp: true, thr: 0, sel: null, ctx: 0, type: null, draft: '', limit: 300 },
+      pairs: { filter: 'all', keyOnly: true, hideComp: true, thr: 0, sel: null, ctx: 0, type: null, draft: '', limit: 300,
+        // a context of your own: text before and after the pair, kept from pair to pair
+        custom: false, before: '', after: '', features: {} },
       glyphs: { filter: 'all', showComp: false, sel: null, side: 'right', type: 'too-loose', sug: -6, preview: false, draft: '' },
       shapes: { filter: 'drawn', sel: null, zoom: false, limit: 150 },
-      form: { glyph: null, mid: null, type: null, draft: '', mark: null } // the glyph note being written
+      form: { glyph: null, mid: null, type: null, draft: '', marks: [] } // the glyph note being written
     };
     var prefs = SD.storage.get('rednotes:prefs:' + M.proofId) || {};
     // the text fits the width until the size is set by hand
     S.proof.fit = !prefs.size;
     if (prefs.size) S.proof.size = prefs.size;
+    if (typeof prefs.lh === 'number') S.proof.lh = prefs.lh;
+    if (typeof prefs.track === 'number') S.proof.track = prefs.track;
+    if (prefs.ctx) { S.pairs.custom = !!prefs.ctx.on; S.pairs.before = prefs.ctx.before || ''; S.pairs.after = prefs.ctx.after || ''; S.pairs.features = prefs.ctx.features || {}; }
     if (prefs.mid && M.masters.some(function (m) { return m.id === prefs.mid; })) S.mid = prefs.mid;
     if (M.samples.length) { S.proof.preset = 'font:0'; S.proof.text = M.samples[0].text; }
-    function savePrefs() { SD.storage.set('rednotes:prefs:' + M.proofId, { size: S.proof.size, mid: S.mid }); }
+    function savePrefs() { SD.storage.set('rednotes:prefs:' + M.proofId, { size: S.proof.size, mid: S.mid, lh: S.proof.lh, track: S.proof.track,
+      ctx: { on: S.pairs.custom, before: S.pairs.before, after: S.pairs.after, features: S.pairs.features } }); }
 
     /** the snapshot we compare against, or null when not comparing; Changes always compares */
     function B() { return (S.compare || comparisonOnly(S.view)) && S.baseId ? M.byId[S.baseId] : null; }
@@ -1523,6 +1693,8 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     var ICON_EDIT = 'M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4';
     var ICON_MORE = 'M5 12h.01M12 12h.01M19 12h.01';
     var ICON_CLOSE = 'M6 6l12 12M18 6L6 18';
+    var ICON_LEADING = 'M4 4h16M4 20h16M12 8v8M9 10.5l3-3 3 3M9 13.5l3 3 3-3';
+    var ICON_TRACKING = 'M4 4v16M20 4v16M8 12h8M10.5 9l-3 3 3 3M13.5 9l3 3-3 3';
     var ICON_CHECK = 'M5 12.5l4.5 4.5L19 7';
     function bigIcon(d, color) {
       var s = icon(d, color);
@@ -1594,8 +1766,8 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     function renderRun(opts) {
       var s = opts.size / M.upm;
       var mid = opts.mid || S.mid;
-      var lc = M.layout(opts.tokens, mid, Object.assign({}, opts.cur, { extra: opts.extra }));
-      var lb = opts.base ? M.layout(opts.tokens, mid, opts.base) : null;
+      var lc = M.layout(opts.tokens, mid, Object.assign({}, opts.cur, { extra: tracked(opts.track, opts.extra) }));
+      var lb = opts.base ? M.layout(opts.tokens, mid, Object.assign({}, opts.base, { extra: tracked(opts.track, null) })) : null;
       var ex = opts.ex || 1;
       if (lb && ex !== 1) {
         lc.glyphs.forEach(function (g, i) { var b = lb.glyphs[i]; if (b) g.x = b.x + ex * (g.x - b.x); });
@@ -1605,8 +1777,10 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var shown = opts.showBase && lb ? lb : lc;
       var asc = M.ascender * s, H = (M.ascender - M.descender) * s;
       var padTop = opts.padTop == null ? 26 : opts.padTop, padBottom = opts.padBottom == null ? 28 : opts.padBottom;
+      // a line height: the glyphs sit in the middle of the line, as in CSS
+      if (opts.lineHeight) padTop = padBottom = (opts.lineHeight * opts.size - H) / 2;
       var W = Math.max(lc.width, lb ? lb.width : 0) * s + 2;
-      var wrap = h('div', { class: 'run', style: 'width:' + Math.ceil(W) + 'px;height:' + Math.ceil(H + padTop + padBottom) + 'px' });
+      var wrap = h('div', { class: 'run', style: 'width:' + Math.ceil(W) + 'px;height:' + (opts.lineHeight ? opts.lineHeight * opts.size : Math.ceil(H + padTop + padBottom)) + 'px' });
       var svg = sv('svg', { width: Math.ceil(W), height: Math.ceil(H), style: 'top:' + padTop + 'px', 'aria-hidden': 'true' });
       var ink = sv('g', { fill: opts.ink || '#18181b' });
       var inFocus = null;
@@ -1645,6 +1819,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           onclick: function () { opts.pickGlyph(g.name); }
         }));
       });
+      if (opts.caret) typingMarks(wrap, opts, shown, s, padTop, H);
       lc.glyphs.forEach(function (g, i) {
         var middle = left(g, i) + g.w * s / 2;
         var gp = !g.space && g.name && opts.glyphPin ? opts.glyphPin(g.name) : null;
@@ -1681,10 +1856,43 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       return wrap;
     }
 
+    /**
+     * Typing in the text: where the caret can go in this run (wrap._caret, for clicks and
+     * ↑/↓), the selection and the caret. The run's tokens carry the source tokens they
+     * came from (s, e), so a ligature has a caret place inside it.
+     * opts.caret: {line, a, b (source tokens of this run), last (the line ends here), at, sel}
+     */
+    function typingMarks(wrap, opts, shown, s, padTop, H) {
+      var C = opts.caret, xs = {};
+      shown.glyphs.forEach(function (g, j) {
+        var t = opts.tokens[j];
+        if (!t || t.s == null) return;
+        var n = Math.max(1, t.e - t.s);
+        for (var k = 0; k < n; k++) if (xs[t.s + k] == null) xs[t.s + k] = (g.x + g.w * k / n) * s;
+      });
+      if (C.last || xs[C.b] == null && C.a === C.b) xs[C.b] = shown.width * s;
+      wrap._caret = xs;
+      wrap.setAttribute('data-line', C.line);
+      if (C.sel) {
+        var a = Math.max(C.sel[0], C.a), b = Math.min(C.sel[1], C.b);
+        if (b > a && xs[a] != null) {
+          var x1 = xs[b] != null ? xs[b] : shown.width * s;
+          wrap.appendChild(h('span', { class: 'tsel', style: 'left:' + xs[a] + 'px;top:' + padTop + 'px;width:' + Math.max(2, x1 - xs[a]) + 'px;height:' + H + 'px' }));
+        }
+      }
+      if (C.at != null && xs[C.at] != null) wrap.appendChild(h('span', { class: 'caret', style: 'left:' + xs[C.at] + 'px;top:' + padTop + 'px;height:' + H + 'px' }));
+    }
+
+    /** letter spacing (thousandths of an em) between all characters, as in CSS, on top of extra */
+    function tracked(track, extra) {
+      if (!track) return extra;
+      var add = track * M.upm / 1000;
+      return function (prev, name, i) { return (i > 0 ? add : 0) + (extra ? extra(prev, name, i) || 0 : 0); };
+    }
     function same(snap) { return { metrics: snap, kern: snap, outline: snap }; }
     function pic(names, size, opts) {
       opts = opts || {};
-      return renderRun({ tokens: names.map(function (n) { return { name: n, text: n }; }), size: size, cur: same(opts.snap || M.cur), padTop: 0, padBottom: 0, ink: opts.ink });
+      return renderRun({ tokens: names.map(function (n) { return { name: n, text: n }; }), size: size, cur: same(opts.snap || M.cur), mid: opts.mid, padTop: 0, padBottom: 0, ink: opts.ink });
     }
 
     function netParts(snap, mid, L, R) {
@@ -1721,8 +1929,10 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
 
     // ------------------------------------------------------------------ notes helpers
 
-    function notesFor(L, R) {
-      return N.all().filter(function (a) { return SD.noteHits(a, M.cur, L, R) > 0; });
+    /** the notes on the gap L|R in the style being looked at: a note belongs to the master it was written in */
+    function notesFor(L, R, mid) {
+      mid = mid || S.mid;
+      return N.all().filter(function (a) { return inMaster(a, mid) && SD.noteHits(a, M.cur, L, R) > 0; });
     }
     function pinFor(gap) {
       var list = notesFor(gap.L, gap.R);
@@ -1738,14 +1948,21 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     /** what a note is about, drawn: the pair or the glyph */
     function notePic(a) {
       var an = a.anchor || {};
-      if (an.type === 'pair' && M.cur.has(an.l) && M.cur.has(an.r)) return pic([an.l, an.r], 30);
-      if ((an.type === 'glyph' || an.type === 'side') && M.cur.has(an.glyph)) return pic([an.glyph], 30);
+      // in the note's own master, when this font still has it
+      var mid = a.master && M.cur.layer(a.master, an.glyph || an.l) ? a.master : S.mid;
+      if (an.type === 'pair' && M.cur.has(an.l) && M.cur.has(an.r)) return pic([an.l, an.r], 30, { mid: mid });
+      if ((an.type === 'glyph' || an.type === 'side') && M.cur.has(an.glyph)) return pic([an.glyph], 30, { mid: mid });
+      // a glyph that was removed: as it was drawn
+      var gone = an.type === 'glyph' && picked();
+      var gmid = a.master && gone && gone.layer(a.master, an.glyph) ? a.master : S.mid;
+      if (gone && gone.has(an.glyph) && gone.layer(gmid, an.glyph)) return pic([an.glyph], 30, { snap: gone, mid: gmid });
       return null;
     }
     function suggestText(v) { return v < 0 ? 'Tighter by ' + -v : 'Looser by ' + v; }
     /** does this note belong to what is selected in the text? */
     function isSelectedNote(a) {
       var an = a.anchor || {}, P = S.proof;
+      if (!inMaster(a, S.mid)) return false;
       if (P.sel && an.type === 'pair') return SD.noteHits(a, M.cur, P.sel.L, P.sel.R) > 0;
       if (P.glyph && (an.type === 'glyph' || an.type === 'side')) return an.glyph === P.glyph;
       return false;
@@ -1763,6 +1980,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           h('span', { class: 'num', style: 'background:' + t.pin }, a.n),
           h('span', { class: 'ntype', style: 'color:' + t.fg }, a.type === 'change-note' ? 'From Sebastian' : t.label),
           sinceChip(a),
+          !compact ? masterChip(a) : null,
           h('span', { class: 'spacer' }),
           compact ? null : h('span', { class: 'npic' }, notePic(a))),
         text ? h('p', { class: 'ntext' }, text) : null,
@@ -1774,6 +1992,12 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           a.local ? h('button', { type: 'button', class: 'linkbtn', onclick: function () { N.remove(a.id); render(); } }, 'Delete') : null,
           a.type !== 'change-note' ? h('button', { type: 'button', class: 'linkbtn' + (res ? '' : ' strong'), onclick: function () { N.setStatus(a.id, res ? 'open' : 'resolved'); render(); } },
             res ? 'Reopen' : [bigIcon(ICON_CHECK), 'Resolve']) : null));
+    }
+    /** a note in another style than the one being looked at says which */
+    function masterChip(a) {
+      if (M.masters.length < 2 || !a.master || a.master === S.mid) return null;
+      var name = M.masterName(a.master);
+      return name ? h('span', { class: 'tchip master' }, name) : null;
     }
     function resolvedChip(a) {
       return a.status === 'resolved' ? h('span', { class: 'tchip resolved' }, '\u2713 Resolved') : null;
@@ -1897,9 +2121,9 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var P = S.proof, C = S.cmp, on = !!B();
       var measures = [['net', 'Net'], ['kern', 'Kerning'], ['space', 'Spacing'], ['shape', 'Outlines', null, 'Only what was redrawn: the text holds still']];
       return h('div', { class: 'menuwrap' },
-        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'View options', title: 'View options', 'aria-expanded': String(S.ui.menu),
-          onclick: function () { S.ui.menu = !S.ui.menu; render(); } }, bigIcon(ICON_MORE)),
-        S.ui.menu ? h('div', { class: 'menu', role: 'group', 'aria-label': 'View options' },
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'View options', title: 'View options', 'aria-expanded': String(S.ui.menu === 'view'),
+          onclick: function () { S.ui.menu = S.ui.menu === 'view' ? false : 'view'; render(); } }, bigIcon(ICON_MORE)),
+        S.ui.menu === 'view' ? h('div', { class: 'menu', role: 'group', 'aria-label': 'View options' },
           check('Note numbers', P.pins, function (v) { P.pins = v; render(); }),
           check('Kerning values', P.values, function (v) { P.values = v; render(); }),
           check('Apply all suggestions', P.applyAll, function (v) { P.applyAll = v; render(); }),
@@ -1908,6 +2132,34 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
             labelled('Measure', seg(measures, C.measure, function (v) { C.measure = v; render(); }, 'full')),
             check('Show differences in units', C.deltas, function (v) { C.deltas = v; render(); }),
             C.measure !== 'shape' ? check('Exaggerate ×4', C.exag, function (v) { C.exag = v; render(); }) : null] : null) : null);
+    }
+
+    /**
+     * The font's OpenType features that the page can show, stylistic sets first, as on
+     * fontgauntlet.com: each is on or off for the text.
+     */
+    function FeaturesMenu(chosen, menu, changed) {
+      chosen = chosen || S.proof.features;
+      menu = menu || 'features';
+      var list = M.cur.features(), open = S.ui.menu === menu;
+      if (!list.length) return null;
+      var seen = {}, sets = [], rest = [];
+      list.forEach(function (f) {
+        if (seen[f.tag]) return;
+        seen[f.tag] = true;
+        (/^ss\d\d$/.test(f.tag) ? sets : rest).push(f);
+      });
+      var on = sets.concat(rest).filter(function (f) { return chosen[f.tag]; }).length;
+      return h('div', { class: 'menuwrap' },
+        h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': String(open), title: 'OpenType features',
+          onclick: function () { S.ui.menu = open ? false : menu; render(); } }, 'Features', on ? h('span', { class: 'count dark' }, on) : null),
+        open ? h('div', { class: 'menu left features', role: 'group', 'aria-label': 'OpenType features' },
+          sets.concat(rest).map(function (f) {
+            return h('label', { class: 'check feat' },
+              h('input', { type: 'checkbox', checked: !!chosen[f.tag], onchange: function (e) { chosen[f.tag] = e.target.checked; if (changed) changed(); render(); } }),
+              h('span', { class: 'fname' }, f.name && f.name !== f.tag ? f.name : f.tag),
+              h('span', { class: 'ftag' }, f.tag));
+          })) : null);
     }
 
     /**
@@ -1946,6 +2198,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       }
       S.view = view;
       S.ui.menu = false;
+      if (view !== 'proof') { S.proof.typing = false; S.proof.mark = null; }
       render();
       window.scrollTo(0, 0);
     }
@@ -1964,6 +2217,8 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       P.preset = id;
       P.page = 0;
       if (id === 'custom') return;
+      P.caret = null;
+      P.mark = null;
       if (id === 'allpairs') { P.text = M.allPairsText(S.mid, 0, 120).text; P.size = Math.min(P.size, 64); }
       else if (id.indexOf('font:') === 0) P.text = M.samples[parseInt(id.slice(5), 10)].text;
       else P.text = SD.PRESETS.filter(function (p) { return p.id === id; })[0].text;
@@ -2008,8 +2263,411 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     function closeComposer() {
       S.proof.sel = null;
       S.proof.glyph = null;
-      S.form.mark = null;
+      S.form.marks = [];
       render();
+    }
+
+    // ------------------------------------------------------------------ text size
+
+    /** The size slider is logarithmic, like fontgauntlet.com's: as fine at 20 px as at 1000 */
+    var SIZE_MIN = 16, SIZE_MAX = 1600, SLIDER = 1000;
+    function clampSize(v) { return Math.max(SIZE_MIN, Math.min(SIZE_MAX, Math.round(v))); }
+    function sizeToSlider(v) { return Math.round(SLIDER * Math.log(clampSize(v) / SIZE_MIN) / Math.log(SIZE_MAX / SIZE_MIN)); }
+    function sliderToSize(v) { return clampSize(SIZE_MIN * Math.pow(SIZE_MAX / SIZE_MIN, v / SLIDER)); }
+    function setSize(v, keep) {
+      var P = S.proof;
+      P.size = clampSize(v);
+      P.fit = false;
+      savePrefs();
+      render(keep);
+    }
+    function Sizer() {
+      var P = S.proof;
+      var num = h('input', { type: 'text', inputmode: 'numeric', class: 'sizenum', 'aria-label': 'Text size in pixels', 'data-fk': 'sizenum', value: String(P.size),
+        onfocus: function (e) { e.target.select(); },
+        onchange: function (e) { var v = parseInt(e.target.value, 10); if (isNaN(v)) e.target.value = P.size; else setSize(v); },
+        onkeydown: function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+          else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            var d = e.shiftKey ? 10 : 1;
+            setSize(P.size + (e.key === 'ArrowUp' ? d : -d));
+          }
+        } });
+      return h('label', { class: 'sizer', title: 'Text size' },
+        h('span', { class: 'a small', 'aria-hidden': 'true' }, 'A'),
+        h('input', { type: 'range', min: 0, max: SLIDER, step: 1, value: sizeToSlider(P.size), 'aria-label': 'Text size', 'data-fk': 'size',
+          // while dragging, redraw everything but this toolbar: replacing the slider would end the drag
+          oninput: function (e) {
+            setSize(sliderToSize(parseInt(e.target.value, 10)), 'proof-toolbar');
+            var n = root.querySelector('.sizenum');
+            if (n) n.value = String(P.size);
+          },
+          onchange: function () { render(); } }),
+        h('span', { class: 'a big', 'aria-hidden': 'true' }, 'A'),
+        num);
+    }
+
+    /**
+     * Line height and letter spacing, as on fontgauntlet.com: a slider and the number,
+     * which can be typed in or stepped with the arrow keys.
+     */
+    var LH_MIN = 0.5, LH_MAX = 3, TRACK_MIN = -200, TRACK_MAX = 800;
+    function setSpacing(key, v, keep) {
+      var P = S.proof;
+      P[key] = key === 'lh' ? Math.round(Math.max(LH_MIN, Math.min(LH_MAX, v)) * 100) / 100 : Math.round(Math.max(TRACK_MIN, Math.min(TRACK_MAX, v)));
+      savePrefs();
+      render(keep);
+    }
+    function SpacingSlider(key, name, path, min, max, step, fmt) {
+      var P = S.proof;
+      var num = h('input', { type: 'text', inputmode: 'decimal', class: 'sizenum small', 'aria-label': name, 'data-fk': key + 'num', value: fmt(P[key]),
+        onfocus: function (e) { e.target.select(); },
+        onchange: function (e) { var v = parseFloat(e.target.value.replace('−', '-')); if (isNaN(v)) e.target.value = fmt(P[key]); else setSpacing(key, v); },
+        onkeydown: function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+          else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            var d = step * (e.shiftKey ? 10 : 1);
+            setSpacing(key, P[key] + (e.key === 'ArrowUp' ? d : -d));
+          }
+        } });
+      return h('label', { class: 'sizer spacing', title: name, ondblclick: function (e) { if (e.target.type === 'range') setSpacing(key, key === 'lh' ? 1.5 : 0); } },
+        bigIcon(path),
+        h('input', { type: 'range', min: min, max: max, step: step, value: P[key], 'aria-label': name, 'data-fk': key,
+          oninput: function (e) {
+            setSpacing(key, parseFloat(e.target.value), 'proof-toolbar');
+            var n = root.querySelector('[data-fk="' + key + 'num"]');
+            if (n) n.value = fmt(P[key]);
+          },
+          onchange: function () { render(); } }),
+        num);
+    }
+    function LineHeight() { return SpacingSlider('lh', 'Line height', ICON_LEADING, LH_MIN, LH_MAX, 0.05, function (v) { return v.toFixed(2); }); }
+    function LetterSpacing() { return SpacingSlider('track', 'Letter spacing in thousandths of an em', ICON_TRACKING, TRACK_MIN, TRACK_MAX, 5, function (v) { return v > 0 ? '+' + v : v < 0 ? '−' + -v : '0'; }); }
+
+    /** like fontgauntlet.com's: capitals, or capital initials; clicking the one that is on turns it off */
+    function CaseButtons() {
+      var P = S.proof;
+      function btn(mode, text, name) {
+        return h('button', { type: 'button', class: 'btn ghost casebtn', 'aria-pressed': String(P.textCase === mode), 'aria-label': name, title: name,
+          onclick: function () { P.textCase = P.textCase === mode ? null : mode; render(); } }, text);
+      }
+      return h('span', { class: 'caseset', role: 'group', 'aria-label': 'Case' }, btn('upper', 'AA', 'Capitals'), btn('title', 'Aa', 'Capital initials'));
+    }
+
+    // ------------------------------------------------------------------ typing in the text
+
+    /**
+     * Like Glyphs' text tool: Edit text puts a caret in the text. Clicks place it, a drag
+     * or Shift selects, and typing, Delete, Return, the arrows and ⌘Z work as usual.
+     * A typed slash is a slash; pasted text takes /glyphname like in Glyphs. The text
+     * stays P.text, so presets, notes and the rest read it as before.
+     */
+    var typein = document.createElement('textarea');
+    typein.className = 'typein';
+    typein.setAttribute('aria-label', 'Text');
+    typein.setAttribute('autocapitalize', 'off');
+    typein.setAttribute('autocomplete', 'off');
+    typein.setAttribute('autocorrect', 'off');
+    typein.spellcheck = false;
+    document.body.appendChild(typein);
+
+    function textLines() { return M.parse(S.proof.text); }
+    function endPos(lines) { var l = lines.length - 1; return { line: l, i: lines[l].length }; }
+    function clampPos(lines, p) {
+      if (!p) return endPos(lines);
+      var line = Math.max(0, Math.min(lines.length - 1, p.line));
+      return { line: line, i: Math.max(0, Math.min(lines[line].length, p.i)) };
+    }
+    function cmpPos(a, b) { return a.line - b.line || a.i - b.i; }
+    function selRange() {
+      var P = S.proof;
+      if (!P.mark || !P.caret) return null;
+      var c = cmpPos(P.mark, P.caret);
+      return !c ? null : c < 0 ? [P.mark, P.caret] : [P.caret, P.mark];
+    }
+    /** the source tokens of one line that are selected, [from, to), or null */
+    function selFor(line) {
+      var r = selRange();
+      if (!r || line < r[0].line || line > r[1].line) return null;
+      return [line === r[0].line ? r[0].i : 0, line === r[1].line ? r[1].i : Infinity];
+    }
+    function startTyping(at) {
+      var P = S.proof, lines = textLines();
+      P.typing = true;
+      P.sel = null;
+      P.glyph = null;
+      S.ui.menu = false;
+      P.caret = clampPos(lines, at || P.caret);
+      P.mark = null;
+      P.reveal = true;
+      render();
+      typein.focus({ preventScroll: true });
+    }
+    function stopTyping() {
+      var P = S.proof;
+      if (!P.typing) return;
+      P.typing = false;
+      P.mark = null;
+      typein.blur();
+      render();
+    }
+    /** one step back for ⌘Z; typing in a row is one step */
+    function remember(kind) {
+      var P = S.proof, now = Date.now();
+      if (!(kind === 'type' && P.lastEdit === 'type' && now - P.lastTime < 1200)) {
+        P.history.push({ text: P.text, caret: P.caret, preset: P.preset });
+        if (P.history.length > 200) P.history.shift();
+      }
+      P.future = [];
+      P.lastEdit = kind;
+      P.lastTime = now;
+    }
+    function undo(redo) {
+      var P = S.proof, from = redo ? P.future : P.history, to = redo ? P.history : P.future;
+      var step = from.pop();
+      if (!step) return;
+      to.push({ text: P.text, caret: P.caret, preset: P.preset });
+      P.text = step.text;
+      P.preset = step.preset;
+      P.caret = clampPos(textLines(), step.caret);
+      P.mark = null;
+      P.lastEdit = null;
+      P.reveal = true;
+      render();
+    }
+    function setLines(lines, caret) {
+      var P = S.proof;
+      P.text = M.unparse(lines);
+      P.preset = 'custom';
+      P.fit = false;
+      P.caret = caret;
+      P.mark = null;
+      P.reveal = true;
+      render();
+    }
+    function cutOut(lines, a, b) {
+      var head = lines[a.line].slice(0, a.i), tail = lines[b.line].slice(b.i);
+      lines.splice(a.line, b.line - a.line + 1, head.concat(tail));
+      return { line: a.line, i: a.i };
+    }
+    /** put lines of tokens in place of the selection */
+    function insertLines(add, kind) {
+      var P = S.proof, lines = textLines(), r = selRange();
+      remember(r ? 'replace' : kind || 'type');
+      var at = r ? cutOut(lines, r[0], r[1]) : clampPos(lines, P.caret);
+      var line = lines[at.line], head = line.slice(0, at.i), tail = line.slice(at.i);
+      var ins = add.map(function (l) { return l.slice(); }), last = ins.length - 1;
+      var endI = (last ? 0 : head.length) + ins[last].length;
+      ins[0] = head.concat(ins[0]);
+      ins[last] = ins[last].concat(tail);
+      lines.splice.apply(lines, [at.line, 1].concat(ins));
+      setLines(lines, { line: at.line + last, i: endI });
+    }
+    /** a word to the left or right of i: spaces first, then letters */
+    function wordStep(line, i, dir) {
+      if (dir < 0) {
+        while (i > 0 && line[i - 1].space) i--;
+        while (i > 0 && !line[i - 1].space) i--;
+      } else {
+        while (i < line.length && line[i].space) i++;
+        while (i < line.length && !line[i].space) i++;
+      }
+      return i;
+    }
+    function erase(dir, how) {
+      var P = S.proof, lines = textLines(), r = selRange();
+      if (!r) {
+        var c = clampPos(lines, P.caret), line = lines[c.line], to;
+        if (how === 'line') to = { line: c.line, i: dir < 0 ? 0 : line.length };
+        else if (how === 'word') to = { line: c.line, i: wordStep(line, c.i, dir) };
+        else to = { line: c.line, i: c.i + dir };
+        if (to.i < 0) to = c.line > 0 ? { line: c.line - 1, i: lines[c.line - 1].length } : null;
+        else if (to.i > line.length) to = c.line < lines.length - 1 ? { line: c.line + 1, i: 0 } : null;
+        if (!to || !cmpPos(to, c)) return;
+        r = dir < 0 ? [to, c] : [c, to];
+      }
+      remember(r[1].line === r[0].line && r[1].i - r[0].i === 1 ? 'type' : 'erase');
+      setLines(lines, cutOut(lines, r[0], r[1]));
+    }
+    function moveTo(pos, extend) {
+      var P = S.proof;
+      if (extend) { if (!P.mark) P.mark = P.caret; }
+      else P.mark = null;
+      P.caret = pos;
+      P.reveal = true;
+      P.lastEdit = null;
+      render();
+    }
+    /** ←/→, with ⌥ by word and ⌘ to the line's ends; a selection collapses to its side */
+    function sideways(dir, e) {
+      var P = S.proof, lines = textLines(), c = clampPos(lines, P.caret), r = selRange();
+      var word = IS_MAC ? e.altKey : e.ctrlKey, line = IS_MAC && e.metaKey;
+      if (r && !e.shiftKey && !word && !line) { moveTo(dir < 0 ? r[0] : r[1], false); return; }
+      var to;
+      if (line) to = { line: c.line, i: dir < 0 ? 0 : lines[c.line].length };
+      else if (word) to = { line: c.line, i: wordStep(lines[c.line], c.i, dir) };
+      else {
+        to = { line: c.line, i: c.i + dir };
+        if (to.i < 0) to = c.line > 0 ? { line: c.line - 1, i: lines[c.line - 1].length } : c;
+        else if (to.i > lines[c.line].length) to = c.line < lines.length - 1 ? { line: c.line + 1, i: 0 } : c;
+      }
+      moveTo(to, e.shiftKey);
+    }
+    /** the runs that take a caret, in reading order */
+    function caretRuns() { return Array.prototype.slice.call(root.querySelectorAll('.lines .run[data-line]')); }
+    /** the caret place nearest to a point on the screen */
+    function posAt(x, y) {
+      var best = null;
+      caretRuns().forEach(function (r) {
+        var rect = r.getBoundingClientRect(), dy = y < rect.top ? rect.top - y : y > rect.bottom ? y - rect.bottom : 0;
+        if (!best || dy < best.dy) best = { r: r, dy: dy, rect: rect };
+      });
+      if (!best || !best.r._caret) return null;
+      var xs = best.r._caret, rx = x - best.rect.left, pick = null;
+      Object.keys(xs).forEach(function (k) { if (pick === null || Math.abs(xs[k] - rx) < Math.abs(xs[pick] - rx)) pick = k; });
+      return pick === null ? null : { line: parseInt(best.r.getAttribute('data-line'), 10), i: parseInt(pick, 10) };
+    }
+    /** ↑/↓: the same place on the row above or below, as drawn */
+    function upDown(dir, e) {
+      var P = S.proof, lines = textLines();
+      if (IS_MAC && e.metaKey) { moveTo(dir < 0 ? { line: 0, i: 0 } : endPos(lines), e.shiftKey); return; }
+      var caret = root.querySelector('.lines .caret'), runs = caretRuns();
+      var run = caret && caret.parentNode, k = runs.indexOf(run);
+      if (!caret || k < 0) return;
+      var target = runs[k + dir];
+      if (!target) { moveTo(dir < 0 ? { line: P.caret.line, i: 0 } : { line: P.caret.line, i: lines[P.caret.line].length }, e.shiftKey); return; }
+      var cr = caret.getBoundingClientRect(), tr = target.getBoundingClientRect();
+      var to = posAt(cr.left, (tr.top + tr.bottom) / 2);
+      if (to) moveTo(to, e.shiftKey);
+    }
+    function selectedText() {
+      var r = selRange();
+      if (!r) return '';
+      var lines = textLines(), out = [];
+      for (var l = r[0].line; l <= r[1].line; l++) out.push(lines[l].slice(l === r[0].line ? r[0].i : 0, l === r[1].line ? r[1].i : lines[l].length));
+      return M.unparse(out);
+    }
+
+    typein.addEventListener('keydown', function (e) {
+      if (e.isComposing || e.keyCode === 229) return;
+      var P = S.proof, mod = IS_MAC ? e.metaKey : e.ctrlKey, k = e.key;
+      if (!P.typing) return;
+      if (k === 'Escape') { e.preventDefault(); stopTyping(); return; }
+      if (k === 'Enter') { e.preventDefault(); insertLines([[], []], 'break'); return; }
+      if (k === 'Backspace' || k === 'Delete') {
+        e.preventDefault();
+        erase(k === 'Backspace' ? -1 : 1, IS_MAC && e.metaKey ? 'line' : (IS_MAC ? e.altKey : e.ctrlKey) ? 'word' : null);
+        return;
+      }
+      if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); sideways(k === 'ArrowLeft' ? -1 : 1, e); return; }
+      if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); upDown(k === 'ArrowUp' ? -1 : 1, e); return; }
+      if (k === 'Home' || k === 'End') {
+        e.preventDefault();
+        var lines = textLines(), c = clampPos(lines, P.caret);
+        moveTo(mod ? (k === 'Home' ? { line: 0, i: 0 } : endPos(lines)) : { line: c.line, i: k === 'Home' ? 0 : lines[c.line].length }, e.shiftKey);
+        return;
+      }
+      if (mod && !e.altKey) {
+        var key = k.toLowerCase();
+        if (key === 'a') { e.preventDefault(); var all = textLines(); P.mark = { line: 0, i: 0 }; P.caret = endPos(all); render(); return; }
+        if (key === 'z') { e.preventDefault(); undo(e.shiftKey); return; }
+        if (key === 'y' && !IS_MAC) { e.preventDefault(); undo(true); return; }
+      }
+    });
+    function flushTyped() {
+      var v = typein.value;
+      typein.value = '';
+      if (v && S.proof.typing) insertLines(M.literal(v));
+    }
+    typein.addEventListener('input', function (e) { if (!e.isComposing) flushTyped(); });
+    typein.addEventListener('compositionend', function () { setTimeout(flushTyped, 0); });
+    typein.addEventListener('copy', function (e) {
+      var t = selectedText();
+      if (!t) return;
+      e.preventDefault();
+      e.clipboardData.setData('text/plain', t);
+    });
+    typein.addEventListener('cut', function (e) {
+      var t = selectedText();
+      if (!t) return;
+      e.preventDefault();
+      e.clipboardData.setData('text/plain', t);
+      erase(-1);
+    });
+    typein.addEventListener('paste', function (e) {
+      e.preventDefault();
+      var t = (e.clipboardData && e.clipboardData.getData('text/plain')) || '';
+      if (t) insertLines(M.parse(t.replace(/\r\n?/g, '\n')), 'paste');
+    });
+
+    /** a click places the caret, a drag selects, Shift-click extends */
+    function typingPointer(e) {
+      if (e.button) return;
+      var P = S.proof, pos = posAt(e.clientX, e.clientY);
+      if (!pos) return;
+      e.preventDefault();
+      typein.focus({ preventScroll: true });
+      if (e.shiftKey) { if (!P.mark) P.mark = P.caret; } else P.mark = pos;
+      P.caret = pos;
+      P.lastEdit = null;
+      render();
+      function move(ev) {
+        var to = posAt(ev.clientX, ev.clientY);
+        if (to && cmpPos(to, P.caret)) { P.caret = to; render(); }
+      }
+      function up() {
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', up);
+        if (P.mark && !cmpPos(P.mark, P.caret)) P.mark = null;
+        typein.focus({ preventScroll: true });
+      }
+      document.addEventListener('pointermove', move);
+      document.addEventListener('pointerup', up);
+    }
+    /** the hidden field sits at the caret, so that accents and input methods show up there */
+    function placeTypein() {
+      var P = S.proof, c = root.querySelector('.lines .caret');
+      if (!P.typing || S.view !== 'proof') { if (document.activeElement === typein) typein.blur(); return; }
+      if (c) {
+        var r = c.getBoundingClientRect();
+        typein.style.left = Math.max(0, Math.min(window.innerWidth - 4, r.left)) + 'px';
+        typein.style.top = Math.max(0, Math.min(window.innerHeight - 20, r.top + r.height / 2)) + 'px';
+        if (P.reveal) c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+      P.reveal = false;
+    }
+
+    // ------------------------------------------------------------------ the text in rows
+
+    /**
+     * The text as rows: each line with the features applied, broken at spaces where it is
+     * wider than the column, as Glyphs does. A row knows its source tokens [a, b).
+     */
+    function proofRows(spec, room) {
+      var P = S.proof, rows = [], s = P.size / M.upm;
+      textLines().forEach(function (tokens, li) {
+        var disp = M.applyFeatures(M.changeCase(tokens, P.textCase), P.features);
+        var lay = M.layout(disp, S.mid, Object.assign({}, spec, { extra: tracked(P.track, proofExtra) }));
+        var start = 0, from = 0, space = -1, first = rows.length;
+        function push(a, b, last) {
+          rows.push({ line: li, tokens: disp.slice(a, b), a: a < disp.length ? disp[a].s : tokens.length, b: b > a ? disp[b - 1].e : (a < disp.length ? disp[a].s : tokens.length), last: last });
+        }
+        for (var i = 0; i < disp.length; i++) {
+          if (disp[i].space) { space = i; continue; }
+          var g = lay.glyphs[i];
+          if (room > 0 && space >= start && (g.x + g.w - from) * s > room) {
+            push(start, space + 1, false);
+            start = space + 1;
+            from = lay.glyphs[start].x;
+            space = -1;
+          }
+        }
+        if (start < disp.length || rows.length === first) push(start, disp.length, true);
+        else { rows[rows.length - 1].last = true; rows[rows.length - 1].b = tokens.length; }
+      });
+      return rows;
     }
 
     /**
@@ -2018,7 +2676,6 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
      */
     function ProofView() {
       var P = S.proof, base = B(), cur = M.cur, C = S.cmp;
-      var lines = M.parse(P.text);
       if (P.sel && (!cur.has(P.sel.L) || !cur.has(P.sel.R))) P.sel = null;
       if (P.glyph && !cur.has(P.glyph)) P.glyph = null;
       var outlinesOnly = !!base && C.measure === 'shape';
@@ -2026,26 +2683,28 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var selKey = P.sel ? P.sel.L + ' ' + P.sel.R : null;
       var allTotal = P.preset === 'allpairs' ? M.allPairs(S.mid).length : 0;
       var showBase = base && (C.view === 'switch' ? (C.showPrev || C.hold) : C.view === 'overlay' && C.hold);
-      var textOpen = S.ui.editText;
+      var typing = P.typing;
+      if (typing) P.caret = clampPos(textLines(), P.caret);
 
       var toolbar = h('div', { class: 'toolbar', 'data-keep': 'proof-toolbar' },
         h('div', { class: 'tgroup' },
-          h('select', { class: 'select', 'aria-label': 'Sample text', value: P.preset, onchange: function (e) { setPreset(e.target.value); if (e.target.value === 'custom') { S.ui.editText = true; S.ui.focusText = true; } render(); } },
+          h('select', { class: 'select', 'aria-label': 'Sample text', value: P.preset, onchange: function (e) {
+            setPreset(e.target.value);
+            if (e.target.value === 'custom') startTyping(); else render();
+          } },
             presetOptions().map(function (o) { return h('option', { value: o[0] }, o[1]); })),
-          h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': String(textOpen), title: 'Type your own text',
-            onclick: function () { S.ui.editText = !textOpen; S.ui.focusText = S.ui.editText; render(); } },
+          h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': String(typing), title: typing ? 'Done typing (Esc)' : 'Type in the text',
+            onclick: function () { if (typing) stopTyping(); else startTyping(); } },
             bigIcon(ICON_EDIT), 'Edit text'),
+          FeaturesMenu(),
+          CaseButtons(),
           P.preset === 'allpairs' ? h('span', { class: 'pager' },
-            h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Previous pairs', disabled: P.page === 0 ? true : null, onclick: function () { P.page--; P.text = M.allPairsText(S.mid, P.page, 120).text; render(); } }, '‹'),
+            h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Previous pairs', disabled: P.page === 0 ? true : null, onclick: function () { P.page--; P.text = M.allPairsText(S.mid, P.page, 120).text; P.caret = null; render(); } }, '‹'),
             (P.page * 120 + 1) + '–' + Math.min(allTotal, (P.page + 1) * 120) + ' of ' + allTotal,
-            h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Next pairs', disabled: (P.page + 1) * 120 >= allTotal ? true : null, onclick: function () { P.page++; P.text = M.allPairsText(S.mid, P.page, 120).text; render(); } }, '›')) : null),
-        h('label', { class: 'sizer', title: 'Text size' },
-          h('span', { class: 'a small', 'aria-hidden': 'true' }, 'A'),
-          h('input', { type: 'range', min: 32, max: 240, step: 4, value: P.size, 'aria-label': 'Text size', 'data-fk': 'size',
-            // while dragging, redraw everything but this toolbar: replacing the slider would end the drag
-            oninput: function (e) { P.size = parseInt(e.target.value, 10); P.fit = false; savePrefs(); render('proof-toolbar'); },
-            onchange: function () { render(); } }),
-          h('span', { class: 'a big', 'aria-hidden': 'true' }, 'A')),
+            h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Next pairs', disabled: (P.page + 1) * 120 >= allTotal ? true : null, onclick: function () { P.page++; P.text = M.allPairsText(S.mid, P.page, 120).text; P.caret = null; render(); } }, '›')) : null),
+        Sizer(),
+        LineHeight(),
+        LetterSpacing(),
         // the switch leads its group, which has room for what comparing adds, so turning it on moves nothing
         h('div', { class: 'tend' + (hasChanges ? ' withcmp' : '') },
           hasChanges ? CompareSwitch() : null,
@@ -2069,27 +2728,33 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         return { text: d.added ? 'new' : 'Δ' + units(d.max), fg: '#7a4b00', bg: '#fdf0d3' };
       }
 
+      var room = P.room || Math.max(200, window.innerWidth - (window.innerWidth > 940 ? 440 : 0) - 64);
       var runs = [];
-      lines.forEach(function (tokens) {
-        var common = { tokens: tokens, size: P.size, extra: proofExtra, selKey: selKey, pick: pickGap, pin: P.pins ? pinFor : null, label: label,
-          pickGlyph: pickGlyph, selGlyph: P.glyph, glyphPin: P.pins ? glyphPinFor : null, glyphLabel: outlinesOnly && C.deltas ? glyphLabel : null };
+      proofRows(curSpecFor(base), room).forEach(function (row) {
+        var caret = typing ? { line: row.line, a: row.a, b: row.b, last: row.last, sel: selFor(row.line),
+          at: P.caret.line === row.line && P.caret.i >= row.a && (P.caret.i < row.b || (row.last && P.caret.i === row.b)) ? P.caret.i : null } : null;
+        var common = { tokens: row.tokens, size: P.size, extra: proofExtra, track: P.track, selKey: selKey, pick: typing ? null : pickGap, pin: P.pins ? pinFor : null, label: label,
+          pickGlyph: typing ? null : pickGlyph, selGlyph: P.glyph, glyphPin: P.pins ? glyphPinFor : null, glyphLabel: outlinesOnly && C.deltas ? glyphLabel : null, caret: caret };
         if (base && C.view === 'stacked') {
           runs.push(h('div', { class: 'stack' },
             h('span', { class: 'stacklab' }, base.label),
-            renderRun({ tokens: tokens, size: P.size, cur: baseSpecFor(base), padTop: 4, padBottom: 4, ink: '#8a8a90' }),
+            renderRun({ tokens: row.tokens, size: P.size, cur: baseSpecFor(base), track: P.track, padTop: 4, padBottom: 4, ink: '#8a8a90' }),
             h('span', { class: 'stacklab' }, CURRENT),
             renderRun(Object.assign({}, common, { cur: curSpecFor(base), base: baseSpecFor(base), ex: ex, padTop: 22 }))));
         } else {
           runs.push(renderRun(Object.assign({}, common, {
             cur: curSpecFor(base), base: base ? baseSpecFor(base) : null, ex: ex,
-            ghost: base && C.view === 'overlay', showBase: showBase
+            ghost: base && C.view === 'overlay', showBase: showBase, lineHeight: P.lh
           })));
         }
       });
 
-      var composer = P.glyph ? GlyphComposer(P.glyph) : P.sel ? PairComposer() : null;
+      var stacked = !!base && C.view === 'stacked';
+      // a line height under the glyphs' own height lets the first and last line reach out
+      var over = Math.max(0, ((M.ascender - M.descender) / M.upm - P.lh) * P.size / 2);
+      var composer = typing ? null : P.glyph ? GlyphComposer(P.glyph) : P.sel ? PairComposer() : null;
+      afterRender.push(measureRoom);
       if (P.fit) afterRender.push(fitText);
-      if (S.ui.focusText) afterRender.push(function () { S.ui.focusText = false; var t = root.querySelector('.textfield textarea'); if (t) { t.focus(); t.select(); } });
       if (composer) afterRender.push(placeComposer);
 
       var main = h('main', { class: 'main proofmain', onclick: function (e) {
@@ -2098,25 +2763,30 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         closeComposer();
       } },
         toolbar,
-        textOpen ? h('div', { class: 'textfield' },
-          h('textarea', { 'aria-label': 'Text', rows: Math.min(6, Math.max(2, P.text.split('\n').length)), 'data-fk': 'text', value: P.text,
-            oninput: function (e) { P.text = e.target.value; P.preset = 'custom'; render(); } })) : null,
         h('div', { class: 'stagewrap' + (composer ? ' composing' : '') },
-          fadeLabels(h('div', { class: 'lines', 'data-sk': 'lines' }, runs), !!showBase, P),
+          fadeLabels(h('div', { class: 'lines' + (typing ? ' typing' : '') + (stacked ? '' : ' leading'), style: stacked ? null : 'padding-top:' + (20 + over) + 'px;padding-bottom:' + (56 + over) + 'px',
+            'data-sk': 'lines', onpointerdown: typing ? typingPointer : null }, runs), !!showBase, P),
           composer));
 
       return h('div', { class: 'body' }, main, Margin());
     }
 
-    /** as large as the widest line allows, within reason */
-    function fitText() {
+    /** the width the text has to fit, measured after each render */
+    function measureRoom() {
       var P = S.proof, box = root.querySelector('.lines');
-      if (!box || !P.fit) return;
-      var cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!box) return;
+      var cs = getComputedStyle(box), room = Math.floor(box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+      if (room > 0 && Math.abs(room - (P.room || 0)) > 4) { P.room = room; render(); }
+    }
+
+    /** until the size is set by hand: as large as the widest line allows, within reason */
+    function fitText() {
+      var P = S.proof;
+      if (!P.fit || !P.room) return;
       var widest = 0;
-      Array.prototype.forEach.call(box.querySelectorAll(':scope > .run, :scope > .stack > .run'), function (r) { widest = Math.max(widest, r.offsetWidth); });
-      if (!widest || room <= 0) return;
-      var size = Math.max(40, Math.min(160, Math.floor(P.size * room / widest / 4) * 4));
+      textLines().forEach(function (t) { widest = Math.max(widest, M.layout(M.applyFeatures(M.changeCase(t, P.textCase), P.features), S.mid, Object.assign(same(M.cur), { extra: tracked(P.track, proofExtra) })).width); });
+      if (!widest) return;
+      var size = Math.max(40, Math.min(160, Math.floor(P.room * M.upm / widest / 4) * 4));
       if (Math.abs(size - P.size) >= 4) { P.size = size; render(); }
     }
 
@@ -2208,14 +2878,15 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           changed ? h('button', { type: 'button', class: 'changebtn', title: 'Show in Changes', onclick: function () { openShape(name); } }, fig.diff.added ? 'New' : 'Changed') : null),
         fig.to ? h('div', { class: 'pad', title: 'Click or circle a spot' },
           glyphSvg({ frame: fig.frame, from: fig.from, to: fig.to, dx: fig.dx, show: show, edges: { cur: fig.edges.cur }, marks: marksOn(name, S.mid, F), edit: F, cls: 'small', label: name }),
-          F.mark ? h('button', { type: 'button', class: 'linkbtn unmark', onclick: function () { F.mark = null; render(); } }, 'Remove mark') : null) : null,
+          F.marks.length ? h('span', { class: 'unmark' }, undoMark(F)) : null) : null,
         thread.length ? h('div', { class: 'popthread' }, thread.map(threadItem)) : null,
         h('textarea', { class: 'note', rows: 3, 'aria-label': 'Note', 'data-fk': 'glyph-note', value: F.draft,
-          oninput: function (e) { F.draft = e.target.value; }, onkeydown: submitOnCmdEnter(addGlyphNote) }),
+          oninput: function (e) { F.draft = e.target.value; }, onkeydown: submitOnCmdEnter(function () { addGlyphNote(); }) }),
         typeChips(F.type, function (t) { F.type = F.type === t ? null : t; S.ui.focus = true; render(); }, SD.GLYPH_TYPES),
         h('div', { class: 'popfoot' },
           h('button', { type: 'button', class: 'btn ghost', onclick: closeComposer }, 'Cancel'),
-          h('button', { type: 'button', class: 'btn primary', onclick: addGlyphNote }, 'Add note')));
+          h('button', { type: 'button', class: 'btn', title: 'Add this note and write another on ' + name, onclick: function () { addGlyphNote(true); } }, 'Add another'),
+          h('button', { type: 'button', class: 'btn primary', onclick: function () { addGlyphNote(); } }, 'Add note')));
     }
 
     // ------------------------------------------------------------------ notes beside the proof
@@ -2238,6 +2909,10 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     function focusNote(a) {
       var an = a.anchor || {}, P = S.proof;
       if (a.master && a.master !== S.mid && M.masters.some(function (m) { return m.id === a.master; })) S.mid = a.master;
+      P.typing = false;
+      P.mark = null;
+      // a glyph that is no longer in the font is in Changes › Shapes
+      if (an.type === 'glyph' && !M.cur.has(an.glyph) && picked() && picked().has(an.glyph)) { openShape(an.glyph); return; }
       var lines = M.parse(P.text);
       function shownPair(L, R) { return lines.some(function (t) { return t.some(function (x, i) { return i > 0 && t[i - 1].name === L && x.name === R; }); }); }
       function shownGlyph(g) { return lines.some(function (t) { return t.some(function (x) { return x.name === g; }); }); }
@@ -2264,6 +2939,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         S.proof.glyph = an.glyph;
       }
       S.proof.preset = 'custom';
+      S.proof.caret = null;
       go('proof');
     }
 
@@ -2421,7 +3097,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var Q = S.pairs, C = S.cmp, base = B(), cur = M.cur, mid = S.mid;
       var entries = pairsDiff();
       var notesAll = N.all();
-      function annsFor(e) { return notesAll.filter(function (a) { return SD.noteHits(a, cur, e.L, e.R) > 0; }); }
+      function annsFor(e) { return notesAll.filter(function (a) { return inMaster(a, mid) && SD.noteHits(a, cur, e.L, e.R) > 0; }); }
       var tests = {
         all: function () { return true; },
         kon: function (e) { return !!SD.konChange(e) || e.konC === 'model' || e.konP === 'model'; },
@@ -2474,7 +3150,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
 
       var listEl = h('aside', { class: 'list', 'aria-label': 'Changed pairs' },
         h('div', { class: 'head' }, h('h2', { class: 'h' }, 'Changed pairs'), h('span', { class: 'small muted' }, list.length + ' shown · largest first')),
-        h('div', { class: 'rows' }, rows, list.length > Q.limit ? h('button', { type: 'button', class: 'btn more', onclick: function () { Q.limit += 300; render(); } }, 'Show ' + Math.min(300, list.length - Q.limit) + ' more') : null,
+        h('div', { class: 'rows', 'data-sk': 'pairs-rows' }, rows, list.length > Q.limit ? h('button', { type: 'button', class: 'btn more', onclick: function () { Q.limit += 300; render(); } }, 'Show ' + Math.min(300, list.length - Q.limit) + ' more') : null,
           !list.length ? h('p', { class: 'empty', style: 'padding:16px' }, 'No changed pairs match.') : null),
         h('div', { class: 'foot' }, foot.map(function (t) { return h('span', null, t); }),
           h('span', { class: 'chips', style: 'gap:6px 14px' },
@@ -2486,7 +3162,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
 
       var ctxs = M.contexts(sel.L, sel.R);
       var ctxIndex = Math.min(Q.ctx, ctxs.length - 1);
-      var tokens = M.parse(ctxs[ctxIndex])[0];
+      var tokens = Q.custom ? customContext(sel) : M.parse(ctxs[ctxIndex])[0];
       // fit the string (current or previous, whichever is wider) to the stage width,
       // measured after each render; the first render estimates it from the window
       var units = Math.max(M.layout(tokens, mid, { metrics: cur, kern: cur }).width, M.layout(tokens, mid, { metrics: base, kern: base }).width) || M.upm;
@@ -2553,10 +3229,23 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
             h('h1', null, sel.L + ' / ' + sel.R + ' ', h('span', null, gl + ' × ' + gr))),
           h('div', { class: 'chips', role: 'group', 'aria-label': 'Context string' },
             ctxs.map(function (c, i) {
-              return h('button', { type: 'button', class: 'ctxbtn', 'aria-pressed': String(i === ctxIndex), onclick: function () { Q.ctx = i; render(); } },
+              return h('button', { type: 'button', class: 'ctxbtn', 'aria-pressed': String(!Q.custom && i === ctxIndex), onclick: function () { Q.ctx = i; Q.custom = false; savePrefs(); render(); } },
                 renderRun({ tokens: M.parse(c)[0], size: 18, cur: same(cur), padTop: 0, padBottom: 0 }));
             }),
-            h('button', { type: 'button', class: 'btn', style: 'border-radius:999px', onclick: function () { S.proof.text = ctxs.join('\n'); S.proof.preset = 'custom'; S.proof.sel = { L: sel.L, R: sel.R }; S.proof.glyph = null; S.proof.target = 'gap'; go('proof'); } }, 'Open in Proof'))),
+            h('button', { type: 'button', class: 'ctxbtn word', 'aria-pressed': String(Q.custom), title: 'Type your own text around the pair', onclick: function () {
+              if (!Q.custom && !Q.before && !Q.after) seedContext(sel, ctxs[0]);
+              Q.custom = true;
+              savePrefs();
+              render();
+              var f = root.querySelector('[data-fk="ctx-before"]');
+              if (f) f.focus();
+            } }, 'Custom'),
+            h('button', { type: 'button', class: 'btn', style: 'border-radius:999px', onclick: function () {
+              if (Q.custom) { S.proof.text = Q.before + M.tok(sel.L) + M.tok(sel.R) + Q.after; S.proof.features = Object.assign({}, Q.features); }
+              else S.proof.text = ctxs.join('\n');
+              S.proof.preset = 'custom'; S.proof.sel = { L: sel.L, R: sel.R }; S.proof.glyph = null; S.proof.target = 'gap'; go('proof');
+            } }, 'Open in Proof'))),
+        Q.custom ? CustomContext(sel) : null,
         h('div', { class: 'stage' }, stage),
         h('div', { class: 'formula' },
           fcell('', sel.L + ' right sidebearing', 'spacing', sel.rsbP, sel.rsbC),
@@ -2565,6 +3254,36 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           fcell('=', 'Net distance', 'what the reader sees', netP, netC, true)));
 
       return [toolbar, h('div', { class: 'body' }, listEl, main, PairSide(sel, annsFor(sel)))];
+    }
+
+    /** the pair in the text typed around it, the features applied to that text only */
+    function customContext(sel) {
+      var Q = S.pairs;
+      function part(text) { return M.applyFeatures(M.parse(text)[0] || [], Q.features); }
+      return part(Q.before).concat([{ name: sel.L, text: M.tok(sel.L) }, { name: sel.R, text: M.tok(sel.R) }], part(Q.after));
+    }
+    /** start Custom from the context that was showing: what comes before the pair, and after */
+    function seedContext(sel, text) {
+      var Q = S.pairs, t = M.parse(text)[0];
+      for (var i = 0; i + 1 < t.length; i++) {
+        if (t[i].name === sel.L && t[i + 1].name === sel.R) {
+          Q.before = M.unparse([t.slice(0, i)]);
+          Q.after = M.unparse([t.slice(i + 2)]);
+          return;
+        }
+      }
+    }
+    function CustomContext(sel) {
+      var Q = S.pairs;
+      function field(key, name) {
+        return h('input', { type: 'text', class: 'ctxfield ' + key, 'aria-label': name, 'data-fk': 'ctx-' + key, value: Q[key], spellcheck: false, autocomplete: 'off', autocapitalize: 'off',
+          oninput: function (e) { Q[key] = e.target.value; savePrefs(); render(); } });
+      }
+      return h('div', { class: 'ctxcustom' },
+        field('before', 'Text before the pair'),
+        h('span', { class: 'ctxpair', title: sel.L + ' / ' + sel.R }, sel.L + ' ' + sel.R),
+        field('after', 'Text after the pair'),
+        FeaturesMenu(Q.features, 'pairfeatures', savePrefs));
     }
 
     function PairSide(e, anns) {
@@ -2620,7 +3339,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         return Object.assign({}, r, { outline: !!d && !d.same });
       });
       var notesAll = N.all();
-      var sideNotes = function (name, side) { return notesAll.filter(function (a) { return a.anchor && a.anchor.type === 'side' && a.anchor.glyph === name && (!side || a.anchor.side === side || a.anchor.side === 'both'); }); };
+      var sideNotes = function (name, side) { return notesAll.filter(function (a) { return inMaster(a, mid) && a.anchor && a.anchor.type === 'side' && a.anchor.glyph === name && (!side || a.anchor.side === side || a.anchor.side === 'both'); }); };
       var tests = { all: function () { return true; }, outline: function (r) { return r.outline; }, annotated: function (r) { return sideNotes(r.name).length > 0; } };
       var list = rows.filter(tests[Q.filter]).sort(function (a, b) { return (Math.abs(b.dl) + Math.abs(b.dr)) - (Math.abs(a.dl) + Math.abs(a.dr)); });
       var sel = rows.filter(function (r) { return r.name === Q.sel; })[0] || list[0] || null;
@@ -2732,12 +3451,14 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var all = N.all();
       return SD.SHAPE_TYPES.filter(function (t) { return all.some(function (a) { return a.type === t; }); });
     }
-    function glyphNotes(name) {
-      return N.all().filter(function (a) { return a.anchor && a.anchor.type === 'glyph' && a.anchor.glyph === name; });
+    /** the notes on a glyph in one style (the one being looked at by default) */
+    function glyphNotes(name, mid) {
+      mid = mid || S.mid;
+      return N.all().filter(function (a) { return a.anchor && a.anchor.type === 'glyph' && a.anchor.glyph === name && inMaster(a, mid); });
     }
     function inMaster(a, mid) { return !a.master || a.master === mid; }
     function glyphPinFor(name) {
-      var list = glyphNotes(name).filter(function (a) { return inMaster(a, S.mid); }).sort(function (a, b) { return a.n - b.n; });
+      var list = glyphNotes(name).sort(function (a, b) { return a.n - b.n; });
       return list.length ? { n: list[0].n + (list.length > 1 ? '+' : ''), color: typeOf(list[0]).pin } : null;
     }
     /** from the drawing a note was written on to the one in this proof */
@@ -2795,16 +3516,23 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       if (opts.show !== 'base' && opts.to && ensure(opts.to)) {
         g.appendChild(sv('use', { href: '#o-' + opts.to, fill: opts.ink || '#18181b', opacity: both ? CUR_OPACITY : null }));
       }
+      // sized in screen pixels once it is on the page (fitMarks)
+      function markPin(x, y, color, n) {
+        var pin = sv('g', { class: 'markpin', 'data-x': x, 'data-y': y }, sv('circle', { r: n ? 10 : 7, fill: color, stroke: '#fff', 'stroke-width': 2 }));
+        if (n) { var num = sv('text', { y: 4, 'text-anchor': 'middle', fill: '#fff' }); num.textContent = n; pin.appendChild(num); }
+        return pin;
+      }
+      // a note's marks: strokes, and dots for clicks; its number on the highest point
       (opts.marks || []).forEach(function (m) {
-        var p = m.pts, top = 0, group = sv('g', { class: m.draft ? 'mark draft' : 'mark', opacity: m.faded ? 0.35 : null });
-        if (p.length > 2) group.appendChild(sv('path', { class: 'pen', d: pathOf(p), fill: 'none', stroke: m.color }));
-        for (var i = 2; i < p.length; i += 2) if (p[i + 1] > p[top + 1]) top = i;
-        if (p.length === 2 || m.n) {
-          // sized in screen pixels once it is on the page (fitMarks)
-          var pin = sv('g', { class: 'markpin', 'data-x': p[top], 'data-y': p[top + 1] }, sv('circle', { r: m.n ? 10 : 7, fill: m.color, stroke: '#fff', 'stroke-width': 2 }));
-          if (m.n) { var num = sv('text', { y: 4, 'text-anchor': 'middle', fill: '#fff' }); num.textContent = m.n; pin.appendChild(num); }
-          group.appendChild(pin);
-        }
+        var group = sv('g', { class: m.draft ? 'mark draft' : 'mark', opacity: m.faded ? 0.35 : null }), top = null;
+        m.strokes.forEach(function (p, k) {
+          if (p.length > 2) group.appendChild(sv('path', { class: 'pen', d: pathOf(p), fill: 'none', stroke: m.color }));
+          for (var i = 0; i < p.length; i += 2) if (!top || p[i + 1] > top.y) top = { x: p[i], y: p[i + 1], dot: p.length === 2, k: k };
+        });
+        m.strokes.forEach(function (p, k) {
+          if (p.length === 2) group.appendChild(markPin(p[0], p[1], m.color, m.n && top.k === k ? m.n : null));
+        });
+        if (m.n && top && !top.dot) group.appendChild(markPin(top.x, top.y, m.color, m.n));
         g.appendChild(group);
       });
       var svg = sv('svg', { class: 'glyphsvg ' + (opts.cls || '') + (opts.edit ? ' edit' : ''), viewBox: [f[0], -f[3], f[2] - f[0], f[3] - f[1]].join(' '),
@@ -2836,9 +3564,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         screen = [e.clientX, e.clientY];
         pts.push.apply(pts, at(e));
         if (!live) {
-          var draft = g.querySelector('.mark.draft');
-          if (draft) draft.remove(); // the new stroke replaces it
-          live = sv('path', { class: 'pen', fill: 'none', stroke: PEN });
+          live = sv('path', { class: 'pen', fill: 'none', stroke: form.type ? SD.TYPES[form.type].pin : PEN });
           g.appendChild(live);
         }
         live.setAttribute('d', pathOf(pts));
@@ -2848,10 +3574,12 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         if (!pts || e.pointerId !== pointer) return;
         var all = pts, kept = [];
         stop();
-        // a note has to stay small: 64 points at most
+        // a note has to stay small: 64 points a stroke at most
         var step = Math.ceil(all.length / 2 / 63);
         for (var i = 0; i < all.length; i += 2) if (i / 2 % step === 0 || i === all.length - 2) kept.push(all[i], all[i + 1]);
-        form.mark = kept;
+        // each stroke is added to the ones before
+        if (form.marks.length < SD.MAX_MARKS) form.marks = form.marks.concat([kept]);
+        else toast('That’s as many marks as one note takes.');
         render();
       });
     }
@@ -2865,7 +3593,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     function formFor(name) {
       var F = S.form;
       if (F.glyph !== name) { F.type = null; F.draft = ''; }
-      if (F.glyph !== name || F.mid !== S.mid) F.mark = null; // a mark is a place in one master's drawing
+      if (F.glyph !== name || F.mid !== S.mid) F.marks = []; // a mark is a place in one master's drawing
       F.glyph = name;
       F.mid = S.mid;
       return F;
@@ -2873,15 +3601,14 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     /** the notes' marks on the current drawing, and the one being made */
     function marksOn(name, mid, form) {
       var out = [];
-      glyphNotes(name).forEach(function (a) {
-        if (!inMaster(a, mid)) return;
-        var pts = SD.markOf(a.anchor);
-        if (!pts) return;
+      glyphNotes(name, mid).forEach(function (a) {
+        var strokes = SD.marksOf(a.anchor);
+        if (!strokes) return;
         var d = sinceNote(a, mid);
-        if (d) for (var i = 0; i < pts.length; i += 2) pts[i] += d.dx;
-        out.push({ pts: pts, color: typeOf(a).pin, n: a.n, faded: a.status === 'resolved' });
+        if (d) strokes = strokes.map(function (p) { return p.map(function (v, i) { return i % 2 ? v : v + d.dx; }); });
+        out.push({ strokes: strokes, color: typeOf(a).pin, n: a.n, faded: a.status === 'resolved' });
       });
-      if (form && form.mark) out.push({ pts: form.mark, draft: true, color: form.type ? SD.TYPES[form.type].pin : PEN });
+      if (form && form.marks.length) out.push({ strokes: form.marks, draft: true, color: form.type ? SD.TYPES[form.type].pin : PEN });
       return out;
     }
     /** one glyph's picture in both versions, with what is needed to draw either */
@@ -2900,48 +3627,35 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var F = formFor(name);
       return h('section', { class: 'blk', style: 'gap:12px' },
         h('textarea', { class: 'note', rows: 3, 'aria-label': 'Note on ' + name, 'data-fk': 'glyph-note', value: F.draft,
-          oninput: function (e) { F.draft = e.target.value; }, onkeydown: submitOnCmdEnter(addGlyphNote) }),
+          oninput: function (e) { F.draft = e.target.value; }, onkeydown: submitOnCmdEnter(function () { addGlyphNote(); }) }),
         typeChips(F.type, function (t) { F.type = F.type === t ? null : t; render(); }, SD.GLYPH_TYPES),
         h('div', { class: 'formfoot' },
-          F.mark ? h('button', { type: 'button', class: 'linkbtn', onclick: function () { F.mark = null; render(); } }, 'Remove mark') : null,
+          undoMark(F),
           h('span', { class: 'spacer' }),
-          h('button', { type: 'button', class: 'btn primary', onclick: addGlyphNote }, 'Add note')));
+          h('button', { type: 'button', class: 'btn primary', onclick: function () { addGlyphNote(); } }, 'Add note')));
     }
-    function addGlyphNote() {
-      var F = S.form, text = (F.draft || '').trim(), lay = M.cur.layer(F.mid, F.glyph);
-      if (!text && !F.mark && !F.type) { toast('Write a note, or mark a spot on the letter.'); return; }
-      var anchor = { type: 'glyph', glyph: F.glyph, o: lay ? lay.o : null };
-      if (F.mark) anchor[F.mark.length > 2 ? 'path' : 'at'] = F.mark;
+    /** the last mark goes again */
+    function undoMark(F) {
+      return F.marks.length ? h('button', { type: 'button', class: 'linkbtn', title: 'Remove the last mark (Esc)', onclick: function () { F.marks = F.marks.slice(0, -1); render(); } }, 'Undo mark') : null;
+    }
+    /** with another, the note box stays open for the next note on the same letter */
+    function addGlyphNote(another) {
+      var F = S.form, text = (F.draft || '').trim();
+      // a glyph that is no longer in the font is noted on its last drawing
+      var lay = M.cur.layer(F.mid, F.glyph) || (picked() ? picked().layer(F.mid, F.glyph) : null);
+      if (!text && !F.marks.length && !F.type) { toast('Write a note, or mark a spot on the letter.'); return; }
+      var anchor = SD.storeMarks({ type: 'glyph', glyph: F.glyph, o: lay ? lay.o : null }, F.marks);
       var note = N.add({ anchor: anchor, master: F.mid, type: F.type || 'question', suggest: null, text: text || '(no comment)' });
-      F.type = null; F.draft = ''; F.mark = null;
-      if (S.view === 'proof') S.proof.glyph = null;
+      F.type = null; F.draft = ''; F.marks = [];
+      if (S.view === 'proof' && another !== true) S.proof.glyph = null;
+      if (another === true) S.ui.focus = true;
       S.ui.fresh = note.id;
       render();
-      toast('Note added');
+      toast(another === true ? 'Note added. Write the next one.' : 'Note added');
     }
     function GlyphThread(name) {
       var list = glyphNotes(name);
       return list.length ? h('section', { class: 'blk' }, list.map(threadItem)) : null;
-    }
-
-    /** in Notes: the drawing the note was written on, and today's if it was redrawn */
-    function glyphNoteLines(a, mid) {
-      var an = a.anchor, now = M.cur.layer(mid, an.glyph), to = now && now.o;
-      var d = sinceNote(a, mid), then = d && !d.same ? an.o : null, pts = SD.markOf(an);
-      if (!to) return [];
-      var dx = d ? d.dx : 0, boxes = [movedBox(to, 0)];
-      if (then) boxes.push(movedBox(then, dx));
-      var here = pts ? pts.map(function (v, i) { return i % 2 ? v : v + dx; }) : null;
-      var marks = here ? [{ pts: here, color: typeOf(a).pin }] : [], frame = around(boxes);
-      function fig(label, show) {
-        return h('figure', { class: 'notefig' },
-          label ? h('figcaption', { class: 'stacklab' }, label) : null,
-          glyphSvg({ frame: frame, from: then, to: to, dx: dx, show: show, marks: marks, cls: 'mini' }));
-      }
-      var written = a.snapshot && M.byId[a.snapshot];
-      return [h('div', { class: 'notefigs' },
-        then ? fig(written ? written.label : 'Before', 'base') : null,
-        fig(then ? CURRENT : '', 'cur'))];
     }
 
     // ------------------------------------------------------------------ compare: changed shapes
@@ -3012,7 +3726,8 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
 
       var detail = d && !d.added && !d.removed ? changeFrame(d, fig.frame) : null;
       var frame = Q.zoom && detail ? detail : fig.frame;
-      var editable = cur.has(name) && !!fig.to, F = editable ? formFor(name) : null, marks = marksOn(name, mid, F);
+      // a removed glyph takes notes too, marked on its last drawing
+      var editable = cur.has(name) ? !!fig.to : !!(d && d.removed && fig.from), F = editable ? formFor(name) : null, marks = marksOn(name, mid, F);
       function pane(show, edit) {
         return h('div', { class: 'pad', title: edit ? 'Click or circle a spot' : null },
           glyphSvg({ frame: frame, from: fig.from, to: fig.to, dx: fig.dx, show: show,
@@ -3111,6 +3826,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       afterRender.splice(0).forEach(function (fn) { fn(); });
       S.ui.fresh = null; // a new note glows once
       fitMarks();
+      placeTypein();
     }
     var afterRender = [];
 
@@ -3175,11 +3891,35 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       // Esc in the note box closes it, like Cancel
       if (e.key === 'Escape' && t && t.closest && t.closest('.pop') && S.view === 'proof') { closeComposer(); return; }
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+      var P = S.proof, plain = !e.metaKey && !e.ctrlKey && !e.altKey;
       if (e.key === 'Escape') {
         if (S.ui.menu) { S.ui.menu = false; render(); return; }
-        // the mark first, then the selection
-        if (S.form.mark && ((S.view === 'proof' && S.proof.glyph) || S.view === 'shapes')) { S.form.mark = null; render(); return; }
-        if (S.view === 'proof' && (S.proof.sel || S.proof.glyph)) { S.proof.sel = null; S.proof.glyph = null; render(); return; }
+        if (S.view === 'proof' && P.typing) { stopTyping(); return; }
+        // the marks first, the last one first, then the selection
+        if (S.form.marks.length && ((S.view === 'proof' && P.glyph) || S.view === 'shapes')) { S.form.marks = S.form.marks.slice(0, -1); render(); return; }
+        if (S.view === 'proof' && (P.sel || P.glyph)) { P.sel = null; P.glyph = null; render(); return; }
+      }
+      // ↑/↓ go through the list on the left in Changes
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && plain && !e.shiftKey && (S.view === 'shapes' || S.view === 'pairs')) {
+        var rows = Array.prototype.slice.call(root.querySelectorAll('.list .rows .prow'));
+        var at = rows.indexOf(root.querySelector('.list .rows .prow[aria-pressed="true"]'));
+        var next = rows[at + (e.key === 'ArrowDown' ? 1 : -1)];
+        if (!next) return;
+        e.preventDefault();
+        next.click();
+        var on = root.querySelector('.list .rows .prow[aria-pressed="true"]');
+        if (on) { on.scrollIntoView({ block: 'nearest' }); if (t && t.classList && t.classList.contains('prow')) on.focus({ preventScroll: true }); }
+        return;
+      }
+      // typing goes into the text, like in Glyphs: straight away, or back into it after a click elsewhere
+      var printable = e.key.length === 1 && !e.metaKey && !e.ctrlKey;
+      var switchKey = !!B() && S.cmp.view === 'switch' && (e.key === '1' || e.key === '2');
+      if (S.view === 'proof' && printable && !switchKey && !P.sel && !P.glyph && !(t && t.closest && t.closest('.menu'))) {
+        e.preventDefault();
+        if (!P.typing) startTyping();
+        else typein.focus({ preventScroll: true });
+        insertLines(M.literal(e.key));
+        return;
       }
       if (!B() || S.cmp.view !== 'switch' || (S.view !== 'proof' && S.view !== 'pairs' && S.view !== 'shapes')) return;
       if (e.key === '1') { S.cmp.showPrev = false; render(); }
