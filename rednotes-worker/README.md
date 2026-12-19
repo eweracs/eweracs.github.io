@@ -11,8 +11,9 @@ plug-in's *Sync Notes*.
   replaces only that row. It is rate-limited and size-limited.
 - `GET /v1/notes?proof=<id>` needs the admin key, `HMAC(REDNOTES_SECRET, "admin")`, which
   only the designer's Mac derives (from the Keychain item "rednotes").
-- Telegram messages go through `telegram-worker`'s `Notifier` entrypoint (service
-  binding), so the bot token stays there. At most one message a minute per proof.
+- Telegram messages go to @typeofficebot through the type office hub's `Gateway`
+  entrypoint (service binding `OFFICE` to `type-office`, in the type-office repo), so the
+  bot token stays on the hub. At most one message a minute per proof.
 
 ## Set up
 
@@ -21,7 +22,7 @@ npx wrangler login
 sh rednotes-worker/setup.sh
 ```
 
-The script deploys `telegram-worker` (for the `Notifier` entrypoint), creates the D1
+The script checks that the type office hub is up (it sends the Telegram messages), creates the D1
 database and fills in its id, applies `schema.sql`, deploys this Worker, creates the
 shared secret (Keychain + Worker) and writes the plug-in's
 `~/Library/Application Support/rednotes/config.json`. It's safe to run again.

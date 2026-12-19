@@ -79,7 +79,14 @@ const SENDER = /^[A-Za-z0-9_-]{8,64}$/;
 
 async function notify(env, text) {
   try {
-    if (env.TELEGRAM && typeof env.TELEGRAM.send === 'function') await env.TELEGRAM.send(text);
+    if (!env.OFFICE) return console.log('telegram notify skipped: no OFFICE binding');
+    const res = await env.OFFICE.fetch('https://type-office/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.ok) throw new Error(out.error || out.description || `hub status ${res.status}`);
   } catch (err) {
     console.log('telegram notify failed', String(err));
   }

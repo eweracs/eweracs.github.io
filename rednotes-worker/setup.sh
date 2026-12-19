@@ -6,8 +6,9 @@ set -eu
 cd "$(dirname "$0")"
 W="npx --yes wrangler"
 
-echo "1/5 telegram-worker: deploy it with the Notifier entrypoint rednotes uses"
-(cd ../telegram-worker && $W deploy)
+echo "1/5 Telegram: the type office hub (type-office repo, hub/) must be deployed"
+curl -fsS https://type-office.file-manager-bot.workers.dev/health >/dev/null \
+  || { echo "The type-office hub isn't reachable. Deploy it first (type-office/hub: npm run deploy)."; exit 1; }
 
 echo "2/5 Database"
 if grep -q 'database_id = "SET-BY-SETUP"' wrangler.toml; then

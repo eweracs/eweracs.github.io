@@ -17,8 +17,9 @@ binding = "DB"
 database_name = "rednotes"
 database_id = "c2723594-656f-41ee-8504-b086efab375c"
 
-# Telegram messages go through the telegram-worker, which holds the bot token.
+# Telegram messages go through the type office hub (@typeofficebot), which holds the
+# bot token: its Gateway entrypoint, reachable only through this binding.
 [[services]]
-binding = "TELEGRAM"
-service = "telegram-worker"
-entrypoint = "Notifier"
+binding = "OFFICE"
+service = "type-office"
+entrypoint = "Gateway"
