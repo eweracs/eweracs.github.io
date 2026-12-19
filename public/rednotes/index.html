@@ -1678,7 +1678,8 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       compare: false,
       baseId: M.defaultBase ? M.defaultBase.id : (hasChanges ? M.earlier(M.cur).slice(-1)[0].id : null),
       // spacing: in Proof, the compared version also in its own spacing and kerning; off, its
-      // outlines stand in the current spacing, each lined up with the current one at the left
+      // outlines stand in the current spacing, each lined up with the current one at the left.
+      // measure: in Kerning only, the part of a pair's change that is listed and drawn
       cmp: { view: 'overlay', measure: 'net', exag: false, deltas: false, showPrev: false, hold: false, spacing: true },
       proof: { preset: 'kern', text: SD.PRESETS[0].text, size: 112, values: false, pins: true, applyAll: false,
         sel: null, glyph: null, target: 'gap', type: null, sug: 0, preview: true, scope: 'group', draft: '', page: 0,
@@ -2073,15 +2074,14 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     }
     /** Proof without the compared spacing and kerning: only the outlines are compared */
     function leftAligned() { return !!B() && S.view === 'proof' && !S.cmp.spacing; }
-    /** what to draw as "current" for the chosen measure */
+    /** what to draw as "current": in Kerning, only the part of the change being measured */
     function curSpecFor(base) {
-      var m = S.cmp.measure, cur = M.cur;
-      if (!base || leftAligned()) return same(cur);
-      if (m === 'shape') return { metrics: base, kern: base, outline: cur, fill: cur, place: placeFor(base) };
+      var m = S.view === 'pairs' ? S.cmp.measure : 'net', cur = M.cur;
+      if (!base) return same(cur);
       return m === 'kern' ? { metrics: base, kern: cur, outline: base } : m === 'space' ? { metrics: cur, kern: base, outline: cur } : same(cur);
     }
 
-    /** Measure Outlines: each new drawing lies on the old one, and the text doesn't move */
+    /** Shapes in context: each new drawing lies on the old one, and the text doesn't move */
     function placeFor(base) {
       return function (name) {
         var b = base.layer(S.mid, name), c = M.cur.layer(S.mid, name);
@@ -2094,8 +2094,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       // the current advances and kerning, and suggestions too; an outline starts at the
       // current LSB, so its left edge is where the current one's is (fill: a glyph the
       // compared version doesn't have stays blank)
-      if (leftAligned()) return { metrics: M.cur, kern: M.cur, outline: base, fill: M.cur, followExtra: true };
-      return S.cmp.measure === 'shape' ? { metrics: base, kern: base, outline: base, fill: M.cur } : same(base);
+      return leftAligned() ? { metrics: M.cur, kern: M.cur, outline: base, fill: M.cur, followExtra: true } : same(base);
     }
 
     // ------------------------------------------------------------------ notes helpers
@@ -2290,7 +2289,6 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
      */
     function ViewMenu(text) {
       var P = S.proof, C = S.cmp, on = !!B();
-      var measures = [['net', 'Net'], ['kern', 'Kerning'], ['space', 'Spacing'], ['shape', 'Outlines', null, 'Only what was redrawn: the text holds still']];
       return h('div', { class: 'menuwrap' },
         h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'View options', title: 'View options', 'aria-expanded': String(S.ui.menu === 'view'),
           onclick: function () { S.ui.menu = S.ui.menu === 'view' ? false : 'view'; render(); } }, bigIcon(ICON_MORE)),
@@ -2301,16 +2299,16 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           check('Apply all suggestions', P.applyAll, function (v) { P.applyAll = v; render(); }),
           on ? [h('hr'),
             labelled('Comparison', seg([['overlay', 'Overlay'], ['switch', 'Switch'], ['stacked', 'Stacked']], C.view, function (v) { C.view = v; C.showPrev = false; render(); }, 'full')),
-            spacingCheck(),
-            C.spacing ? labelled('Measure', seg(measures, C.measure, function (v) { C.measure = v; render(); }, 'full')) : null,
+            spacingSeg(),
             check('Show differences in units', C.deltas, function (v) { C.deltas = v; render(); }),
-            C.spacing && C.measure !== 'shape' ? check('Exaggerate ×4', C.exag, function (v) { C.exag = v; render(); }) : null] : null) : null);
+            C.spacing ? check('Exaggerate ×4', C.exag, function (v) { C.exag = v; render(); }) : null] : null) : null);
     }
     /** kept for the next visit: whether the compared version brings its own spacing and kerning */
-    function spacingCheck() {
-      var el = check('Compare spacing and kerning', S.cmp.spacing, function (v) { S.cmp.spacing = v; savePrefs(); render(); });
-      el.title = 'Off: the earlier outlines in the current spacing, lined up at the left';
-      return el;
+    function spacingSeg() {
+      return labelled('Spacing and kerning', seg([
+        ['outlines', 'Outlines only', null, 'The earlier outlines in the current spacing and kerning, lined up at the left'],
+        ['spacing', 'With spacing', null, 'The earlier version in its own spacing and kerning']],
+        S.cmp.spacing ? 'spacing' : 'outlines', function (v) { S.cmp.spacing = v === 'spacing'; savePrefs(); render(); }, 'full'));
     }
 
     /**
@@ -2386,8 +2384,6 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       if (comparisonOnly(view) && !picked()) view = 'proof';
       if (comparisonOnly(view)) {
         S.ui.changes = view;
-        // the lists have no outlines to measure
-        if (S.cmp.measure === 'shape') S.cmp.measure = 'net';
       }
       S.view = view;
       S.ui.menu = false;
@@ -2872,7 +2868,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var P = S.proof, base = B(), cur = M.cur, C = S.cmp;
       if (P.sel && (!cur.has(P.sel.L) || !cur.has(P.sel.R))) P.sel = null;
       if (P.glyph && !cur.has(P.glyph)) P.glyph = null;
-      var outlinesOnly = !!base && (C.measure === 'shape' || leftAligned());
+      var outlinesOnly = leftAligned();
       var ex = base && C.exag && !outlinesOnly ? 4 : 1;
       var selKey = P.sel ? P.sel.L + ' ' + P.sel.R : null;
       var allTotal = P.preset === 'allpairs' ? M.allPairs(S.mid).length : 0;
@@ -2913,7 +2909,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         var isSel = g.gap && g.gap.L + ' ' + g.gap.R === selKey;
         if (pv && !g.space) return { text: SD.fmt(pv), fg: '#1d4ed8', dashed: true };
         if (!g.gap) return null;
-        if (base && C.deltas && !outlinesOnly) { var d = netDelta(base, cur, S.mid, g.gap.L, g.gap.R, C.measure); if (d) { var t = SD.tone(d); return { text: 'Δ' + SD.fmt(d), fg: t.fg, bg: t.bg, fade: true }; } }
+        if (base && C.deltas && !outlinesOnly) { var d = netDelta(base, cur, S.mid, g.gap.L, g.gap.R, 'net'); if (d) { var t = SD.tone(d); return { text: 'Δ' + SD.fmt(d), fg: t.fg, bg: t.bg, fade: true }; } }
         if (P.values && (g.gap.k.v || isSel)) return { text: SD.fmtv(g.gap.k.v), fg: isSel ? '#18181b' : '#55555c', bg: isSel ? '#fde8e8' : '#f3f3f0', strong: isSel };
         return null;
       }
@@ -3987,7 +3983,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
             detail ? h('button', { type: 'button', class: 'btn pill-btn', 'aria-pressed': String(!!Q.zoom), onclick: function () { Q.zoom = !Q.zoom; render(); } }, 'Zoom to change') : null,
             strings.length ? h('button', { type: 'button', class: 'btn pill-btn', onclick: function () {
               S.proof.text = strings.join('\n'); S.proof.preset = 'custom'; S.proof.sel = null; S.proof.glyph = name;
-              C.measure = 'shape';
+              S.cmp.spacing = false; savePrefs();
               go('proof');
             } }, 'Open in Proof') : null)),
         h('div', { class: 'stage shape' }, TouchBar(F, compared && C.view !== 'stacked'), stage),
