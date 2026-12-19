@@ -128,8 +128,17 @@ kbd { font-family: var(--sans); font-feature-settings: var(--sans-features); fon
 .switch[aria-checked="true"] .knob { transform: translateX(16px); }
 .basename { font-size: 16px; font-weight: 600; padding-right: 8px; }
 .cmp .swatch { width: 16px; height: 16px; margin: 0 6px 0 2px; border-radius: 4px; background: var(--prev); opacity: .5; }
-.cmp .btn.dashed, .subbar .btn.dashed { min-height: 36px; padding: 0 12px; font-size: 15px; background: rgba(255,255,255,.7); }
+.cmp .btn.dashed, .subbar .btn.dashed, .padbar .btn.dashed { min-height: 36px; padding: 0 12px; font-size: 15px; background: rgba(255,255,255,.7); }
+.btn.dashed[aria-pressed="true"] { border-color: var(--prev); background: #e6f5f2; }
 .cmp .seg { background: rgba(255,255,255,.6); }
+
+/* on a touch screen, right over what is compared: Hold or the two versions, and Draw */
+.padbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.padbar .spacer { flex: 1 1 0; }
+.btn.drawbtn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+/* a finger held down there shows the other version: no selection or callout in the way */
+.holdable { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.stage.withbar { justify-content: flex-start; }
 
 /* view options */
 .menuwrap { position: relative; }
@@ -141,6 +150,9 @@ kbd { font-family: var(--sans); font-feature-settings: var(--sans-features); fon
 .check.feat .ftag { font-family: var(--mono); font-feature-settings: var(--mono-features); font-size: 13px; color: var(--muted); }
 .btn .count.dark { background: var(--ink); color: #fff; }
 .menu hr { width: 100%; margin: 8px 0; border: 0; border-top: 1px solid var(--line2); }
+.menu .cap { margin: 2px 0 4px; }
+.menurow { display: flex; align-items: center; gap: 8px; }
+.menu .sizer.spacing { min-height: 40px; }
 .menu .seg { margin: 4px 0; }
 
 /* ------------------------------------------------------------ layout */
@@ -293,6 +305,10 @@ textarea.note:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0
 .more { margin: 12px 18px; }
 .stagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding: 22px 32px 16px; }
 .stagehead .k { font-size: 14px; font-weight: 600; color: var(--muted); }
+.stagetitle { display: flex; align-items: center; gap: 8px 12px; min-width: 0; }
+.stagename { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.steps { flex: none; display: inline-flex; align-items: center; font-size: 15px; color: var(--muted); font-feature-settings: "tnum"; white-space: nowrap; }
+.main.cards { padding: 20px 24px 28px; }
 .stagehead h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
 .stagehead h1 span { font-weight: 400; color: var(--muted); }
 .ctxbtn { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; display: inline-flex; align-items: center; }
@@ -374,11 +390,49 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
 
 .toast { position: fixed; z-index: 50; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.22); }
 
+/* a phone: less above what is being looked at, and each control as wide as the screen */
 @media (max-width: 760px) {
-  .toolbar, .subbar, .textfield { padding-left: 20px; padding-right: 20px; }
-  .lines { padding-left: 20px; padding-right: 20px; }
-  .title h1, .stylepick { font-size: 24px; }
+  .top { gap: 8px; padding: 10px 16px 12px; }
+  .title h1, .stylepick { font-size: 22px; }
+  .proofname { font-size: 14px; }
+  .tab { min-height: 38px; padding: 0 14px; }
+  .btn.send { padding: 0 16px; }
+  .toolbar, .subbar, .textfield { padding-left: 16px; padding-right: 16px; }
+  .toolbar { gap: 10px 12px; padding-top: 12px; }
+  .lines { padding-left: 16px; padding-right: 16px; }
+  .toolbar > .tgroup { flex: 1 1 100%; }
+  .toolbar > .tgroup > .select { flex: 1 1 140px; min-width: 0; }
+  .toolbar > .sizer { flex: 1 1 100%; }
+  .toolbar > .sizer input[type="range"] { flex: 1 1 auto; width: auto; min-width: 0; }
+  .tend .spacer { flex-basis: 0; }
+  .menu { max-height: 70vh; overflow-y: auto; }
   .cmp { border-radius: 24px; }
+
+  .subbar { gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+  .subbar .l, .subbar .r { flex: 1 1 100%; gap: 10px; }
+  .subbar .seg { display: flex; flex: 1 1 100%; }
+  .subbar .seg button { flex: 1 1 auto; padding: 0 10px; }
+  .stagehead { gap: 10px; padding: 16px 16px 12px; }
+  .stagetitle { flex: 1 1 100%; }
+  .stagename { flex: 1 1 auto; }
+  .stagehead h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stagehead h1 span { font-size: 16px; }
+  .stage { min-height: 0; padding: 16px 16px 24px; }
+  .stage.shape { padding: 14px 16px; }
+  /* about square, and never taller than most of the screen */
+  .glyphsvg.big { height: clamp(240px, calc(100vw - 32px), 60vh); height: clamp(240px, calc(100vw - 32px), 60svh); }
+  .shapectx, .ctxcustom, .legend { padding-left: 16px; padding-right: 16px; }
+  .formula { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 16px; }
+  .formula .fop { padding: 0 6px 0 0; }
+  .formula .fcell { flex: 1 1 auto; min-width: 0; }
+  .formula .fcell > span:last-child { flex-wrap: wrap; }
+  /* below what is picked, not beside it */
+  .side, .margin { padding: 18px 16px 28px; border-left: 0; border-top: 1px solid var(--line); }
+  .list { border-right: 0; border-top: 1px solid var(--line); }
+  .list .rows { max-height: 70vh; }
+  .list .toolbar.inset { padding: 14px 16px; border-bottom: 1px solid var(--line2); }
+  .main.cards { padding: 16px 16px 24px; }
+  .main.cards > .toolbar.inset { padding: 0; border-bottom: 0; }
 }
 
 @media print {
@@ -1623,7 +1677,9 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       mid: M.masters[0].id,
       compare: false,
       baseId: M.defaultBase ? M.defaultBase.id : (hasChanges ? M.earlier(M.cur).slice(-1)[0].id : null),
-      cmp: { view: 'overlay', measure: 'net', exag: false, deltas: false, showPrev: false, hold: false },
+      // spacing: in Proof, the compared version also in its own spacing and kerning; off, its
+      // outlines stand in the current spacing, each lined up with the current one at the left
+      cmp: { view: 'overlay', measure: 'net', exag: false, deltas: false, showPrev: false, hold: false, spacing: true },
       proof: { preset: 'kern', text: SD.PRESETS[0].text, size: 112, values: false, pins: true, applyAll: false,
         sel: null, glyph: null, target: 'gap', type: null, sug: 0, preview: true, scope: 'group', draft: '', page: 0,
         // typing in the text: the caret and the other end of the selection, as {line, i} (before token i)
@@ -1648,10 +1704,11 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     if (prefs.size) S.proof.size = prefs.size;
     if (typeof prefs.lh === 'number') S.proof.lh = prefs.lh;
     if (typeof prefs.track === 'number') S.proof.track = prefs.track;
+    if (prefs.cmpSpacing === false) S.cmp.spacing = false;
     if (prefs.ctx) { S.pairs.custom = !!prefs.ctx.on; S.pairs.before = prefs.ctx.before || ''; S.pairs.after = prefs.ctx.after || ''; S.pairs.features = prefs.ctx.features || {}; }
     if (prefs.mid && M.masters.some(function (m) { return m.id === prefs.mid; })) S.mid = prefs.mid;
     if (M.samples.length) { S.proof.preset = 'font:0'; S.proof.text = M.samples[0].text; }
-    function savePrefs() { SD.storage.set('rednotes:prefs:' + M.proofId, { size: S.proof.size, mid: S.mid, lh: S.proof.lh, track: S.proof.track,
+    function savePrefs() { SD.storage.set('rednotes:prefs:' + M.proofId, { size: S.proof.size, mid: S.mid, lh: S.proof.lh, track: S.proof.track, cmpSpacing: S.cmp.spacing,
       ctx: { on: S.pairs.custom, before: S.pairs.before, after: S.pairs.after, features: S.pairs.features } }); }
 
     /** the snapshot we compare against, or null when not comparing; Changes always compares */
@@ -1733,11 +1790,115 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
     var HOLD_KEY = IS_MAC ? '\u2325' : 'Alt';
     function holdButton(label) {
+      return h('button', { type: 'button', class: 'btn dashed', 'aria-pressed': String(!!S.cmp.hold), title: touch() ? null : 'Hold this button or the ' + (IS_MAC ? 'Option' : 'Alt') + ' key',
+        onpointerdown: function (e) { startHold(e, 0); }, oncontextmenu: function (e) { e.preventDefault(); } },
+        touch() ? null : h('kbd', null, HOLD_KEY), label);
+    }
+
+    // A phone or tablet: a finger on a drawing holds the comparison, so drawing on it needs
+    // Draw. A narrow screen: the selected change comes before the list, and less sits above it.
+    var TOUCH_MQ = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
+    var NARROW_MQ = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+    function touch() { return !!(TOUCH_MQ && TOUCH_MQ.matches); }
+    function narrow() { return !!(NARROW_MQ && NARROW_MQ.matches); }
+    [TOUCH_MQ, NARROW_MQ].forEach(function (mq) {
+      if (!mq) return;
+      if (mq.addEventListener) mq.addEventListener('change', function () { render(); });
+      else if (mq.addListener) mq.addListener(function () { render(); });
+    });
+
+    /**
+     * Holding shows the other version while a pointer is down: on the Hold button, or on a
+     * touch screen on what is compared. Once it shows, the body takes the pointer, because a
+     * redraw replaces what the finger touched and letting go must still be seen. On a
+     * drawing it waits a moment, so a swipe to scroll doesn't flash the other version.
+     */
+    var held = null, swallowClick = 0;
+    function startHold(e, delay) {
+      if (held || e.button || !B()) return;
+      held = { id: e.pointerId, x: e.clientX, y: e.clientY, timer: null, on: false };
+      if (delay) held.timer = setTimeout(engageHold, delay); else engageHold();
+    }
+    function engageHold() {
+      if (!held) return;
+      held.timer = null;
+      held.on = true;
+      try { document.body.setPointerCapture(held.id); } catch (err) { /* the pointer is already up */ }
+      S.cmp.hold = true;
+      render();
+    }
+    function endHold(e) {
+      if (!held || (e && e.pointerId !== held.id)) return;
+      var was = held.on;
+      clearTimeout(held.timer);
+      held = null;
+      if (!was) return;
+      // the tap that ends a hold doesn't also open a note
+      swallowClick = Date.now();
+      S.cmp.hold = false;
+      render();
+    }
+    document.addEventListener('pointermove', function (e) {
+      if (held && !held.on && e.pointerId === held.id && Math.hypot(e.clientX - held.x, e.clientY - held.y) > 10) endHold(e);
+    });
+    document.addEventListener('pointerup', endHold);
+    document.addEventListener('pointercancel', endHold);
+    document.addEventListener('click', function (e) {
+      if (Date.now() - swallowClick < 500) { swallowClick = 0; e.stopPropagation(); e.preventDefault(); }
+    }, true);
+    // only the click that letting go makes: a new touch is a tap of its own
+    document.addEventListener('pointerdown', function () { swallowClick = 0; }, true);
+    /** what is compared, made to hold on a touch screen; off where it can't be held, or is drawn on */
+    function holdArea(attrs, off) {
+      if (off || !touch() || !holdable()) return attrs;
+      attrs.class = (attrs.class || '') + ' holdable';
+      attrs.onpointerdown = function (e) {
+        if (e.target.closest && e.target.closest('.padbar, .unmark, input, select, textarea')) return;
+        startHold(e, 150);
+      };
+      attrs.oncontextmenu = function (e) { e.preventDefault(); };
+      return attrs;
+    }
+    /** the other version, as Hold and Switch show it */
+    function showingBase() {
       var C = S.cmp;
-      return h('button', { type: 'button', class: 'btn dashed', title: 'Hold this button or the ' + (IS_MAC ? 'Option' : 'Alt') + ' key',
-        onpointerdown: function () { C.hold = true; render(); },
-        onpointerup: function () { C.hold = false; render(); }, onpointerleave: function () { if (C.hold) { C.hold = false; render(); } } },
-        h('kbd', null, HOLD_KEY), label);
+      return C.view === 'switch' ? C.showPrev !== C.hold : C.view === 'overlay' && C.hold;
+    }
+    /** Draw: on a touch screen a finger on a drawing holds; this makes it mark instead */
+    function DrawButton() {
+      var on = !!S.ui.draw;
+      return h('button', { type: 'button', class: 'btn sm drawbtn', 'aria-pressed': String(on), onclick: function () { S.ui.draw = !on; render(); } },
+        bigIcon(ICON_EDIT, on ? '#fff' : null), 'Draw');
+    }
+    /**
+     * On a touch screen, right over what is compared: Hold or the two versions, and Draw
+     * where a letter takes marks. F is the note being written, compared whether the
+     * comparison shows anything here.
+     */
+    function TouchBar(F, compared) {
+      if (!touch()) return null;
+      var base = B(), C = S.cmp;
+      var cmp = base && compared ? (C.view === 'overlay' ? holdButton('Hold for ' + base.label) : C.view === 'switch' ? switchButtons(base) : null) : null;
+      if (!cmp && !F) return null;
+      return h('div', { class: 'padbar' }, cmp, h('span', { class: 'spacer' }),
+        F && S.ui.draw ? undoMark(F) : null,
+        F ? DrawButton() : null);
+    }
+    /** on a phone, where the list is further down: the one before and after */
+    function Steps(n, i, pick) {
+      if (!narrow() || n < 2 || i < 0) return null;
+      return h('span', { class: 'steps' },
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Previous', disabled: i <= 0 ? true : null, onclick: function () { pick(i - 1); } }, '‹'),
+        (i + 1) + ' / ' + n,
+        h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Next', disabled: i >= n - 1 ? true : null, onclick: function () { pick(i + 1); } }, '›'));
+    }
+    /** on a phone, picking from the list below brings what was picked into view */
+    function showPicked(selector) {
+      if (!narrow()) return;
+      afterRender.push(function () {
+        var el = root.querySelector(selector);
+        if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
     }
 
     // ------------------------------------------------------------------ outlines
@@ -1771,7 +1932,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var s = opts.size / M.upm;
       var mid = opts.mid || S.mid;
       var lc = M.layout(opts.tokens, mid, Object.assign({}, opts.cur, { extra: tracked(opts.track, opts.extra) }));
-      var lb = opts.base ? M.layout(opts.tokens, mid, Object.assign({}, opts.base, { extra: tracked(opts.track, null) })) : null;
+      var lb = opts.base ? M.layout(opts.tokens, mid, Object.assign({}, opts.base, { extra: tracked(opts.track, opts.base.followExtra ? opts.extra : null) })) : null;
       var ex = opts.ex || 1;
       if (lb && ex !== 1) {
         lc.glyphs.forEach(function (g, i) { var b = lb.glyphs[i]; if (b) g.x = b.x + ex * (g.x - b.x); });
@@ -1910,10 +2071,12 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var ds = (c.rsb != null && b.rsb != null ? c.rsb - b.rsb : 0) + (c.lsb != null && b.lsb != null ? c.lsb - b.lsb : 0);
       return measure === 'kern' ? dk : measure === 'space' ? ds : dk + ds;
     }
+    /** Proof without the compared spacing and kerning: only the outlines are compared */
+    function leftAligned() { return !!B() && S.view === 'proof' && !S.cmp.spacing; }
     /** what to draw as "current" for the chosen measure */
     function curSpecFor(base) {
       var m = S.cmp.measure, cur = M.cur;
-      if (!base) return same(cur);
+      if (!base || leftAligned()) return same(cur);
       if (m === 'shape') return { metrics: base, kern: base, outline: cur, fill: cur, place: placeFor(base) };
       return m === 'kern' ? { metrics: base, kern: cur, outline: base } : m === 'space' ? { metrics: cur, kern: base, outline: cur } : same(cur);
     }
@@ -1928,6 +2091,10 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       };
     }
     function baseSpecFor(base) {
+      // the current advances and kerning, and suggestions too; an outline starts at the
+      // current LSB, so its left edge is where the current one's is (fill: a glyph the
+      // compared version doesn't have stays blank)
+      if (leftAligned()) return { metrics: M.cur, kern: M.cur, outline: base, fill: M.cur, followExtra: true };
       return S.cmp.measure === 'shape' ? { metrics: base, kern: base, outline: base, fill: M.cur } : same(base);
     }
 
@@ -2111,7 +2278,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         on && C.view === 'switch' ? switchButtons(base) : null);
     }
     function switchButtons(base) {
-      var C = S.cmp, showing = C.showPrev || C.hold;
+      var C = S.cmp, showing = showingBase();
       return h('div', { class: 'seg' },
         h('button', { type: 'button', 'aria-pressed': String(!showing), onclick: function () { C.showPrev = false; render(); } }, M.cur.label),
         h('button', { type: 'button', 'aria-pressed': String(showing), onclick: function () { C.showPrev = true; render(); } }, base.label));
@@ -2121,21 +2288,29 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
      * Everything a client rarely needs sits behind one button: numbers, pins, the
      * suggestions all at once and, while comparing, how the comparison is drawn.
      */
-    function ViewMenu() {
+    function ViewMenu(text) {
       var P = S.proof, C = S.cmp, on = !!B();
       var measures = [['net', 'Net'], ['kern', 'Kerning'], ['space', 'Spacing'], ['shape', 'Outlines', null, 'Only what was redrawn: the text holds still']];
       return h('div', { class: 'menuwrap' },
         h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'View options', title: 'View options', 'aria-expanded': String(S.ui.menu === 'view'),
           onclick: function () { S.ui.menu = S.ui.menu === 'view' ? false : 'view'; render(); } }, bigIcon(ICON_MORE)),
         S.ui.menu === 'view' ? h('div', { class: 'menu', role: 'group', 'aria-label': 'View options' },
+          text ? [text, h('hr')] : null,
           check('Note numbers', P.pins, function (v) { P.pins = v; render(); }),
           check('Kerning values', P.values, function (v) { P.values = v; render(); }),
           check('Apply all suggestions', P.applyAll, function (v) { P.applyAll = v; render(); }),
           on ? [h('hr'),
             labelled('Comparison', seg([['overlay', 'Overlay'], ['switch', 'Switch'], ['stacked', 'Stacked']], C.view, function (v) { C.view = v; C.showPrev = false; render(); }, 'full')),
-            labelled('Measure', seg(measures, C.measure, function (v) { C.measure = v; render(); }, 'full')),
+            spacingCheck(),
+            C.spacing ? labelled('Measure', seg(measures, C.measure, function (v) { C.measure = v; render(); }, 'full')) : null,
             check('Show differences in units', C.deltas, function (v) { C.deltas = v; render(); }),
-            C.measure !== 'shape' ? check('Exaggerate ×4', C.exag, function (v) { C.exag = v; render(); }) : null] : null) : null);
+            C.spacing && C.measure !== 'shape' ? check('Exaggerate ×4', C.exag, function (v) { C.exag = v; render(); }) : null] : null) : null);
+    }
+    /** kept for the next visit: whether the compared version brings its own spacing and kerning */
+    function spacingCheck() {
+      var el = check('Compare spacing and kerning', S.cmp.spacing, function (v) { S.cmp.spacing = v; savePrefs(); render(); });
+      el.title = 'Off: the earlier outlines in the current spacing, lined up at the left';
+      return el;
     }
 
     /**
@@ -2157,13 +2332,26 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       return h('div', { class: 'menuwrap' },
         h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': String(open), title: 'OpenType features',
           onclick: function () { S.ui.menu = open ? false : menu; render(); } }, 'Features', on ? h('span', { class: 'count dark' }, on) : null),
-        open ? h('div', { class: 'menu left features', role: 'group', 'aria-label': 'OpenType features' },
-          sets.concat(rest).map(function (f) {
-            return h('label', { class: 'check feat' },
-              h('input', { type: 'checkbox', checked: !!chosen[f.tag], onchange: function (e) { chosen[f.tag] = e.target.checked; if (changed) changed(); render(); } }),
-              h('span', { class: 'fname' }, f.name && f.name !== f.tag ? f.name : f.tag),
-              h('span', { class: 'ftag' }, f.tag));
-          })) : null);
+        open ? h('div', { class: 'menu left features', role: 'group', 'aria-label': 'OpenType features' }, featureList(sets.concat(rest), chosen, changed)) : null);
+    }
+    function featureList(list, chosen, changed) {
+      return list.map(function (f) {
+        return h('label', { class: 'check feat' },
+          h('input', { type: 'checkbox', checked: !!chosen[f.tag], onchange: function (e) { chosen[f.tag] = e.target.checked; if (changed) changed(); render(); } }),
+          h('span', { class: 'fname' }, f.name && f.name !== f.tag ? f.name : f.tag),
+          h('span', { class: 'ftag' }, f.tag));
+      });
+    }
+    /** the features as a section of the view menu, on a phone */
+    function featureChecks(chosen) {
+      var seen = {}, sets = [], rest = [];
+      M.cur.features().forEach(function (f) {
+        if (seen[f.tag]) return;
+        seen[f.tag] = true;
+        (/^ss\d\d$/.test(f.tag) ? sets : rest).push(f);
+      });
+      if (!sets.length && !rest.length) return null;
+      return [h('hr'), h('h3', { class: 'cap' }, 'Features'), featureList(sets.concat(rest), chosen)];
     }
 
     /**
@@ -2186,8 +2374,9 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         h('div', { class: 'r' },
           switchable ? labelled('Comparison', seg([['overlay', 'Overlay'], ['switch', 'Switch'], ['stacked', S.view === 'shapes' ? 'Side by side' : 'Stacked']], C.view, function (v) { C.view = v; C.showPrev = false; render(); })) : null,
           S.view === 'pairs' ? labelled('Measure', seg([['net', 'Net'], ['kern', 'Kerning'], ['space', 'Spacing']], C.measure, function (v) { C.measure = v; render(); })) : null,
-          switchable && C.view === 'switch' ? switchButtons(base) : null,
-          switchable && C.view === 'overlay' ? holdButton('Hold for ' + base.label) : null));
+          // on a touch screen these sit right over what is compared (TouchBar)
+          switchable && !touch() && C.view === 'switch' ? switchButtons(base) : null,
+          switchable && !touch() && C.view === 'overlay' ? holdButton('Hold for ' + base.label) : null));
     }
     /** a segmented control named for screen readers, without a visible label */
     function labelled(name, el) { el.setAttribute('aria-label', name); return el; }
@@ -2268,6 +2457,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       S.proof.sel = null;
       S.proof.glyph = null;
       S.form.marks = [];
+      S.ui.draw = false;
       render();
     }
 
@@ -2682,14 +2872,16 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var P = S.proof, base = B(), cur = M.cur, C = S.cmp;
       if (P.sel && (!cur.has(P.sel.L) || !cur.has(P.sel.R))) P.sel = null;
       if (P.glyph && !cur.has(P.glyph)) P.glyph = null;
-      var outlinesOnly = !!base && C.measure === 'shape';
+      var outlinesOnly = !!base && (C.measure === 'shape' || leftAligned());
       var ex = base && C.exag && !outlinesOnly ? 4 : 1;
       var selKey = P.sel ? P.sel.L + ' ' + P.sel.R : null;
       var allTotal = P.preset === 'allpairs' ? M.allPairs(S.mid).length : 0;
-      var showBase = base && (C.view === 'switch' ? (C.showPrev || C.hold) : C.view === 'overlay' && C.hold);
+      var showBase = base && showingBase();
       var typing = P.typing;
       if (typing) P.caret = clampPos(textLines(), P.caret);
 
+      // on a phone the size stays out, and the rest of how the text is set goes in the menu
+      var phone = narrow();
       var toolbar = h('div', { class: 'toolbar', 'data-keep': 'proof-toolbar' },
         h('div', { class: 'tgroup' },
           h('select', { class: 'select', 'aria-label': 'Sample text', value: P.preset, onchange: function (e) {
@@ -2700,20 +2892,20 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': String(typing), title: typing ? 'Done typing (Esc)' : 'Type in the text',
             onclick: function () { if (typing) stopTyping(); else startTyping(); } },
             bigIcon(ICON_EDIT), 'Edit text'),
-          FeaturesMenu(),
-          CaseButtons(),
+          phone ? null : FeaturesMenu(),
+          phone ? null : CaseButtons(),
           P.preset === 'allpairs' ? h('span', { class: 'pager' },
             h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Previous pairs', disabled: P.page === 0 ? true : null, onclick: function () { P.page--; P.text = M.allPairsText(S.mid, P.page, 120).text; P.caret = null; render(); } }, '‹'),
             (P.page * 120 + 1) + '–' + Math.min(allTotal, (P.page + 1) * 120) + ' of ' + allTotal,
             h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Next pairs', disabled: (P.page + 1) * 120 >= allTotal ? true : null, onclick: function () { P.page++; P.text = M.allPairsText(S.mid, P.page, 120).text; P.caret = null; render(); } }, '›')) : null),
         Sizer(),
-        LineHeight(),
-        LetterSpacing(),
+        phone ? null : LineHeight(),
+        phone ? null : LetterSpacing(),
         // the switch leads its group, which has room for what comparing adds, so turning it on moves nothing
         h('div', { class: 'tend' + (hasChanges ? ' withcmp' : '') },
           hasChanges ? CompareSwitch() : null,
           h('span', { class: 'spacer' }),
-          ViewMenu()));
+          ViewMenu(phone ? [h('div', { class: 'menurow' }, CaseButtons(), h('span', { class: 'spacer' })), LineHeight(), LetterSpacing(), featureChecks(P.features)] : null)));
 
       function label(g, i, prev) {
         var prevName = prev && !prev.space ? prev.name : null;
@@ -2742,7 +2934,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         if (base && C.view === 'stacked') {
           runs.push(h('div', { class: 'stack' },
             h('span', { class: 'stacklab' }, base.label),
-            renderRun({ tokens: row.tokens, size: P.size, cur: baseSpecFor(base), track: P.track, padTop: 4, padBottom: 4, ink: '#8a8a90' }),
+            renderRun({ tokens: row.tokens, size: P.size, cur: baseSpecFor(base), track: P.track, extra: leftAligned() ? proofExtra : null, padTop: 4, padBottom: 4, ink: '#8a8a90' }),
             h('span', { class: 'stacklab' }, CURRENT),
             renderRun(Object.assign({}, common, { cur: curSpecFor(base), base: baseSpecFor(base), ex: ex, padTop: 22 }))));
         } else {
@@ -2768,8 +2960,8 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       } },
         toolbar,
         h('div', { class: 'stagewrap' + (composer ? ' composing' : '') },
-          fadeLabels(h('div', { class: 'lines' + (typing ? ' typing' : '') + (stacked ? '' : ' leading'), style: stacked ? null : 'padding-top:' + (20 + over) + 'px;padding-bottom:' + (56 + over) + 'px',
-            'data-sk': 'lines', onpointerdown: typing ? typingPointer : null }, runs), !!showBase, P),
+          fadeLabels(h('div', holdArea({ class: 'lines' + (typing ? ' typing' : '') + (stacked ? '' : ' leading'), style: stacked ? null : 'padding-top:' + (20 + over) + 'px;padding-bottom:' + (56 + over) + 'px',
+            'data-sk': 'lines', onpointerdown: typing ? typingPointer : null }, typing), runs), !!showBase, P),
           composer));
 
       return h('div', { class: 'body' }, main, Margin());
@@ -2873,16 +3065,20 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
 
     /** the note box for a letter: its drawing, to click or circle a spot on, and the words */
     function GlyphComposer(name) {
-      var base = B(), C = S.cmp, F = formFor(name), fig = figureFor(name, base);
+      var base = B(), C = S.cmp, F = formFor(name), fig = figureFor(name, base, leftAligned());
       var changed = fig.diff && !fig.diff.same, show = 'cur';
-      if (changed && !fig.diff.added && C.view !== 'stacked') show = C.hold || (C.view === 'switch' && C.showPrev) ? 'base' : C.view === 'overlay' ? 'both' : 'cur';
+      var compared = !!(changed && !fig.diff.added && C.view !== 'stacked');
+      if (compared) show = showingBase() ? 'base' : C.view === 'overlay' ? 'both' : 'cur';
+      // on a touch screen a finger holds the comparison, until Draw is on
+      var drawing = !touch() || S.ui.draw ? F : null;
       var thread = glyphNotes(name);
       return h('div', { class: 'pop wide', role: 'dialog', 'aria-label': 'Note on ' + name },
         popHead(h('span', { class: 'glyphname' }, name),
           changed ? h('button', { type: 'button', class: 'changebtn', title: 'Show in Changes', onclick: function () { openShape(name); } }, fig.diff.added ? 'New' : 'Changed') : null),
-        fig.to ? h('div', { class: 'pad', title: 'Click or circle a spot' },
-          glyphSvg({ frame: fig.frame, from: fig.from, to: fig.to, dx: fig.dx, show: show, edges: { cur: fig.edges.cur }, marks: marksOn(name, S.mid, F), edit: F, cls: 'small', label: name }),
-          F.marks.length ? h('span', { class: 'unmark' }, undoMark(F)) : null) : null,
+        fig.to ? TouchBar(F, compared) : null,
+        fig.to ? h('div', holdArea({ class: 'pad', title: drawing ? 'Click or circle a spot' : null }, drawing || !compared),
+          glyphSvg({ frame: fig.frame, from: fig.from, to: fig.to, dx: fig.dx, show: show, edges: { cur: fig.edges.cur }, marks: marksOn(name, S.mid, F), edit: drawing, cls: 'small', label: name }),
+          F.marks.length && !touch() ? h('span', { class: 'unmark' }, undoMark(F)) : null) : null,
         thread.length ? h('div', { class: 'popthread' }, thread.map(threadItem)) : null,
         h('textarea', { class: 'note', rows: 3, 'aria-label': 'Note', 'data-fk': 'glyph-note', value: F.draft,
           oninput: function (e) { F.draft = e.target.value; }, onkeydown: submitOnCmdEnter(function () { addGlyphNote(); }) }),
@@ -3127,7 +3323,9 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       if (Q.sel) sel = list.filter(function (e) { return e.id === Q.sel; })[0] || entries.filter(function (e) { return e.id === Q.sel; })[0];
       if (!sel) sel = list[0] || null;
 
-      var toolbar = h('div', { class: 'toolbar' },
+      // on a phone the filters go with the list, below the pair
+      var phone = narrow();
+      var toolbar = h('div', { class: 'toolbar' + (phone ? ' inset' : '') },
         h('div', { class: 'field' }, 'Show', seg([['all', 'All changes'], ['kon', 'Kern On models'], ['exc', 'Exceptions'], ['annotated', 'Annotated']].map(function (f) { return [f[0], f[1], basic.filter(tests[f[0]]).length]; }), Q.filter, function (v) { Q.filter = v; render(); })),
         check('Key glyphs only', Q.keyOnly, function (v) { Q.keyOnly = v; render(); }),
         check('Hide compensated', Q.hideComp, function (v) { Q.hideComp = v; render(); }),
@@ -3138,7 +3336,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var rows = list.slice(0, Q.limit).map(function (e) {
         var v = measured(e), t = SD.tone(v), anns = annsFor(e);
         var gl = e.lk.charAt(0) === '@' ? e.lk : e.L, gr = e.rk.charAt(0) === '@' ? e.rk : e.R;
-        return h('button', { type: 'button', class: 'prow', 'aria-pressed': String(sel && sel.id === e.id), onclick: function () { Q.sel = e.id; Q.ctx = 0; render(); } },
+        return h('button', { type: 'button', class: 'prow', 'aria-pressed': String(sel && sel.id === e.id), onclick: function () { Q.sel = e.id; Q.ctx = 0; showPicked('.main'); render(); } },
           h('span', { class: 'g' }, pic([e.L, e.R], 30)),
           h('span', { class: 't' },
             h('b', null, e.L + ' / ' + e.R),
@@ -3153,6 +3351,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       if (Q.hideComp && hiddenComp) foot.push(hiddenComp + ' compensated pair' + (hiddenComp === 1 ? '' : 's') + ' hidden (net ±0)');
 
       var listEl = h('aside', { class: 'list', 'aria-label': 'Changed pairs' },
+        phone ? toolbar : null,
         h('div', { class: 'head' }, h('h2', { class: 'h' }, 'Changed pairs'), h('span', { class: 'small muted' }, list.length + ' shown · largest first')),
         h('div', { class: 'rows', 'data-sk': 'pairs-rows' }, rows, list.length > Q.limit ? h('button', { type: 'button', class: 'btn more', onclick: function () { Q.limit += 300; render(); } }, 'Show ' + Math.min(300, list.length - Q.limit) + ' more') : null,
           !list.length ? h('p', { class: 'empty', style: 'padding:16px' }, 'No changed pairs match.') : null),
@@ -3162,7 +3361,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
             h('span', null, h('b', { class: 'mono', style: 'color:#b4430b' }, '+'), ' looser'),
             h('span', null, 'font units'))));
 
-      if (!sel) return [toolbar, h('div', { class: 'body' }, listEl, h('main', { class: 'main', style: 'padding:24px' }, h('p', { class: 'empty' }, 'Nothing changed since ' + base.label + ' in this master.')))];
+      if (!sel) return [phone ? null : toolbar, h('div', { class: 'body' }, listEl, h('main', { class: 'main', style: 'padding:24px' }, h('p', { class: 'empty' }, 'Nothing changed since ' + base.label + ' in this master.')))];
 
       var ctxs = M.contexts(sel.L, sel.R);
       var ctxIndex = Math.min(Q.ctx, ctxs.length - 1);
@@ -3179,7 +3378,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         var w = Math.round(st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
         if (w > 0 && Math.abs(w - (Q.stageW || 0)) > 4) { Q.stageW = w; render(); }
       });
-      var showing = C.view === 'switch' ? (C.showPrev || C.hold) : C.view === 'overlay' && C.hold;
+      var showing = showingBase();
       var selKey = sel.L + ' ' + sel.R;
       function lab(g) {
         if (!g.gap) return null;
@@ -3228,9 +3427,11 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
 
       var main = h('main', { class: 'main' },
         h('div', { class: 'stagehead' },
-          h('div', { style: 'display:flex;flex-direction:column;gap:4px' },
-            h('span', { class: 'k' }, level + ' · ' + M.masterName(mid)),
-            h('h1', null, sel.L + ' / ' + sel.R + ' ', h('span', null, gl + ' × ' + gr))),
+          h('div', { class: 'stagetitle' },
+            h('div', { class: 'stagename' },
+              h('span', { class: 'k' }, level + ' · ' + M.masterName(mid)),
+              h('h1', null, sel.L + ' / ' + sel.R + ' ', h('span', null, gl + ' × ' + gr))),
+            Steps(list.length, list.indexOf(sel), function (j) { Q.sel = list[j].id; Q.ctx = 0; Q.limit = Math.max(Q.limit, j + 1); render(); })),
           h('div', { class: 'chips', role: 'group', 'aria-label': 'Context string' },
             ctxs.map(function (c, i) {
               return h('button', { type: 'button', class: 'ctxbtn', 'aria-pressed': String(!Q.custom && i === ctxIndex), onclick: function () { Q.ctx = i; Q.custom = false; savePrefs(); render(); } },
@@ -3250,14 +3451,15 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
               S.proof.preset = 'custom'; S.proof.sel = { L: sel.L, R: sel.R }; S.proof.glyph = null; S.proof.target = 'gap'; go('proof');
             } }, 'Open in Proof'))),
         Q.custom ? CustomContext(sel) : null,
-        h('div', { class: 'stage' }, stage),
+        h('div', holdArea({ class: 'stage' + (touch() ? ' withbar' : '') }), TouchBar(null, true), stage),
         h('div', { class: 'formula' },
           fcell('', sel.L + ' right sidebearing', 'spacing', sel.rsbP, sel.rsbC),
           fcell('+', 'Kerning', gl + ' × ' + gr, sel.kp, sel.kc),
           fcell('+', sel.R + ' left sidebearing', 'spacing', sel.lsbP, sel.lsbC),
           fcell('=', 'Net distance', 'what the reader sees', netP, netC, true)));
 
-      return [toolbar, h('div', { class: 'body' }, listEl, main, PairSide(sel, annsFor(sel)))];
+      var side = PairSide(sel, annsFor(sel));
+      return [phone ? null : toolbar, h('div', { class: 'body' }, phone ? [main, side, listEl] : [listEl, main, side])];
     }
 
     /** the pair in the text typed around it, the features applied to that text only */
@@ -3350,7 +3552,9 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var nComp = rows.reduce(function (n, r) { return n + r.composites.length; }, 0);
       var nOutline = rows.filter(function (r) { return r.outline; }).length;
 
-      var toolbar = h('div', { class: 'toolbar' },
+      // on a phone the glyph picked comes first, and the filters go with the cards below it
+      var phone = narrow();
+      var toolbar = h('div', { class: 'toolbar' + (phone ? ' inset' : '') },
         seg([['all', 'All respaced'], ['outline', 'Outline also changed'], ['annotated', 'Annotated']].map(function (f) { return [f[0], f[1], rows.filter(tests[f[0]]).length]; }), Q.filter, function (v) { Q.filter = v; render(); }),
         check('Show composites', Q.showComp, function (v) { Q.showComp = v; render(); }),
         h('span', { class: 'spacer' }),
@@ -3373,7 +3577,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
         if (nr.length) picEl.appendChild(h('span', { class: 'pin', style: 'left:' + (lay.w * s) + 'px;top:8px;background:' + SD.TYPES[nr[0].type].pin }, nr[0].n));
         function row(k, now, d) { var t = SD.tone(d); return h('span', null, h('span', { class: 'k' }, k), h('span', { style: 'flex:1' }, SD.fmtv(now - d) + ' → ' + SD.fmtv(now)), h('span', { class: 'pill', style: 'font-size:12px;padding:0 6px;color:' + t.fg + ';background:' + t.bg }, SD.fmt(d))); }
         var u = (cur.glyphs[r.name].u || [])[0];
-        return h('button', { type: 'button', class: 'gcard', 'aria-pressed': String(sel && sel.name === r.name), onclick: function () { Q.sel = r.name; Q.draft = ''; render(); } },
+        return h('button', { type: 'button', class: 'gcard', 'aria-pressed': String(sel && sel.name === r.name), onclick: function () { Q.sel = r.name; Q.draft = ''; showPicked('.side'); render(); } },
           h('div', { class: 'pic' }, picEl),
           h('div', { class: 'nm' }, h('b', { style: 'font-size:14px' }, r.name), h('span', { class: 'mono xs muted' }, u != null ? 'U+' + u.toString(16).toUpperCase().padStart(4, '0') : '')),
           h('div', { class: 'rows2' }, row('LSB', r.l, r.dl), row('RSB', r.r, r.dr), row('Width', r.w, r.dl + r.dr)),
@@ -3383,16 +3587,18 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           Q.showComp && r.composites.length ? h('div', { style: 'padding:0 14px' }, pic(r.composites.slice(0, 16), 20, { ink: '#3f3f46' })) : null);
       });
 
-      var main = h('main', { class: 'main', style: 'background:transparent;padding:20px 24px 28px;gap:14px' },
+      var main = h('main', { class: 'main cards', style: 'background:transparent;gap:14px' },
+        phone ? toolbar : null,
         h('div', { style: 'display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px' },
           h('h1', { style: 'font-size:18px;font-weight:600' }, 'Respaced glyphs'),
           h('span', { class: 'small muted' }, 'Solid edges: ' + CURRENT + '. Dashed: ' + base.label + '.')),
         cards.length ? h('div', { class: 'grid' }, cards) : h('p', { class: 'empty' }, 'No glyph was respaced in this master.'));
 
-      return [toolbar, h('div', { class: 'body' }, main, sel ? GlyphSide(sel, sideNotes) : null)];
+      var side = sel ? GlyphSide(sel, sideNotes, Steps(list.length, list.indexOf(sel), function (j) { Q.sel = list[j].name; Q.draft = ''; render(); })) : null;
+      return [phone ? null : toolbar, h('div', { class: 'body' }, phone ? [side, main] : [main, side])];
     }
 
-    function GlyphSide(r, sideNotes) {
+    function GlyphSide(r, sideNotes, steps) {
       var Q = S.glyphs, cur = M.cur, base = B(), mid = S.mid;
       var prevOn = Q.preview && Q.sug;
       var addL = prevOn && (Q.side === 'left' || Q.side === 'both') ? Q.sug : 0;
@@ -3414,9 +3620,10 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var thread = sideNotes(r.name);
       return h('aside', { class: 'side wide', 'aria-label': 'Glyph details' },
         h('div', { class: 'pairhead', style: 'gap:16px' }, pic([r.name], 60),
-          h('div', { style: 'display:flex;flex-direction:column;gap:2px' },
+          h('div', { style: 'flex:1;min-width:0;display:flex;flex-direction:column;gap:2px' },
             h('h2', { style: 'font-size:18px' }, r.name),
-            h('span', { class: 'small muted' }, 'LSB ' + SD.fmt(r.dl) + ' · RSB ' + SD.fmt(r.dr) + ' · width ' + SD.fmt(r.dl + r.dr) + (r.outline ? ' · outline changed too' : ' · outline unchanged')))),
+            h('span', { class: 'small muted' }, 'LSB ' + SD.fmt(r.dl) + ' · RSB ' + SD.fmt(r.dr) + ' · width ' + SD.fmt(r.dl + r.dr) + (r.outline ? ' · outline changed too' : ' · outline unchanged'))),
+          steps),
         h('section', { class: 'blk' }, h('h3', { class: 'cap' }, 'Spacing strings'), lines),
         h('section', { class: 'blk' }, h('h3', { class: 'cap' }, 'Changed pairs with ' + r.name),
           related.length ? h('div', { class: 'chips' }, related.map(function (e) {
@@ -3597,7 +3804,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
     function formFor(name) {
       var F = S.form;
       if (F.glyph !== name) { F.type = null; F.draft = ''; }
-      if (F.glyph !== name || F.mid !== S.mid) F.marks = []; // a mark is a place in one master's drawing
+      if (F.glyph !== name || F.mid !== S.mid) { F.marks = []; S.ui.draw = false; } // a mark is a place in one master's drawing
       F.glyph = name;
       F.mid = S.mid;
       return F;
@@ -3616,10 +3823,11 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       return out;
     }
     /** one glyph's picture in both versions, with what is needed to draw either */
-    function figureFor(name, base) {
+    /** atLeft: the two lined up at their left edges, as Proof does without the compared spacing */
+    function figureFor(name, base, atLeft) {
       var cur = M.cur, mid = S.mid, c = cur.layer(mid, name), b = base ? base.layer(mid, name) : null;
       var d = base ? M.compareGlyph(base, cur, mid, name) : null;
-      var dx = d ? d.dx : 0, to = c ? c.o : null, from = b ? b.o : null;
+      var dx = d && !atLeft ? d.dx : 0, to = c ? c.o : null, from = b ? b.o : null;
       var edges = { cur: advance(c), base: b && d && !d.added ? advance(b, dx) : null }, boxes = [];
       if (to) boxes.push(movedBox(to, 0));
       if (from) boxes.push(movedBox(from, dx));
@@ -3634,7 +3842,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
           oninput: function (e) { F.draft = e.target.value; }, onkeydown: submitOnCmdEnter(function () { addGlyphNote(); }) }),
         typeChips(F.type, function (t) { F.type = F.type === t ? null : t; render(); }, SD.GLYPH_TYPES),
         h('div', { class: 'formfoot' },
-          undoMark(F),
+          touch() ? null : undoMark(F),
           h('span', { class: 'spacer' }),
           h('button', { type: 'button', class: 'btn primary', onclick: function () { addGlyphNote(); } }, 'Add note')));
     }
@@ -3651,6 +3859,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var anchor = SD.storeMarks({ type: 'glyph', glyph: F.glyph, o: lay ? lay.o : null }, F.marks);
       var note = N.add({ anchor: anchor, master: F.mid, type: F.type || 'question', suggest: null, text: text || '(no comment)' });
       F.type = null; F.draft = ''; F.marks = [];
+      S.ui.draw = false;
       if (S.view === 'proof' && another !== true) S.proof.glyph = null;
       if (another === true) S.ui.focus = true;
       S.ui.fresh = note.id;
@@ -3708,13 +3917,13 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var name = row ? Q.sel : list[0].name;
       row = row || list[0];
       var fig = figureFor(name, base), d = fig.diff, kind = shapeKind(row);
-      var showing = C.view === 'switch' ? C.showPrev || C.hold : C.view === 'overlay' && C.hold;
+      var showing = showingBase();
 
       var rows = list.slice(0, Q.limit).map(function (r) {
         var pin = glyphPinFor(r.name), boxes = [];
         if (r.from) boxes.push(movedBox(r.from, r.dx));
         if (r.to) boxes.push(movedBox(r.to, 0));
-        return h('button', { type: 'button', class: 'prow', 'aria-pressed': String(r === row), onclick: function () { Q.sel = r.name; Q.zoom = false; render(); } },
+        return h('button', { type: 'button', class: 'prow', 'aria-pressed': String(r === row), onclick: function () { Q.sel = r.name; Q.zoom = false; showPicked('.main'); render(); } },
           glyphSvg({ frame: around(boxes), from: r.from, to: r.to, dx: r.dx, show: r.added ? 'cur' : r.removed ? 'base' : 'both', cls: 'thumb' }),
           h('span', { class: 't' },
             h('b', null, r.name),
@@ -3732,11 +3941,14 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var frame = Q.zoom && detail ? detail : fig.frame;
       // a removed glyph takes notes too, marked on its last drawing
       var editable = cur.has(name) ? !!fig.to : !!(d && d.removed && fig.from), F = editable ? formFor(name) : null, marks = marksOn(name, mid, F);
+      var compared = !!(d && !d.added && !d.removed);
       function pane(show, edit) {
-        return h('div', { class: 'pad', title: edit ? 'Click or circle a spot' : null },
+        // on a touch screen a finger holds the comparison, until Draw is on
+        var drawing = edit && (!touch() || S.ui.draw) ? edit : null;
+        return h('div', holdArea({ class: 'pad', title: drawing ? 'Click or circle a spot' : null }, drawing || !compared),
           glyphSvg({ frame: frame, from: fig.from, to: fig.to, dx: fig.dx, show: show,
             edges: show === 'both' ? fig.edges : { cur: show === 'cur' ? fig.edges.cur : null, base: show === 'base' ? fig.edges.base : null },
-            marks: marks, edit: edit, cls: 'big', label: name }));
+            marks: marks, edit: drawing, cls: 'big', label: name }));
       }
       var stage;
       if (C.view === 'stacked') {
@@ -3764,9 +3976,11 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
       var ink = d && !d.added && !d.removed && Math.abs(d.ink) >= 0.05 ? (d.ink > 0 ? '+' : '−') + Math.abs(d.ink).toFixed(1) + '%' : null;
       var main = h('main', { class: 'main' },
         h('div', { class: 'stagehead' },
-          h('div', { style: 'display:flex;flex-direction:column;gap:4px' },
-            h('span', { class: 'k' }, SHAPE_KINDS.filter(function (k) { return k[0] === kind; })[0][1] + ' · ' + M.masterName(mid)),
-            h('h1', null, name + ' ', u != null ? h('span', null, 'U+' + u.toString(16).toUpperCase().padStart(4, '0')) : null)),
+          h('div', { class: 'stagetitle' },
+            h('div', { class: 'stagename' },
+              h('span', { class: 'k' }, SHAPE_KINDS.filter(function (k) { return k[0] === kind; })[0][1] + ' · ' + M.masterName(mid)),
+              h('h1', null, name + ' ', u != null ? h('span', null, 'U+' + u.toString(16).toUpperCase().padStart(4, '0')) : null)),
+            Steps(list.length, list.indexOf(row), function (j) { Q.sel = list[j].name; Q.zoom = false; Q.limit = Math.max(Q.limit, j + 1); render(); })),
           h('div', { class: 'chips', style: 'align-items:center' },
             d && !d.added && !d.removed ? h('span', { class: 'chip', title: 'Furthest the outline moved' }, 'Up to ' + units(d.max) + (Math.round(d.max) <= 1 ? ' unit' : ' units')) : null,
             ink ? h('span', { class: 'chip', title: 'Change of the black area' }, 'Ink ' + ink) : null,
@@ -3776,7 +3990,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
               C.measure = 'shape';
               go('proof');
             } }, 'Open in Proof') : null)),
-        h('div', { class: 'stage shape' }, stage),
+        h('div', { class: 'stage shape' }, TouchBar(F, compared && C.view !== 'stacked'), stage),
         context);
 
       var comps = row.composites, side = h('aside', { class: 'side', 'aria-label': 'Shape details' },
@@ -3788,7 +4002,7 @@ body.dragging .dropzone { border-color: var(--red); background: #fef2f2; }
             return h('button', { type: 'button', class: 'gchip' + (g === name ? ' key' : ''), title: g, 'aria-label': g, onclick: function () { Q.sel = g; Q.zoom = false; render(); } }, pic([g], 19));
           }), comps.length > 60 ? h('span', { class: 'xs muted' }, '+' + (comps.length - 60)) : null)) : null);
 
-      return [h('div', { class: 'body' }, listEl, main, side)];
+      return [h('div', { class: 'body' }, narrow() ? [main, side, listEl] : [listEl, main, side])];
     }
 
     // ------------------------------------------------------------------ app
