@@ -1,92 +1,142 @@
 # Tags {#node-flags}
 
-@lede Six per-node marks outside the diagonal model. Each changes how the filter treats certain aspects.
+@lede Small marks on the outline that tell the filter to treat one spot differently.
 
-Every Tag has a canvas marker and an entry in the right-click *Tags* section (or use the keyboard shortcuts). As always, hold [[⌥]] while toggling any of them to mirror the change across every compatible master.
+```tiles
+## [Fix Point](#fix-point) | fix-point | F
+Keeps a node from sliding along a straight line.
+## [Curve Flow](#curve-flow) | curve-flow
+Changes how Italify continues a short curve.
+## [No Curve Correction](#no-curve-correction) | no-curve-correction | N
+Slants a curve and leaves it at that.
+## [Inktrap](#inktrap) | inktrap | I
+Keeps an ink trap at its size.
+## [Terminal](#terminal) | terminal | C
+Treats a straight segment as the end of a stroke.
+```
+
+Select the nodes in the [tagger](tagger) and press the key, or right-click for the *Tags* section. The same key takes the tag off again. Hold [[⌥]] to do either in all compatible masters at once. Tags can also be [copied and pasted](copy-paste).
 
 ## Fix Point {#fix-point}
 
-Where a curve runs into a straight line, the correction moves the node where they meet. **Fix Point** holds such a node back: select it and press [[F]], or right-click and choose *Fix Point*. The node then stays where its straight neighbour puts it, and the rest of the curve is corrected around it. A fixed node is marked with a **teal square**; press [[F]] again (*Release Fixed Point*) to free it.
+Where a curve meets a straight line, the correction slides the node along that line. A Fix Point holds the node in place, and the rest of the curve is corrected around it.
 
-Fix Point works on a curve’s corner node – into a straight line or into another curve – and on a smooth node where a curve meets a straight line. It doesn’t apply to a smooth node between two curves.
+```figure fix-point
+caption: Dashed: the same curve without a Fix Point.
+```
 
-To fix a node only partly, select it: a small teal knob, on a track beside the curve and parallel to its tangent, shows how much it is held back. Drag it, or click it and use [[↑]] and [[↓]] to change it by 1 % – by 10 % with [[⇧]]. In between, the correction blends the free and the fixed result. [[⌫]] removes the Fix Point.
+```facts
+Goes on: A corner node of a curve, or a smooth node between a curve and a line. Not on a smooth node between two curves.
+Marker: Teal square
+Hold partly: Select the node and drag the knob beside the curve. Or click the knob and press [[↑]] [[↓]] for 1 %, with [[⇧]] for 10 %. With several nodes selected, one knob sets them all.
+Remove: [[F]] or [[⌫]]
+```
 
-Hold [[⌥]] when toggling or releasing to mirror the change onto every compatible master. Each master keeps its own amount, and when Italify runs [at export](filter#export) an instance between masters gets an amount in between. A master without a Fix Point counts as 0 %.
-
-A **doubled node** behaves like a single one: click either of the two. To reuse a setting elsewhere, select the node, copy it with [[⌘C]], select the target node and paste – see [Copy & Paste](copy-paste.md).
-
-```screenshot
-img: ../images/fixPoint.png
-caption: Fix Point holds a node back from the correction, by the set percentage.
+```more Doubled nodes, masters and export
+- A doubled node behaves like a single one: click either of the two.
+- Each master keeps its own amount. [At export](filter#export), an instance between masters gets an amount in between; a master without a Fix Point counts as 0 %.
 ```
 
 ## Curve Flow {#curve-flow}
 
-To correct a curve properly, Italify needs to know where it is vertical or horizontal – its extremes. For a curve that doesn’t reach an extreme, Italify infers the missing rest of the curve. This can result in transformations not quite matching expectations.
+Italify corrects a curve by its extremes. Where a curve ends before it reaches one, Italify works out how it would continue – the dashed line, up to its extreme (the diamond). If the result looks off, adjust that guess.
 
-In such a case, select the corner. Drag the round handle to adjust the corner’s tangent, which Italify relies on. Or drag the extreme’s line itself. Handle and line belong together. Click either and use the arrow keys for half a degree at a time – 5° with [[⇧]]. A corner with a setting is marked with a teal diamond. *Reset Curve Flow* [[⌫]] removes it.
+```figure curve-flow
+caption: Turning the handle moves the assumed extreme, and the corrected curve with it. Dashed on the right: the curve without Curve Flow.
+```
 
-**Terminals** are where this is needed most. Right-click and choose *Auto-Set Curve Flow for Terminals* (also in *Glyph ▸ Italify*). Italify will set the Curve Flow based on the terminal’s geometry automatically. Hold [[⌥]] to do it in every master.
-
-```screenshot
-img: ../images/curveFlow.png
-caption: Curve Flow turns the tangent Italify derives the curve’s next extreme from – by its handle, or by the extreme’s line.
+```facts
+Goes on: A corner where a curve ends before its extreme. Terminals between two curves have [a control of their own](#terminal-curve-flow).
+Adjust: Select the corner and drag the round handle or the extreme’s line. Or click either and press [[↑]] [[↓]] for 0.5°, with [[⇧]] for 5°. With several corners selected, one handle turns them all.
+Marker: Teal diamond, once adjusted
+Remove: [[⌫]] or *Reset Curve Flow*
 ```
 
 ## No Curve Correction {#no-curve-correction}
 
-**No Curve Correction** takes a whole curve segment out of curve correction. The segment is then only slanted – its drawn shape is preserved exactly.
+The curve is slanted and otherwise stays exactly as drawn.
 
-The tag sits on **both** on-curve endpoints of the segment (any curve, cubic or quadratic, with at least one off-curve between them). Select those two nodes and press [[N]], or right-click and choose *Toggle No Curve Correction*; press [[N]] again to remove it. The segment draws with a yellow overlay along its length. It takes precedence over a [Fix Point](#fix-point) or a [Curve Flow](#curve-flow) setting on its nodes, and an adjoining [Inktrap](#inktrap) still meets it – on the untouched curve’s own extension where it has to.
+```figure no-curve-correction
+caption: Dashed: the same curve, corrected.
+```
 
-```screenshot
-img: ../images/noCurveCorrection.png
-alt: A curve segment carrying the yellow No-Curve-Correction overlay.
-caption: No Curve Correction preserves a curve’s shape, only slanting it.
+```facts
+Goes on: Both end nodes of a curve segment
+Marker: Yellow line along the curve
+Overrides: [Fix Point](#fix-point) and [Curve Flow](#curve-flow) on that curve
 ```
 
 ## Inktrap {#inktrap}
 
-Mark a two-nodes line segment as **Inktrap** to keep it at its original length. After Italify corrects the two adjoining segments, an ink trap is held rigid and shifted so it still spans exactly its original distance. The neighbours can be lines or curves; the segment’s two endpoints simply land back on the corrected neighbours.
+A short straight segment keeps its length and direction. It moves along so that it still sits between its corrected neighbours.
 
-Select the two on-curve nodes at the ends of a straight segment – they must be directly connected and both **unsmooth** – and press [[I]], or right-click and choose *Add Inktrap*.
+```figure inktrap
+caption: The length of the trap in units. Dashed: without the tag.
+```
 
-On the canvas the tagged segment glows purple, a short stretch of each adjoining contour is highlighted. Click anywhere in the ink trap to select it and press [[⌫]] to remove the tag.
-
-```screenshot
-img: ../images/inktrap.png
-alt: A short straight segment tagged as an inktrap, glowing purple.
-caption: An Inktrap segment preserves its size even after correction of the adjoining segments.
+```facts
+Goes on: Both end nodes of a straight segment, both of them corners
+Marker: Purple glow. Click anywhere inside it to select the trap.
+Remove: [[I]] or [[⌫]]
 ```
 
 ## Terminal {#terminal}
 
-A **terminal** is a straight segment that caps a stroke – the flat cut of a *c*, *e* or *s*. The [Keep terminals](filter#parameters) sliders hold a terminal’s cut in place through the italicisation: *Angle* keeps the angle it makes with its two adjoining segments after the slant, *Position* decides whether it stays where a plain slant puts it or rides along those segments with the curve correction. The filter finds the obvious terminals automatically (a line between two curves heading the same way), and draws every one it will keep in **green**. The [advanced settings](filter#hidden-settings) can switch that detection off, or limit it to terminals cut at an angle (leaving out horizontal and vertical cuts). The terminals you tag are kept either way.
+A terminal is the straight cut at the end of a stroke. The filter’s [*Keep terminals*](filter#parameters) sliders decide what happens to its angle and position. Every terminal the filter keeps is drawn in green.
 
-**Terminal** lets you take that decision by hand. Tag any straight two-node segment whose end connections are **unsmooth** – it can be a line between two stems, not just between two curves – and the filter keeps it too. Tagging a segment the tool already detects instead **opts it out**.
+```tiles
+## Found by Italify | terminal
+A straight cut between two curves that head the same way. No tag needed.
+## Tagged by you | terminal-tagged | C
+Any other straight segment between two corners.
+## Opted out | terminal-off | C
+Press the key on a terminal Italify found, and it becomes an ordinary segment.
+```
 
-Select the two on-curve nodes at the ends of the segment and press [[C]] (think of *C*ap), or right-click and choose *Toggle Terminal*. There is no restriction on the two neighbours – a straight cut holds its cleanest when they are roughly parallel, but the choice is yours; the filter keeps whatever you tag. The segment draws in green. To hand a segment back to the automatic detection, clear its tag.
-
-This works even when the terminal’s visible corners are **open corners** or when the outline carries a **duplicate node** at a corner: the tool looks past the short connector to the real curve or line on the other side, and the kept angle is measured at the visible intersection – which is also where the green highlight is drawn. The open corners themselves survive the correction: only the tagged line moves, and the overlap structure stays intact. Angle and position both apply to the visible cut – the part of the line between the two intersections.
+```more Open corners, doubled nodes and automatic detection
+- Open corners and doubled nodes are fine: Italify looks past them to the visible cut, and the overlap survives the correction.
+- *Clear all Tags* hands the layer’s terminals back to automatic detection. To switch the detection off altogether, use the [advanced settings](filter#hidden-settings).
+- An [anchor](anchor-links) linked to a node of a terminal follows it completely, sideways and up or down.
+```
 
 ### A terminal’s own angle and position {#terminal-settings}
 
-The filter’s two *Keep terminals* sliders apply to every terminal alike. If you want to use custom settings for a terminal, you can adjust the values directly in the interface, with those values overriding the filter’s values.
+Hover over a terminal and click [[icon:button-settings]] to give it values of its own instead of the filter’s.
 
-- **Position** adjusts how far the terminal follows the original correction’s position, versus a purely slanted position (no vertical change).
-- **Angle** adjusts, you guessed it, the terminal’s angle.
+```figure terminal-settings
+caption: Dashed: Angle 0 %, Position 100 %.
+```
 
-Drag a control, or click it to select it and step its value with [[↑]] and [[↓]] – 1 % at a time, 10 % with [[⇧]].
+```facts
+Angle: At 0 %, the angle the correction leads to. At 100 %, the cut keeps the angle it has to its stroke in the upright.
+Position: At 0 %, the cut moves along with the corrected curves. At 100 %, it stays where a plain slant puts it.
+Grey value: Comes from the filter. Once you change it, it is the terminal’s own, and [[↺]] takes it back.
+Several: Select them first, or [[⇧]]-click more while the settings are open. *Mixed* means that their values differ.
+Marker: The button stays filled: [[icon:button-settings-own]]
+Remove: [[↺]] at the top of the settings resets angle and position. With the terminal selected, [[⌫]] or *Remove Custom Terminal Settings* resets these and its Curve Flow.
+```
 
-The controls sit on the corrected terminal, so they need a slant to work with. In an **upright master** with the filter’s angle locked to the layer there is none – but that master may well be the source another one is [generated from](filter#generate-from), and then its terminals are the ones to set. There, the same two controls appear as short horizontal sliders next to the selected terminal, and work the same way.
+```more Horizontal and vertical cuts, masters and export
+- A horizontal or vertical cut ignores the filter’s sliders and stays at Angle 0 %, Position 100 %, until you give it values of its own.
+- Hold [[⌥]] to set or remove the values in all compatible masters.
+- [At export](filter#export), the values are interpolated between masters. A master where the terminal has none contributes the filter’s.
+```
 
-A terminal with its own settings shows a small **reset button**: a circled [[↺]]. Click it to remove the custom settings. With the terminal selected, [[⌫]] does the same, as does *Remove Custom Terminal Settings* in the right-click menu. Hold [[⌥]] to do it in all compatible masters. The values copy, paste and propagate with the other tags. Like a Fix Point, they are interpolated when an instance between masters is [exported](filter#export); a master where the terminal has no settings of its own contributes the filter’s values for that master.
+### A terminal’s Curve Flow {#terminal-curve-flow}
 
-One related behaviour: an [anchor](anchor-links) linked to a node that sits on a terminal follows that node **fully, in both x and y** – a terminal is a moving cut, so an anchor on it rides along completely rather than tracking only its horizontal shift.
+Between two curves, Italify sets the [Curve Flow](#curve-flow) by itself: the two extreme lines lie as far apart as the stroke is thick. To change it, hover over the terminal and click [[icon:button-curve-flow]].
 
-```screenshot
-img: ../images/terminal.png
-alt: A straight terminal segment drawn with the green terminal highlight, its cut angle held through the slant.
-caption: Terminals (green) keep their cut angle to the adjoining segments.
+```figure terminal-curve-flow
+caption: Dashed on the right: both sides on Auto.
+```
+
+1. **Diamond or line** – moves one side. It snaps back to Auto when you come close. With [[⇧]], the other side moves by as much the opposite way.
+2. **Shaded area** – moves both sides together, keeping their distance.
+3. **Auto** – lit while neither side is adjusted. Click it to bring both back.
+
+```facts
+Percentage: The distance between the lines, as a share of the stroke’s thickness. It follows the outline when you edit it.
+Several: Select them first, or [[⇧]]-click more while it is open. Dragging one sets them all.
+All masters: Hold [[⌥]] as you let go
+Close: Click the button again or anywhere else, or press [[Esc]]
 ```

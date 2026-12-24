@@ -1,50 +1,36 @@
 # Tips {#tips}
 
-@lede Path-drawing advice that makes the correction behave – most “wrong” results trace back to one of these.
+@lede If a result looks wrong, it is usually down to one of these.
 
-## Draw good paths
+## Draw good paths {#good-paths}
 
-- Keep nodes on extremes whenever possible.
-- Balance your handles, especially in shallow curves. Eliminate overshooting (large) handles. They introduce inflections that are often not intended. Use the script *mekkablue → Paths →  Path Problem Finder → Overshooting handles* to find them, and the plugin *Show Angled Handles* to highlight them. The scripts *mekkablue → Paths → Tunnify/Tunnify2.0* are a great way to balance your handles automatically.
-- Nodes that should move on a straight line should be connected to that straight line. Example: don’t make a smooth /n out of a stem and a disconnected shoulder path, but connect the paths.
-- You can leave out points at inflections. An /s will give usually give better results if you leave out the inflection points in the spine, for example.
-
-## Tag diagonals before judging parameters
-
-Diagonal correction acts on tagged diagonals (by default, *only* on them). A glyph that looks under-corrected often just has untagged diagonals – run *Auto-tag Diagonals* first, then re-evaluate.
-
-## Make sure your components aren’t flipped
-
-Component transformation might turn out very wrong in cases where you are using flipped components, so make sure you have automatic alignment activated where possible and are avoiding scaling, flipping or shearing of components. Use the script *mekkablue → Components → Component Problem Finder* to find such potential issues.
-
-## The disconnected smooth shoulder case
-
-You might notice that you have smooth shoulder connections, but built from two separate paths, like this:
-
-```screenshot
-img: ../images/smoothShoulderBase.png
-caption: The problematic setup: two paths for one smooth connection.
+```tiles
+## Nodes on extremes | path-extremes
+Wherever a curve has one.
+## Balanced handles | path-handles
+Handles that overshoot cause inflections you don’t want.
+## Connected paths | path-connected
+A smooth shoulder should be one path with its stem.
+## No inflection nodes | path-inflection
+An *s* usually comes out better without nodes in its spine.
 ```
 
-However, by default, applying Italify will make the smooth connection break:
-
-```screenshot
-img: ../images/smoothShoulderProblem.png
-caption: The smooth connection breaks.
+```facts
+Find overshooting handles: *mekkablue → Paths → Path Problem Finder*, or the plugin *Show Angled Handles*
+Balance handles: *mekkablue → Paths → Tunnify*
+Find flipped components: *mekkablue → Components → Component Problem Finder*. Avoid scaling, flipping and slanting components, and use automatic alignment.
 ```
 
-There are two solutions – one is a different path wiring, the other Italify-based.
+## Tag diagonals first {#tag-first}
 
-The first approach is the most robust, as it guarantees a smooth connection, but it involves rewiring your paths.
+Untagged diagonals are only slanted. Run *Auto-Tag Diagonals* before you judge the parameters.
 
-```screenshot
-img: ../images/smoothShoulderApproach1.png
-caption: The first approach: terge the paths for a guaranteed smooth connection.
+## A shoulder with its own path {#separate-shoulder}
+
+If a shoulder joins its stem smoothly but is a separate path, the join breaks. There are two ways around it:
+
+```figure smooth-shoulder
 ```
 
-A different approach is to use to the *Terminal* tag and set its position and angle to 0%, either as a custom terminal setting or in the filter.
-
-```screenshot
-img: ../images/smoothShoulderApproach2.png
-caption: The second approach, using the *Terminal* tag.
-```
+1. **One path** – connect the shoulder with the stem. This is the safest way.
+2. **[Terminal](tags#terminal) tag** – tag the foot of the shoulder inside the stem. Set its angle to 100 % and its position to 0 %.

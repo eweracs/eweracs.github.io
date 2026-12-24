@@ -1,14 +1,24 @@
 # Installation {#installation}
 
-1. Open up the plugin manager in your preferred Glyphs version. Search for Italify and install it.
-2. After relaunching you have all of Italify: the *Italify* entry in the *Filter* menu, the *Italify Tagger* in the Edit View toolbar (shortcut [[C]]), and the *Italify Groups* palette in the Window sidebar.
+@lede Italify needs Glyphs 3.2 or later. The Plugin Manager also keeps it up to date.
 
-Italify is automatically updated through the plugin manager.
+Open *Window → Plugin Manager*, search for Italify, click *Install* and relaunch Glyphs.
 
-Italify requires **Glyphs 3.2 or later**.
-
-```screenshot
-img: ../images/pluginManager.png
-alt: The Filter menu with the Italify entry, and the Edit View toolbar with the Italify Tagger icon selected.
-caption: Simply search for Italify in the plugin manager.
+```figure plugin-manager
+alt: Searching for Italify in the Plugin Manager and clicking Install.
 ```
+
+## Where to find it {#surfaces}
+
+```tiles
+## [The filter](filter) | filter
+*Filter → Italify* slants and corrects.
+## [The tagger](tagger) | toolbar | C
+A tool in the Edit View toolbar.
+## [The menu](glyph-menu) | menu
+*Glyph → Italify* works on many glyphs at once.
+## [The groups](groups) | palette
+A palette in the sidebar.
+```
+
+Then enter your licence under [*Glyph → Italify → Settings and Licences…*](settings#licences).

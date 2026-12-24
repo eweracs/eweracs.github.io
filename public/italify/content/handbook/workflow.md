@@ -1,87 +1,83 @@
 # A typical workflow {#workflow}
 
-@lede A recommended order of steps for working with Italify on a project.
-
-Italify works best when it runs late: the more settled your upright drawings are, the less re-tagging and re-tuning you will need to do later on.
+@lede Italify works best late in a project. The more settled the upright, the less you have to do twice.
 
 ## 1. Start from a finished upright {#upright}
 
-Bring the uprights to a stable state first, as this will save you a lot of time later. Clean the paths: nodes on extremes, balanced handles, connected paths, no unnecessary inflection nodes. The [Tips](tips) chapter lists the path properties that make the correction behave, and the scripts that find violations for you.
+Clean paths give the best results: nodes on extremes, balanced handles, connected paths. See the [tips](tips).
 
-## 2. Tag diagonals in bulk {#bulk-tag}
+## 2. Tag the diagonals {#bulk-tag}
 
-**Important:** To be most efficient, work in **only one master** (ideally a relatively light one) when setting up diagonals and tags, since you can later propagate them to all compatible masters with a single click.
+Select all glyphs of **one master**, ideally a light one, and choose *Glyph → Italify → Auto → [Tag Diagonals](glyph-menu)*. The other masters follow in step 8.
 
-Select all glyphs in Font View and run *Glyph → Italify → [Auto-Tag Diagonals](glyph-menu)*. The auto-tagger scans each layer for pairs of roughly parallel segments and tags everything it considers a valid diagonal. It is additive and never touches existing diagonals, so you can re-run it at any time.
+## 3. Link the anchors {#anchors}
 
-```screenshot wide
-img: ../images/autoTagDiagonals.png
-desc: Font View with all glyphs selected and the Glyph → Italify → Auto-Tag
-  Diagonals menu item highlighted; a few glyphs already showing their blue diagonal
-  overlays in a preview strip.
-caption: One menu command tags the bulk of the font’s diagonals.
+Choose *Glyph → Italify → Auto → [Link Anchors](anchor-links)*, so that accents follow the correction.
+
+## 4. Review diagonals and anchor links {#review}
+
+Go through all glyphs with the [tagger](tagger) and refine where needed:
+
+```tiles
+## [Missing diagonal](diagonals#creating-diagonals) | diagonal | D
+Select the nodes and add it.
+## [Anchored edge](diagonals#anchor-edges) | anchored-edge | A
+One edge must stay in place, as on the outside of a *V*.
+## [Hinge corners](diagonals#hinge-corners) | hinge-corners | H
+Two corners must stay in place, as in a *Z*.
+## [Extras](diagonals#extras) | extras | E
+More nodes than the four corners belong to a diagonal.
+## [Unwanted link](anchor-links#linking) | anchor-unlink | ⌫
+Select the anchor and remove its links.
+## [Link direction](anchor-links#linking) | anchor-direction | icon:button-direction
+Switch the movement direction of anchors linked to curve intersections.
 ```
 
-## 3. Review the tagging glyph by glyph {#review}
+## 5. Tag the exceptions {#node-tags}
 
-Activate the [tagger](tagger) ([[C]]) and walk through the font. For each glyph, check that every diagonal the filter should correct is tagged, and that the four corners sit on the right nodes – [drag a corner halo](diagonals#corner-swap) to fix a wrong pick, [[D]] to add a missing diagonal, [[⌫]] to remove a wrong one. You can find-tune the results with some additional options:
+Use the appropriate [tags](tags) to adjust exceptions:
 
-- [Anchored edges](diagonals#anchor-edges) ([[A]]) where one edge must stay put – the outer edges of a *V*, for example.
-- [Hinge corners](diagonals#hinge-corners) ([[H]]) where two opposite points are fixed – the junctions of a *Z* diagonal.
-- [Extras](diagonals#extras) ([[E]]) for details that should be part of a diagonal.
-- The [flip button](diagonals#flip-axis) for diagonals that are wider than tall, or that the auto-direction guesses wrong.
-
-```screenshot
-img: ../images/taggedDiagonals.png
-desc: A lowercase “k” or “w” in the tagger with all diagonals tagged: blue
-  trapezoids, one anchored edge in pink, corner halos visible. Conveys the
-  “fully described glyph” end state of the review step.
-caption: A fully described glyph: every diagonal tagged, constraints in place.
+```tiles
+## [Fix Point](tags#fix-point) | fix-point | F
+Control how much a specific node moves.
+## [Curve Flow](tags#curve-flow) | curve-flow
+Adjust the transformation of short curve segments.
+## [Inktrap](tags#inktrap) | inktrap | I
+Keep ink trap lengths in place.
+## [Terminal](tags#terminal) | terminal | C
+Control the shape of your letters’ terminals.
 ```
 
-## 4. Add per-node tags where needed {#node-tags}
+## 6. Set the parameters {#tune}
 
-With the diagonals in place, handle the local exceptions for curves with [Tags](tags) if necessary:
+Open *Filter → Italify*, set an angle, and judge the [sliders](filter#parameters) by the preview. In the tagger, hold [[Space]] and [[⇧]] for a quick preview.
 
-- [Terminal](tags#terminal) ([[C]]) for tagging terminals that the filter doesn’t recognise automatically, or for explicitly un-tagging automatically detected terminals.
-- [Fix Point](tags#fix-point) ([[F]]) where a curve should leave a node where its straight neighbour puts it,
-  and [Curve Flow](tags#curve-flow) where a small curve bends in unwanted ways.
-- [Inktrap](tags#inktrap) ([[I]]) to hold an ink trap (a single line segment between two adjoining segments) at its original size.
+## 7. Save the parameters {#scope}
 
-## 5. Tune parameters with the live preview {#tune}
+[Save](filter#saving-parameters) them for the font, and other values where they are needed: for a master, a glyph or a [group](groups) such as the round letters.
 
-Open *Filter → Italify*, press [[↺]] to adopt the master’s angle, and judge the four sliders against the live preview – or hold [[Space]]+[[Shift]] in the [tagger](tagger#preview) to flip between the working outline and the corrected result without applying anything. The [parameters](filter#parameters) chapter explains what each slider does; the defaults (everything at 100%, terminals at 0%) are the right starting point for most designs.
+## 8. Bring it to the other masters {#propagate}
 
-```screenshot
-img: ../images/preview.png
-desc: The filter dialogue beside an Edit View glyph showing the live preview,
-  mid-adjustment: one slider being dragged, the outline visibly responding.
-caption: Judge every parameter against the live preview before applying anything.
+Once you have checked that your diagonals, anchor links and tags are in place, either [propagate or link](copy-paste#masters) the metadata to the other masters. Propagating simply copies the data and lets you edit it in the other masters, while linking keeps everything in sync (for compatible glyphs). You can locally unlink a layer and edit the data if needed.
+
+```tiles
+## Propagate | propagate
+Every master gets a copy. Make adjustments in other masters where necessary.
+## [Link masters](copy-paste#linked-masters) | link-masters
+All masters read the same source.
 ```
 
-## 6. Link the anchors {#anchors}
+## 9. Duplicate the masters {#duplicate}
 
-Run *Glyph → Italify → [Auto-Link Anchors](glyph-menu)* over the selected glyphs: anchors sitting on a curve get an intersection link, every other anchor links to its nearest on-curve node. Then refine by hand in the tagger where an anchor should track a different node – see [Anchor links](anchor-links). Linked anchors ride the correction instead of being left behind by it.
+**Important:** A duplicated master is not activated. If you have used credits on your masters, make the **activated originals** the italics and keep the new duplicates as your uprights.
 
-## 7. Scope parameters with groups {#scope}
-
-If one set of values doesn’t fit the whole font, save scoped overrides instead of compromising: create [groups](groups) for shapes that behave alike – rounds, diagonals, a `*-ar` wildcard for the Arabic – and save per-group values from the filter dialogue’s **Save for:** picker. Individual outliers get [glyph or layer parameters](filter#saving-parameters). The cascade (layer → glyph → group → master → font) resolves the right value everywhere, in the preview and at export.
-
-## 8. Propagate across masters {#propagate}
-
-If you tagged with [[⌥]] held, your marks are already in every compatible master. Otherwise mirror them now: *Glyph → Italify → [Propagate to all Masters](glyph-menu) → All*. Then step through the other masters and spot-check – bolder masters sometimes want an extra constraint or a slightly different [group value](groups) where the thin master needed none.
-
-## 9. Duplicate your tagged masters {#duplicate}
-
-**Important:** if you have activated Italify on your upright masters in order to test the preview, this **activation doesn’t get carried over to the duplicated masters.** Use the duplicated masters as the new upright source, and make your original upright masters the new italics, so that your licence stays in place.
-
-Set the italic angle in your italic masters. You can use the angle lock to keep the Italify angle always in sync with the master angle.
-
-You can set *Generate from* to the upright source for quick updatability when things change in your uprights.
+Set the italic angle of the new italic masters. With [*Generate from*](filter#generate-from), they can be updated whenever the upright changes.
 
 ## 10. Apply, or run at export {#apply}
 
-Two ways to finish, depending on where the project stands:
-
-- **Apply the filter** (*Filter → Italify → Apply*) to generate real italic masters you continue drawing on.
-- **Keep the sources upright** and add the `Filter` custom parameter to your italic instances, so Italify runs when they are generated – see [Using Italify at export](filter#export). Ideal while the uprights are still in development. Note: kerning will look somewhat off, as it would need to be adjusted to slanted shapes.
+```tiles
+## [Apply](filter) | filter
+Use the Italify filter in your masters, where you can adjust by hand if needed.
+## [Run at export](filter#export) | export
+Instead of duplicating your masters, run Italify on export, which allows for rapid testing while the upright sources are still in development.
+```

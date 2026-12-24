@@ -25,6 +25,10 @@
 	                               optionally followed by "primary"
 	   ```cards                    "## Title" lines split the cards
 	   ```steps                    "## Title" lines split the steps
+	   ```figure <id>              live figure (italify-figures.js)
+	   ```tiles                    "## Title | icon | key" pictogram tiles
+	   ```facts                    "Label: text" reference strip
+	   ```more Title               closed disclosure
 	   ```toc                      markdown list, wrapped in the TOC box */
 
 	function parseKeyValues(body) {
@@ -99,9 +103,19 @@
 		// ```steps plain``` drops the numbered circles (used for the
 		// handbook’s chapter list, which is an index, not a sequence) and
 		// makes the titles h2s (set in regular weight by styles.css), like
-		// the Glyphs handbook’s contents.
+		// the Glyphs handbook’s contents. `## Title | step-prepare` puts that
+		// figure (italify-figures.js) above the step, and the steps side by
+		// side.
 		steps(body, modifier) {
 			const plain = modifier === "plain";
+			if (/^##.*\|/m.test(body)) {
+				return '<ol class="steps steps-figures">' + splitTitledChunks(body).map(function (c) {
+					const parts = c.title.split("|").map(function (p) { return p.trim(); });
+					return '<li><figure class="fig fig-gesture" data-figure="' + escapeHtml(parts[1]) + '" data-alt="' + escapeHtml(parts[0]) + '">' +
+						'<div class="fig-panes"></div><div class="fig-controls"></div></figure>' +
+						"<h3>" + inline(parts[0]) + "</h3><p>" + inline(c.body.join(" ")) + "</p></li>";
+				}).join("") + "</ol>";
+			}
 			const tag = plain ? "h2" : "h4";
 			const items = splitTitledChunks(body).map(function (c) {
 				return "<li><" + tag + ">" + inline(c.title) + "</" + tag + "><p>" +
@@ -170,34 +184,100 @@
 				"</div></div></div>";
 		},
 
-		// The capabilities list (index page): one full-width row per demo,
-		// animated outline card and text side by side, alternating sides.
-		// Chunk titles carry the demo id after a pipe –
-		// `## Overlap-agnostic | overlap` – and the body is the
-		// description (inline Markdown). The outline data, per-demo
-		// toggles and animation live in italify-demos.js.
+		// The capabilities (index page): a carousel with one figure per
+		// demo, its title and text below. Chunk titles carry the demo id
+		// after a pipe – `## Overlap-agnostic | overlap` – and the body is
+		// the description (inline Markdown). Drawing, controls and the
+		// carousel’s arrows come from italify-figures.js.
 		demos(body) {
-			const TOGGLES = { overlap: "Remove overlap" };
-			const CHECKED = { overlap: false };
-			const rows = splitTitledChunks(body).map(function (c) {
-				const m = c.title.match(/^(.*?)\s*\|\s*(\S+)\s*$/);
-				const title = m ? m[1] : c.title;
-				const id = m ? m[2] : "";
-				const toggle = TOGGLES[id]
-					? '<label class="demo-toggle"><input type="checkbox"' +
-						(CHECKED[id] ? " checked" : "") + "><span>" +
-						escapeHtml(TOGGLES[id]) + "</span></label>"
-					: "";
-				return '<article class="demo-row" data-demo="' + escapeHtml(id) +
-					'" data-label="' + escapeHtml(title) + '">' +
-					'<div class="demo-text">' +
-					"<h3>" + inline(title) + "</h3>" +
-					"<p>" + inline(c.body.join(" ")) + "</p>" + toggle +
-					"</div>" +
-					'<div class="demo-figure"></div>' +
-					"</article>";
+			const items = splitTitledChunks(body).map(function (c) {
+				const parts = c.title.split("|").map(function (p) { return p.trim(); });
+				return '<li><figure class="fig" data-figure="demo-' + escapeHtml(parts[1]) + '" data-alt="' + escapeHtml(parts[0]) + '">' +
+					'<div class="fig-panes"></div><div class="fig-controls"></div></figure>' +
+					"<h3>" + inline(parts[0]) + "</h3><p>" + inline(c.body.join(" ")) + "</p></li>";
 			});
-			return '<div class="demo-list">' + rows.join("") + "</div>";
+			return '<div class="carousel"><ul class="carousel-track">' + items.join("") + "</ul></div>";
+		},
+
+		// A live figure: the tagger on the left, the filter’s result on the
+		// right, controls below. ```figure fix-point``` names it; the body
+		// is `caption: …`, or `alt: …` where the page shows none. Drawing,
+		// data and ids live in italify-figures.js.
+		figure(body, id) {
+			const data = parseKeyValues(body);
+			return '<figure class="fig" data-figure="' + escapeHtml(id) + '"' + (data.alt ? ' data-alt="' + escapeHtml(data.alt) + '"' : "") + '>' +
+				'<div class="fig-panes"></div><div class="fig-controls"></div>' +
+				(data.caption ? "<figcaption>" + inline(data.caption) + "</figcaption>" : "") +
+				"</figure>";
+		},
+
+		// A row of small one-pane figures showing a gesture each:
+		// `id: caption` lines.
+		gestures(body) {
+			return '<div class="fig-row">' + body.split("\n").map(function (line) {
+				const m = line.match(/^([a-z-]+):\s+(.*)$/);
+				return m ? '<figure class="fig fig-gesture" data-figure="' + m[1] + '"><div class="fig-panes"></div>' +
+					'<div class="fig-controls"></div><figcaption>' + inline(m[2]) + "</figcaption></figure>" : "";
+			}).join("") + "</div>";
+		},
+
+		// Steps of precedence, strongest first: `Layer | Glyph | …`, an
+		// optional `caption: …` below.
+		chain(body) {
+			const lines = body.split("\n").filter(function (l) { return l.trim(); });
+			const caption = lines.filter(function (l) { return /^caption:/.test(l); })[0];
+			const links = lines.filter(function (l) { return l !== caption; }).join("|").split("|");
+			return '<figure class="chain"><ol>' + links.map(function (l) { return "<li>" + inline(l.trim()) + "</li>"; }).join("") + "</ol>" +
+				(caption ? "<figcaption>" + inline(caption.replace(/^caption:\s*/, "")) + "</figcaption>" : "") + "</figure>";
+		},
+
+		// A window to explore: the wireframe `id` on the right (drawn by
+		// italify-figures.js), and on the left what the part under the
+		// pointer does. `hint: … | …` for mouse and touch, then
+		// `## Title | part` and its text; a link on a line of its own comes
+		// last, as a line of its own.
+		explore(body, id) {
+			const hint = body.match(/^hint:\s+(.*)$/m);
+			const notes = splitTitledChunks(body).map(function (c) {
+				const parts = c.title.split("|").map(function (p) { return p.trim(); });
+				const lines = c.body.filter(function (l) { return l.trim(); });
+				const more = /^\[[^\]]+\]\([^)]+\)$/.test(lines[lines.length - 1] || "") ? lines.pop() : "";
+				return '<div class="explore-note" id="explore-' + escapeHtml(parts[1]) + '" data-part="' + escapeHtml(parts[1]) + '" hidden>' +
+					'<p class="explore-title">' + inline(parts[0]) + "</p><p>" + inline(lines.join(" ")) + "</p>" +
+					(more ? '<p class="explore-more">' + inline(more) + "</p>" : "") + "</div>";
+			});
+			return '<div class="explore" data-explore="' + escapeHtml(id) + '"><div class="explore-notes">' +
+				(hint ? '<p class="explore-hint">' + hint[1].split("|").map(function (text, i) {
+					return '<span class="' + (i ? "for-touch" : "for-mouse") + '">' + inline(text.trim()) + "</span>";
+				}).join("") + "</p>" : "") + notes.join("") +
+				'</div><div class="explore-window"></div></div>';
+		},
+
+		// Pictogram tiles: `## Title | icon | key` + one line of text. The
+		// title may be a link (the whole tile then follows it), the key is
+		// optional and can be a button (`icon:button-direction`). Icons are
+		// named in italify-figures.js.
+		tiles(body) {
+			const tiles = splitTitledChunks(body).map(function (c) {
+				const parts = c.title.split("|").map(function (p) { return p.trim(); });
+				return '<div class="tile"><span class="tile-icon" data-icon="' + escapeHtml(parts[1] || "") + '"></span>' +
+					'<p class="tile-title">' + inline(parts[0]) + (parts[2] ? " [[" + escapeHtml(parts[2]) + "]]" : "") + "</p>" +
+					"<p>" + inline(c.body.join(" ")) + "</p></div>";
+			});
+			return '<div class="tiles">' + tiles.join("") + "</div>";
+		},
+
+		// The reference strip under a figure: `Label: text` lines.
+		facts(body) {
+			const rows = [];
+			for (const line of body.split("\n")) {
+				const m = line.match(/^(\S[^:]*):\s+(.*)$/);
+				if (m) rows.push([m[1], m[2]]);
+				else if (rows.length && line.trim()) rows[rows.length - 1][1] += " " + line.trim();
+			}
+			return '<dl class="facts">' + rows.map(function (row) {
+				return "<div><dt>" + inline(row[0]) + "</dt><dd>" + inline(row[1]) + "</dd></div>";
+			}).join("") + "</dl>";
 		},
 
 		// Testimonials: `## Name | Affiliation | https://…` + quote body.
@@ -271,7 +351,9 @@
 			const chips = m[2].split("|").map(function (chip) {
 				return '<span class="chip">' + escapeHtml(chip.trim()) + "</span>";
 			});
-			return '<h4 class="param-title">' + inline(m[1]) + " " + chips.join(" ") + "</h4>";
+			const id = m[1].match(/^(.*?)\s*\{#([A-Za-z0-9_-]+)\}$/);
+			return '<h4 class="param-title"' + (id ? ' id="' + id[2] + '"' : "") + ">" +
+				inline(id ? id[1] : m[1]) + " " + chips.join(" ") + "</h4>";
 		}
 		return line;
 	}
@@ -281,8 +363,16 @@
 		const out = [];
 		let i = 0;
 		while (i < lines.length) {
+			// ```more Title``` – a closed disclosure for the rarely needed.
+			const more = lines[i].match(/^```more\s+(.+?)\s*$/);
 			const open = lines[i].match(/^```(\S*)\s*(\S*)\s*$/);
-			if (open) {
+			if (more) {
+				let j = i + 1;
+				while (j < lines.length && !/^```\s*$/.test(lines[j])) j++;
+				out.push('<details class="more"><summary>' + inline(more[1]) + "</summary>" +
+					marked.parse(lines.slice(i + 1, j).join("\n")).replace(/\n+/g, " ") + "</details>");
+				i = j + 1;
+			} else if (open) {
 				let j = i + 1;
 				while (j < lines.length && !/^```\s*$/.test(lines[j])) j++;
 				const handler = customFences[open[1]];
@@ -313,7 +403,8 @@
 		});
 	}
 
-	// [[X]] → <kbd>X</kbd> in prose (never inside code samples).
+	// [[X]] → <kbd>X</kbd> in prose (never inside code samples), and
+	// [[icon:name]] → a pictogram (drawn by italify-figures.js).
 	function applyKbd(root) {
 		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
 			acceptNode: function (node) {
@@ -331,7 +422,12 @@
 			const parts = node.nodeValue.split(/\[\[([^\]]+)\]\]/);
 			const frag = document.createDocumentFragment();
 			parts.forEach(function (part, index) {
-				if (index % 2 === 1) {
+				if (index % 2 === 1 && part.startsWith("icon:")) {
+					const span = document.createElement("span");
+					span.className = "inline-icon";
+					span.dataset.icon = part.slice(5);
+					frag.appendChild(span);
+				} else if (index % 2 === 1) {
 					const kbd = document.createElement("kbd");
 					kbd.textContent = part;
 					frag.appendChild(kbd);
@@ -341,6 +437,17 @@
 			});
 			node.parentNode.replaceChild(frag, node);
 		});
+	}
+
+	// “100 %” stays on one line.
+	function joinPercent(root) {
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		while (walker.nextNode()) {
+			const node = walker.currentNode;
+			if (/\d %/.test(node.nodeValue) && !node.parentElement.closest("pre, code, script, style")) {
+				node.nodeValue = node.nodeValue.replace(/(\d) %/g, "$1\u00A0%");
+			}
+		}
 	}
 
 	// Wrap each chip-carrying h4 and its following content in div.param.
@@ -525,7 +632,7 @@
 	// running text, then the wide blocks (figures, the demo list,
 	// testimonials) at full width – styles.css lays these out stacked, or
 	// in two columns for #overview.
-	var WIDE_BLOCKS = "figure.shot, .demo-list, .quote-row";
+	var WIDE_BLOCKS = "figure.shot, .carousel, .quote-row, .steps-figures";
 
 	function wrapSections(main) {
 		const landing = main.classList.contains("landing");
@@ -741,6 +848,7 @@
 			addChapterNav(main);
 			layoutDoc(main);
 			applyKbd(main);
+			joinPercent(main);
 			highlightCode(main);
 			addCopyButtons(main);
 			// Let widget scripts (italify-demos.js) boot against the

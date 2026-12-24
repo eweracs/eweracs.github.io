@@ -1,32 +1,32 @@
 # Italify Handbook
 
-@lede Everything the plugin does, in one place. New to Italify? Start with the [overview](../), then follow the [typical workflow](workflow).
+@lede New to Italify? Start with the [overview](../), then follow the [typical workflow](workflow).
 
-```steps plain
-## [Installation](installation)
-Install the plugin and find its three surfaces: the filter, the tagger, and the groups palette.
-## [A typical workflow](workflow)
-The advised order of steps for italicising a project – from clean upright drawings to exported italics.
-## [The filter](filter)
-*Filter → Italify*: the [parameters](filter#parameters), [saving scoped parameters](filter#saving-parameters), [running at export](filter#export), and the [advanced settings](filter#hidden-settings).
-## [Glyph groups](groups)
-Named sets of glyphs that share parameters – tune “all the rounds” together.
-## [The tagger](tagger)
-The Edit View tool that describes your glyphs to the filter, plus [navigation and the live preview](tagger#preview).
-## [Diagonals](diagonals)
-Diagonal strokes corrected as one rigid unit: [creating them](diagonals#creating-diagonals), [anchored edges](diagonals#anchor-edges), [hinge corners](diagonals#hinge-corners), [extras](diagonals#extras), and [repair](diagonals#corruption).
-## [Tags](tags)
-Per-node marks: [Fix Point](tags#fix-point), [Curve Flow](tags#curve-flow), [No Curve Correction](tags#no-curve-correction), [Inktrap](tags#inktrap), and [Terminal](tags#terminal).
-## [Anchor links](anchor-links)
-Tie Glyphs anchors to outline nodes so they ride along through the correction.
-## [Copy, paste & propagate](copy-paste)
-Move diagonals, tags and anchor links between layers – and [across masters](copy-paste#masters).
-## [The Glyph → Italify menu](glyph-menu)
-Batch verbs that run across every selected glyph and layer at once.
-## [Settings and licences](settings)
-One window for [your licence](settings#licences), [custom shortcuts](settings#custom-shortcuts), the [advanced options](settings#advanced) and the release notes.
-## [Tips](tips)
-Path-drawing advice that makes the correction behave.
-## [Keyboard reference](shortcuts)
-Every tagger shortcut on one page.
+```tiles
+## [Installation](installation) | installation
+Get Italify, and find it in Glyphs.
+## [A typical workflow](workflow) | workflow
+From upright to italic, step by step.
+## [The filter](filter) | filter
+[Parameters](filter#parameters), [saving them](filter#saving-parameters), [export](filter#export).
+## [Glyph groups](groups) | groups
+Shared parameters for similar glyphs.
+## [The tagger](tagger) | toolbar
+The tool for marking glyphs, and the [live preview](tagger#preview).
+## [Diagonals](diagonals) | diagonal
+Strokes that keep their weight.
+## [Tags](tags) | terminal
+[Fix Point](tags#fix-point), [Curve Flow](tags#curve-flow), [Inktrap](tags#inktrap), [Terminal](tags#terminal) …
+## [Anchor links](anchor-links) | anchor-link
+Accents that stay in place.
+## [Copy, paste & propagate](copy-paste) | copy-paste
+One master’s work for all masters.
+## [The Glyph → Italify menu](glyph-menu) | menu
+Many glyphs at once.
+## [Settings and licences](settings) | settings
+[Licences](settings#licences), [shortcuts](settings#custom-shortcuts), [advanced options](settings#advanced).
+## [Tips](tips) | tips
+How to draw for good results.
+## [Keyboard reference](shortcuts) | keyboard
+All keys on one page.
 ```

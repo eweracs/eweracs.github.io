@@ -1,29 +1,58 @@
 # Keyboard reference {#shortcuts}
 
-@lede Every tagger shortcut on one page.
+@lede These keys work while the Italify Tagger is active. Hold [[⌥]] as well to tag all compatible masters.
 
-All shortcuts below apply while the Italify Tagger is active. [[⌥]] added to any tagging action fans it out across compatible masters.
+## Tagging {#tagging}
 
-The single-letter keys are the defaults: each of them – and the [[C]] that activates the tagger – can be re-assigned in [*Settings and Licences… → Shortcuts*](settings#custom-shortcuts).
+You can [change these keys](settings#custom-shortcuts).
 
-| Keys                | Action                                                                                                 |
-|---------------------|--------------------------------------------------------------------------------------------------------|
-| [[C]]               | Activate the Italify Tagger.                                                                           |
-| [[Esc]]             | Leave the tagger and return to Glyphs’ Select tool                                                     |
-| [[D]]               | Add **D**iagonal from the selected nodes                                                                 |
-| [[E]]               | Toggle **E**xtras (add to selected diagonal / remove from owning diagonal)                                     |
-| [[A]]               | Toggle **A**nchor edge on two selected corners                                                         |
-| [[H]]               | Toggle **H**inge corners (one selected corner implies its opposite)                                    |
-| [[F]]               | **F**ix Point / Release Fixed Point on selected on-curve nodes                                         |
-| [[N]]               | Toggle **N**o Curve Correction on selected curve segments                                              |
-| [[I]]               | Add / remove **I**nktrap on a selected straight segment between two unsmooth nodes                     |
-| [[C]]               | Toggle Terminal (think **C**ap) on a selected straight segment between two unsmooth on-curve nodes     |
-| [[⌫]]               | Remove tag / diagonal / Fix Point / Curve Flow setting; with a corner clicked, delete that corner; with an anchor selected, clear its links |
-| [[↑]] / [[↓]]       | With a Fix Point or terminal knob clicked: raise / lower its value by 1 % ([[⇧]]: 10 %); with Curve Flow clicked (its handle or the extreme’s line): turn it by 0.5° ([[⇧]]: 5°) |
-| [[⌘A]]              | Cycle select-all: nodes → diagonals → tags → anchors and their combinations (present kinds only)           |
-| [[Tab]] / [[⇧Tab]]  | Select the next / previous node along the path, as in Glyphs’ Select tool (a whole selected path steps to the next path); with a diagonal or anchor selected, select the next / previous diagonal or anchor |
-| [[⌘C]]              | Copy Selection – copies the selected diagonals / tags / anchor links (any mix)
-| [[⌘X]]              | Cut Selection – cuts the selected diagonals / tags / anchor links (any mix)                                        |
-| [[⌘V]] / [[⌘⌥V]]    | Paste whatever Italify items are on the clipboard (additive); [[⌘⌥V]] pastes into all masters          |
-| [[Space]]           | Pan, with filled outline preview                                                                       |
-| [[Space]]+[[Shift]] | Live Italify preview with parameter panel                                                              |
+```tiles
+## [Diagonal](diagonals#creating-diagonals) | diagonal | D
+From the selected nodes
+## [Extras](diagonals#extras) | extras | E
+Add to the selected diagonal, or remove
+## [Anchored edge](diagonals#anchor-edges) | anchored-edge | A
+On two corners
+## [Hinge corners](diagonals#hinge-corners) | hinge-corners | H
+On one corner or two opposite ones
+## [Fix Point](tags#fix-point) | fix-point | F
+On nodes beside a curve
+## [No Curve Correction](tags#no-curve-correction) | no-curve-correction | N
+On both ends of a curve
+## [Inktrap](tags#inktrap) | inktrap | I
+On both ends of a straight segment
+## [Terminal](tags#terminal) | terminal | C
+On both ends of a straight segment
+```
+
+## Selecting {#selecting}
+
+```facts
+[[C]]: Activate the tagger
+[[Esc]]: Close a terminal’s settings, or leave the tagger
+[[⌘A]]: Select nodes, then diagonals, tags, anchors and combinations of them
+[[Tab]]: Next node, diagonal or anchor. [[⇧]] [[Tab]] goes back.
+```
+
+## Changing {#changing}
+
+```facts
+[[⌫]]: Remove what is selected: a tag, a diagonal, a corner, the links of an anchor
+[[↑]] [[↓]]: Fix Point by 1 %, Curve Flow by 0.5°. Ten times as much with [[⇧]]. Click the knob or handle first.
+[[⇧]] + drag: Move both lines of a [terminal’s Curve Flow](tags#terminal-curve-flow) in opposite directions
+```
+
+## Copying {#copying}
+
+```facts
+[[⌘C]] [[⌘X]]: Copy or cut the selection
+[[⌘V]]: Paste, in addition to what is there
+[[⌘⌥V]]: Paste into all masters
+```
+
+## Viewing {#viewing}
+
+```facts
+[[Space]]: Pan, with a filled preview
+[[Space]] [[⇧]]: [Live preview](tagger#preview) of the italic
+```

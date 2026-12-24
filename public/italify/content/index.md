@@ -21,6 +21,17 @@ alt: Italify applied to a whole Latin alphabet.
 caption: Italify can make  a corrected oblique in an instant.
 ```
 
+## From upright to italic in three steps {#how-it-works}
+
+```steps
+## Prepare outlines | step-prepare
+Get your curves into a good shape.
+## Set up instructions | step-instructions
+Automatically or by hand.
+## Apply Italify | step-apply
+Run the filter, also available as an export parameter.
+```
+
 ## Tested on real fonts {#capabilities}
 
 Italify handles all sorts of cases and designs.

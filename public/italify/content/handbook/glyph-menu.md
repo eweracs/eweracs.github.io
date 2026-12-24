@@ -1,20 +1,31 @@
 # The Glyph → Italify menu {#glyph-menu}
 
-@lede Batch verbs that run across every selected glyph and layer at once.
+@lede The tagger works on one layer. This menu works on all selected glyphs at once, in Font View or Edit View.
 
-The tagger only ever sees the single active layer. For batch work there is a second surface: an **Italify** submenu under the **Glyph** menu that runs the bulk verbs across *every selected glyph/layer at once*. Select the glyphs you want to treat (in Font View or Edit View), then:
+```tiles
+## [Generate from…](filter#generate-from) | generate-from
+Sets the master the selected layers are generated from.
+## Auto → Tag Diagonals | diagonal
+Finds and tags diagonals. Existing ones stay as they are.
+## Auto → Link Anchors | anchor-link
+Links anchors that have no link: *All*, or those you tick under *Define…*
+## Propagate to all Masters | propagate
+Copies the data of the selected layers to the other masters.
+## Clear | clear | ⌥
+Removes it from the selected layers. Hold the key for all masters.
+## Import | copy-paste
+Takes the data from another master or font. **Replaces** what the glyphs have.
+## [Link Masters…](copy-paste#linked-masters) | link-masters
+Lets masters share the data of one source. Applies to the whole font.
+## [Settings and Licences…](settings) | settings
+Licences, shortcuts, advanced options and release notes.
+## Handbook | handbook
+Opens these pages.
+```
 
-- **Auto-Tag Diagonals** – runs the auto-tagger on every selected layer (additive; existing diagonals are left untouched).
-- **Auto-Link Anchors → All / Define…** – links the unlinked anchors on every selected layer (a path-intersection link when the anchor sits on one, an x/y-intersection link when it sits on a curve, else the nearest on-curve node – limited to the kinds ticked under *Auto-link anchors to* in the Advanced settings; see [Anchor links](anchor-links)). *All* links every one. *Define…* lists the anchors the selected glyphs carry and links only the ones you tick; it remembers your choice for next time. Already-linked anchors are left untouched either way. To auto-link anchors by name pattern (with `*` wildcards) from a script, use [`auto_link_anchors`](../python-api#bulk) in Python.
-- **Auto-Set Curve Flow for Terminals** – for terminals in the selected layers, automatically set the Curve Flow values for optimised terminal treatment.
-- **Propagate to all Masters → Diagonals / Tags / Anchor Links / All** – mirrors the chosen metadata from each selected layer onto its glyph’s other compatible masters. *All* sends every kind at once.
-- **Clear → Diagonals / Tags / Anchor Links / All** – wipes the chosen userData on every selected layer (*All* wipes every kind at once). Hold [[⌥]] for the “… in all Masters” variant.
-- **Import → from Master… / from other Font…** – copies diagonals, tags and anchor links from another master for the selected glyphs. **Overwrites existing data** in those glyphs. In the dialogue: pick the kinds to import and the source master *Import*. Glyphs missing from the source font or with incompatible outlines are skipped untouched and reported. Use *Propagate to all Masters* after verifying the import.
-- **Settings and Licences…** – opens the [Settings window](settings): your licence key and licence history, the tagger’s keyboard shortcuts, the advanced options and the release notes. Always available, with or without a selection.
-- **Handbook** – a quick link to this handbook.
-
-```screenshot
-img: ../images/glyphMenu.png
-alt: The Glyph menu with the Italify submenu expanded, showing the batch verbs.
-caption: The Glyph → Italify menu runs the bulk verbs across every selected glyph.
+```facts
+Which data: *Propagate* and *Clear* offer *Diagonals*, *Tags*, *Anchor Links* or *All*; *Import* lets you tick them.
+Incompatible outlines: *Propagate* and *Import* skip these glyphs.
+Linked masters: *Auto*, *Propagate* and *Clear* skip layers that read the data from a source. *Import* gives them data of their own.
+Which points: *Link Anchors* follows *Auto-link anchors to* in the [advanced settings](settings#advanced).
 ```

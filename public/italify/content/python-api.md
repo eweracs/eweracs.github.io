@@ -258,6 +258,18 @@ A terminal’s [own angle / position](handbook/tags#terminal-settings) – the v
 
 - `float | None` – the stored value (angle `0 … 1`; position `−1 … 2`, where `0` is where the curve correction carries the cut and `1` where a plain slant puts it), or `None` when the terminal follows the filter
 
+**`terminal_curve_flow(node)`**
+
+A terminal’s [Curve Flow](handbook/tags#terminal-settings). Italify sets it automatically – the two extreme lines as far apart as the stroke is thick, following the outline – and each side can be moved off that. Like the other terminal values, it sits on both endpoints, so either identifies the terminal.
+
+*Parameters:*
+
+- `node` (`GSNode`) – the node to query (this verb takes no `layer`)
+
+*Returns:*
+
+- `tuple[float, float]` – `(inner, outer)`: how far each side’s extreme line sits from Auto, as a share of the terminal’s width (`−0.5 … 0.5`, positive moves it outwards); `0.0` where the side is on Auto
+
 ## Diagonals {#diagonals}
 
 **`add_diagonal(layer, nodes, all_masters=False)`**
@@ -566,7 +578,7 @@ Set the [Terminal](handbook/tags#terminal) override on the segment between `node
 
 **`set_terminal_angle(layer, node_a, node_b, value, all_masters=False)`** · **`set_terminal_position(layer, node_a, node_b, value, all_masters=False)`**
 
-Give one terminal [its own angle / position](handbook/tags#terminal-settings) – what dragging the tagger’s diamond / round knob writes. The value replaces the filter’s *Keep terminals → Angle* / *Position* for this terminal only, whatever scope that comes from, whatever the filter’s own amount. The two are independent: set one and the other keeps following the filter.
+Give one terminal [its own angle / position](handbook/tags#terminal-settings) – what the *Angle* / *Position* settings of the tagger’s terminal settings write. The value replaces the filter’s *Keep terminals → Angle* / *Position* for this terminal only, whatever scope that comes from, whatever the filter’s own amount. The two are independent: set one and the other keeps following the filter.
 
 *Parameters:*
 
@@ -587,6 +599,33 @@ import italify
 layer = Glyphs.font.glyphs["c"].layers[0]
 a, b = layer.selection[0], layer.selection[1]   # the terminal’s two nodes
 italify.set_terminal_position(layer, a, b, 1.0, all_masters=True)
+```
+
+**`set_terminal_curve_flow(layer, node_a, node_b, inner=None, outer=None, all_masters=False)`**
+
+Move one or both sides of a terminal’s [Curve Flow](handbook/tags#terminal-settings) off Auto, or back – what dragging a handle in the tagger’s terminal settings writes. An adjusted side still follows the outline: it is stored as a share of the terminal’s width, not as an angle. Both sides change in one undo step.
+
+*Parameters:*
+
+- `layer` (`GSLayer`)
+- `node_a` (`GSNode`) – one on-curve endpoint of the terminal
+- `node_b` (`GSNode`) – the other on-curve endpoint of the terminal
+- `inner` (`float | None`) – the inside side’s extreme line, as a share of the terminal’s width from Auto: positive moves it outwards, negative inwards (`−0.5 … 0.5`, stored as a whole percentage; out-of-range values are clamped). `0` puts the side back on Auto; `None` leaves it as it is
+- `outer` (`float | None`) – the same for the outside side
+- `all_masters` (`bool`) – also apply on every compatible master
+
+*Returns:*
+
+- `ItalifyResult` – refuses with [`notTerminalSegment`](#refusals) unless `node_a` and `node_b` are the on-curve endpoints of a directly-connected straight segment. Only a terminal with a curve on each side gets Auto Curve Flow; on any other segment the values are kept but not read. Where the two sides together would bring the lines closer than 15 % of the stroke’s thickness, the filter gives both back equally
+
+```python
+import italify
+
+# Let the outside of the c’s terminals flow a little wider, then reset both sides.
+layer = Glyphs.font.glyphs["c"].layers[0]
+a, b = layer.selection[0], layer.selection[1]   # the terminal’s two nodes
+italify.set_terminal_curve_flow(layer, a, b, outer=0.1)
+italify.set_terminal_curve_flow(layer, a, b, inner=0, outer=0)
 ```
 
 ## Anchor links {#anchor-links}
@@ -833,10 +872,10 @@ Shear-aware outline correction driven by the layer’s diagonal tags, then the s
 - `diagonal_correction` (`float`, 0.0–1.0) – diagonal correction strength
 - `stem_compensation` (`float`, 0.0–1.0) – stem compensation strength
 - `keep_terminal_angle` (`float`, 0.0–1.0) – [Keep terminals → Angle](handbook/filter#parameters): how much of a terminal’s upright cut angle survives
-- `keep_terminal_position` (`float`, 0.0–1.0) – Keep terminals → Position: `1.0` (the default) keeps the cut where a plain slant puts it, `0.0` lets it ride along its adjoining curves with the curve correction. (The single `keep_terminals` argument of earlier versions is gone: it was the angle, so pass its value as `keep_terminal_angle`.) A terminal with [its own angle or position](#tags) ignores the respective amount
+- `keep_terminal_position` (`float`, 0.0–1.0) – Keep terminals → Position: `1.0` (the default) keeps the cut where a plain slant puts it, `0.0` lets it ride along its adjoining curves with the curve correction. (The single `keep_terminals` argument of earlier versions is gone: it was the angle, so pass its value as `keep_terminal_angle`.) It applies to terminals cut at an angle: a horizontal or vertical cut takes Angle 0 and Position 1 instead. A terminal with [its own angle or position](#tags) ignores the respective amount
 - `tagged_diagonals_only` (`bool`) – restrict diagonal correction to tagged diagonals
 
-The remaining [advanced settings](handbook/filter#hidden-settings) – among them *Auto-detect terminals* and *Only detect non-orthogonal terminals* – are not parameters: `correct` follows the app’s settings, like the dialogue does.
+The remaining [advanced settings](handbook/filter#hidden-settings) – among them *Auto-detect terminals* – are not parameters: `correct` follows the app’s settings, like the dialogue does.
 
 *Returns:*
 

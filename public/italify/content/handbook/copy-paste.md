@@ -1,20 +1,56 @@
 # Copy, paste & propagate {#copy-paste}
 
-@lede Diagonals, tags and anchor links travel between layers and masters without re-tagging.
+@lede Tag one layer, and reuse the work in others – by copying it, or by linking masters so that they share it.
 
 ## Copying and pasting {#copying}
 
-There are two ways to copy, and both write to the clipboard so you can paste onto another layer:
+```tiles
+## Copy the selection | copy-paste | ⌘C
+Exactly what is selected: diagonals, tagged nodes, anchors or a mix.
+## Cut the selection | cut | ⌘X
+Takes it off this layer.
+## Copy all | copy-all
+*Copy all Diagonals*, *Tags* or *Anchor Links* in the context menu takes the whole layer.
+## Paste | paste | ⌘V
+Adds to what is there. Nothing is removed.
+```
 
-- **[[⌘C]] – Copy Selection.** Whenever you have something selected – diagonals, tagged nodes, anchors, or any mix – [[⌘C]] copies *exactly that*. (The right-click menu shows it under a **Selection** heading; hold [[⌥]] there for *Propagate Selection to all Masters*, which writes just the selected items straight to every compatible master.) [[⌘V]] pastes whatever the clipboard holds; pasting is **additive** – it adds the copied items without wiping the target’s existing ones – so a copied selection drops cleanly onto another layer. Copied **tags** go onto the nodes you have selected when they pair off one-to-one – copy a node’s Fix Point, select another node in any glyph, paste (the menu reads *Paste Tags onto Selection*); with no matching selection they land on the same node positions as in the source.
-- **[[⌘X]] – Cut Selection.** Like when copying, you can also cut the current selection. Useful when you want to remove metadata from a layer and paste it in another, in one step. This action has no *in all Masters* option.
-- **Copy all (right-click).** Each section also has a *Copy all Diagonals* / *Copy all Tags* / *Copy all Anchor Links* verb that copies the whole layer’s items of that kind regardless of selection (greyed when there are none). These have no [[⌘C]] – that’s Copy Selection. *Paste* puts them on the target additively.
-- **Propagate ([[⌥]]).** Holding [[⌥]] on any *Copy all* turns it into *Propagate … to all Masters* – it writes that kind to every compatible master directly (no clipboard), mirroring the layer exactly.
-
-When pasting a single copied diagonal, a **node selection** matching its structure (same node groups, on-/off-curve pattern; order and direction don’t matter) pastes it onto those nodes as a new diagonal – corner roles, the anchored edge, extras and the flip state land on the corresponding sides (the menu retitles to *Paste Diagonal onto Selection*).
+```facts
+Tags onto other nodes: Select as many nodes as you copied, then paste. This also works in another glyph.
+A diagonal onto another stroke: Copy a single diagonal, select nodes of the same structure, and paste. Corners, extras, the axis and the anchored edge end up in the matching places.
+```
 
 ## Working across masters {#masters}
 
-Almost every action takes [[⌥]] as the “in all masters” modifier: add, delete, anchor, hinge, extras, the Tags, paste. “All masters” means every layer with a compatible outline – including brace (intermediate) and bracket (alternate) layers; incompatible layers are skipped and reported. [[⌥]]-clicking a diagonal also mirrors its node selection across masters, which is handy for checking that a diagonal sits on the same nodes everywhere.
+Hold [[⌥]] with almost any command to run it in all compatible masters, including brace and bracket layers. *Copy all…* becomes *Propagate … to all Masters*. Layers with an incompatible outline are skipped.
 
-For mirroring many glyphs at once, use *Propagate to all Masters* in the [Glyph → Italify menu](glyph-menu).
+```tiles
+## Propagate | propagate | ⌥
+Gives every master a **copy**. Each can then be changed on its own.
+## [Link masters](#linked-masters) | link-masters
+The masters **read** the data of one source. Change it there, and it changes everywhere.
+```
+
+```facts
+Many glyphs: Use *Propagate to all Masters* in the [Glyph → Italify menu](glyph-menu).
+Check a diagonal: [[⌥]]-click it to select its nodes in all masters.
+```
+
+## Linked masters {#linked-masters}
+
+Set up links for the whole font under *Glyph → Italify → Link Masters…*
+
+```facts
+Source: Where the selected masters take their data from. *Own Data* means no link.
+Link: *All*, or only *Diagonals*, *Tags* or *Anchor Links*
+Link all to: Links every other master to one source.
+Existing data: Linking removes the masters’ own data; Italify asks first. Unlinking leaves them a copy.
+```
+
+On a linked master, everything from the source is grey and can’t be edited. If a glyph needs data of its own, right-click and click the kind under **Source** to unlink it on that layer. Click it again to return to the source.
+
+```more Links in detail
+- Links work the same in the Edit View and at export.
+- A source always has its own data. If you choose a linked master as a source, its own link is removed, and masters that were linked to it follow.
+- A layer whose outline doesn’t match the source keeps its own data. The context menu says so.
+```
