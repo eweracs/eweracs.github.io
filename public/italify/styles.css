@@ -1982,7 +1982,6 @@ main.doc {
 	top: calc(var(--header-height) + 32px);
 	max-height: calc(100vh - var(--header-height) - 64px);
 	overflow-y: auto;
-	overscroll-behavior: contain;
 	margin: 0;
 	padding: 0;
 	border: none;
@@ -2055,14 +2054,206 @@ main.doc {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.doc-side .toc {
-		position: static;
-		max-height: none;
-		margin-bottom: 64px;
-		padding: 20px 24px;
-		border: 1px solid var(--color-border);
-		border-radius: var(--rounded-lg);
+	.doc-side {
+		display: none;
 	}
+}
+
+/* The contents without room for a column (main.js, addTocSheet): a button
+   at the bottom edge, in reach of the thumb, and the sheet it opens. */
+.toc-button {
+	position: fixed;
+	bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+	left: 50%;
+	z-index: 9;
+	display: none;
+	align-items: center;
+	gap: 10px;
+	max-width: min(calc(100vw - 48px), 420px);
+	height: 44px;
+	padding: 0 20px 0 16px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--rounded-full);
+	background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+	-webkit-backdrop-filter: saturate(1.4) blur(14px);
+	backdrop-filter: saturate(1.4) blur(14px);
+	color: var(--color-primary);
+	font: inherit;
+	font-size: 17px;
+	line-height: 24px;
+	cursor: pointer;
+	transform: translateX(-50%);
+}
+
+.toc-button span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.toc-button svg,
+.toc-sheet-close svg {
+	flex: none;
+	display: block;
+	width: 22px;
+	height: 22px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.toc-button:focus-visible,
+.toc-sheet :is(a, button):focus-visible {
+	outline: 2px solid var(--color-link);
+	outline-offset: 2px;
+}
+
+@media (max-width: 1000px) {
+	.toc-button {
+		display: flex;
+	}
+
+	/* The end of the page clears the button. */
+	body:has(.toc-button) footer {
+		padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+	}
+}
+
+@media print {
+	.toc-button {
+		display: none;
+	}
+}
+
+.toc-sheet {
+	position: fixed;
+	inset: auto 0 0;
+	width: min(100%, 560px);
+	max-width: none;
+	max-height: 88vh;
+	max-height: 88dvh;
+	margin: 0 auto;
+	padding: 0;
+	border: 1px solid var(--color-border);
+	border-bottom: none;
+	border-radius: 18px 18px 0 0;
+	background: var(--color-surface);
+	color: var(--color-primary);
+}
+
+.toc-sheet[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.toc-sheet::backdrop {
+	background: rgba(0, 0, 0, 0.4);
+}
+
+/* The page stays where it is behind the sheet. */
+:root:has(.toc-sheet[open]) {
+	overflow: hidden;
+}
+
+.toc-sheet-top {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 12px 4px 24px;
+}
+
+.toc-sheet-title {
+	margin: 0;
+	font-size: 20px;
+	line-height: 28px;
+	font-weight: 600;
+}
+
+.toc-sheet-close {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: none;
+	border-radius: var(--rounded-full);
+	background: none;
+	color: var(--color-secondary);
+	cursor: pointer;
+}
+
+.toc-sheet-body {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0 24px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+.toc-sheet ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Long lists run down one column, then the next. */
+.toc-sheet .is-long {
+	columns: 2;
+	column-gap: 24px;
+}
+
+.toc-sheet li {
+	margin: 0;
+	break-inside: avoid;
+}
+
+.toc-sheet li a {
+	display: block;
+	padding: 9px 0;
+	font-size: 17px;
+	line-height: 22px;
+	color: var(--color-secondary);
+	text-decoration: none;
+}
+
+.toc-sheet li a:hover {
+	color: var(--color-primary);
+}
+
+.toc-sheet a[aria-current] {
+	color: var(--color-primary);
+	font-weight: 600;
+}
+
+.toc-sheet-body .toc-sheet-title {
+	margin-top: 14px;
+	padding: 18px 0 4px;
+	border-top: 1px solid var(--color-border);
+}
+
+.toc-sheet-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.toc-sheet[open] {
+		animation: toc-sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.toc-sheet[open]::backdrop {
+		animation: toc-sheet-fade 0.28s ease;
+	}
+}
+
+@keyframes toc-sheet-in {
+	from { transform: translateY(100%); }
+}
+
+@keyframes toc-sheet-fade {
+	from { opacity: 0; }
 }
 
 /* Components, in the landing page's shapes. */

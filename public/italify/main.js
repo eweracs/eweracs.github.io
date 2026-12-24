@@ -682,6 +682,108 @@
 		});
 	}
 
+	// Where there is no room for the contents column (styles.css, up to
+	// 1000px), a button at the bottom edge takes its place: it names the
+	// section being read and opens the contents as a sheet – the page's
+	// sections first, then the handbook's chapters.
+	function addTocSheet(main, heading, toc) {
+		if (!window.HTMLDialogElement) return;
+		const sections = Array.from(toc.querySelectorAll('a[href^="#"]'));
+		const chapters = Array.from(toc.querySelectorAll("ol > li > a")).filter(function (a) { return !sections.includes(a); });
+		const home = toc.querySelector(".toc-home");
+
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = "toc-button";
+		button.setAttribute("aria-haspopup", "dialog");
+		button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5H20M9 12H20M9 17.5H20M4.5 6.5H4.51M4.5 12H4.51M4.5 17.5H4.51"/></svg><span></span>';
+
+		const sheet = document.createElement("dialog");
+		sheet.className = "toc-sheet";
+		sheet.setAttribute("aria-label", "Contents");
+		function list(links) {
+			const ul = document.createElement("ul");
+			if (links.length > 8) ul.className = "is-long";
+			links.forEach(function (link) {
+				const li = document.createElement("li");
+				li.appendChild(link.cloneNode(true));
+				ul.appendChild(li);
+			});
+			return ul;
+		}
+		function title(content) {
+			const p = document.createElement("p");
+			p.className = "toc-sheet-title";
+			p.append(content);
+			return p;
+		}
+		const top = document.createElement("div");
+		top.className = "toc-sheet-top";
+		const h1 = heading.querySelector("h1");
+		top.appendChild(title(h1 ? h1.textContent.trim() : "Contents"));
+		const close = document.createElement("button");
+		close.type = "button";
+		close.className = "toc-sheet-close";
+		close.setAttribute("aria-label", "Close");
+		close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5"/></svg>';
+		close.addEventListener("click", function () { sheet.close(); });
+		top.appendChild(close);
+		const body = document.createElement("div");
+		body.className = "toc-sheet-body";
+		if (sections.length) body.appendChild(list(sections));
+		if (chapters.length) {
+			const all = home.cloneNode(false);
+			all.textContent = "All chapters";
+			body.append(title(all), list(chapters));
+		}
+		sheet.append(top, body);
+		document.body.append(button, sheet);
+
+		button.addEventListener("click", function () {
+			sync();
+			sheet.showModal();
+			body.scrollTop = 0;
+		});
+		// A click beside the sheet lands on the dialog itself. A link closes
+		// it first, so that the page can scroll to the section.
+		sheet.addEventListener("click", function (event) {
+			if (event.target === sheet || event.target.closest("a")) sheet.close();
+		});
+		window.matchMedia("(min-width: 1001px)").addEventListener("change", function (event) {
+			if (event.matches && sheet.open) sheet.close();
+		});
+
+		// The section being read: the last one whose heading has come up to
+		// the upper third of the window.
+		const label = button.querySelector("span");
+		const links = Array.from(body.querySelectorAll('a[href^="#"]'));
+		const targets = links.map(function (link) { return main.querySelector("#" + CSS.escape(link.hash.slice(1))); });
+		let ticking = false;
+		function sync() {
+			ticking = false;
+			let here = -1;
+			targets.forEach(function (target, i) {
+				if (target && target.getBoundingClientRect().top <= window.innerHeight / 3) here = i;
+			});
+			if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) here = links.length - 1;
+			links.forEach(function (link, i) {
+				if (i === here) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
+			});
+			const name = here < 0 ? "Contents" : links[here].textContent;
+			if (label.textContent === name) return;
+			label.textContent = name;
+			button.setAttribute("aria-label", here < 0 ? name : "Contents: " + name);
+		}
+		function schedule() {
+			if (ticking) return;
+			ticking = true;
+			requestAnimationFrame(sync);
+		}
+		window.addEventListener("scroll", schedule, { passive: true });
+		window.addEventListener("resize", schedule);
+		document.addEventListener("italify:rendered", schedule);
+	}
+
 	// Documentation pages (<main class="doc">: the handbook, the Python
 	// API, the licence terms) get the landing page's wide layout: the
 	// title and lede move into a grid-paper intro band, and below it the
@@ -720,6 +822,7 @@
 			side.className = "doc-side";
 			side.appendChild(toc);
 			layout.appendChild(side);
+			addTocSheet(main, heading, toc);
 		} else {
 			introInner.classList.add("no-side");
 			layout.classList.add("no-side");
