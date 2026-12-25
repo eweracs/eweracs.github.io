@@ -218,22 +218,105 @@ nav.site-nav a[aria-current="page"] {
 	text-underline-offset: 4px;
 }
 
-/* Way back to the main site (Projects panel) – quieter than the section
-   links, separated by a hairline. Hidden on narrow screens, where the
-   nav row is already crowded. */
-nav.site-nav a.site-home {
-	color: var(--color-secondary);
-	border-left: 1px solid var(--color-border);
-	padding-left: var(--space-md);
+/* On a narrow screen the links move into a menu that drops from the bar,
+   opened by the button beside the theme switch (main.js, initNavMenu). */
+.nav-toggle {
+	display: none;
 }
 
-nav.site-nav a.site-home:hover {
-	color: var(--color-primary);
+.nav-toggle svg {
+	display: block;
+	width: 24px;
+	height: 24px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+}
+
+.nav-toggle path {
+	transform-origin: 12px 12px;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+}
+
+/* Open, the three lines cross into a close sign. */
+.nav-toggle[aria-expanded="true"] .nav-toggle-top {
+	transform: translateY(5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-middle {
+	opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bottom {
+	transform: translateY(-5px) rotate(-45deg);
 }
 
 @media (max-width: 700px) {
-	nav.site-nav a.site-home {
-		display: none;
+	.nav-toggle {
+		position: absolute;
+		top: 50%;
+		right: calc(var(--gutter) - 8px);
+		transform: translateY(-50%);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		height: 38px;
+		padding: 0;
+		background: transparent;
+		border: none;
+		color: var(--color-primary);
+		cursor: pointer;
+	}
+
+	.nav-toggle:focus-visible {
+		outline: 2px solid var(--color-link);
+		outline-offset: 2px;
+	}
+
+	nav.site-nav {
+		position: absolute;
+		top: calc(100% + 8px);
+		right: var(--gutter);
+		display: flex;
+		flex-direction: column;
+		min-width: 220px;
+		padding: 8px;
+		border: 1px solid var(--color-border);
+		border-radius: 14px;
+		background: var(--color-surface);
+		box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-6px);
+		transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s 0.18s;
+	}
+
+	nav.site-nav.is-open {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+	}
+
+	nav.site-nav a {
+		margin: 0;
+		padding: 9px 14px;
+		border-radius: var(--rounded-md);
+		line-height: 28px;
+	}
+
+	nav.site-nav a:hover {
+		background: var(--color-muted);
+	}
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+	nav.site-nav,
+	nav.site-nav.is-open,
+	.nav-toggle path {
+		transition: none;
 	}
 }
 
@@ -1210,9 +1293,7 @@ main.landing > section,
 	--header-grow: 20px;
 }
 
-/* Only where the nav fits on one line: on a phone, a larger wordmark
-   would rewrap the nav and change the bar's height by more than the
-   margin takes back. */
+/* Only where the nav is a row of links; a phone's bar keeps one size. */
 @media (min-width: 701px) {
 	.page-landing header.site.is-top {
 		margin-bottom: calc(-1 * var(--header-grow));
@@ -1291,6 +1372,14 @@ main.landing > section,
 .page-landing .theme-toggle {
 	left: auto;
 	right: calc(max(0px, (100% - var(--wide) - 2 * var(--gutter)) / 2) + var(--gutter) - 8px);
+}
+
+/* On a narrow screen the menu button takes the edge, the switch sits
+   beside it. */
+@media (max-width: 700px) {
+	.page-landing .theme-toggle {
+		right: calc(var(--gutter) + 34px);
+	}
 }
 
 /* Small-caps label above a title (optional in the hero). */

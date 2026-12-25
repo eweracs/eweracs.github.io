@@ -144,6 +144,11 @@
 		"handbook": [48,
 			'<path class="p-line p-soft" d="M24 12C20 9 14 8 7 8Q4 8 4 11V35Q4 38 7 38C14 38 20 39 24 42C28 39 34 38 41 38Q44 38 44 35V11Q44 8 41 8C34 8 28 9 24 12Z"/><path class="p-line" d="M24 12V42"/>' +
 			'<path class="m-blue-line" d="M10 16C13.5 16 16 16.6 18.5 18M10 23C13.5 23 16 23.6 18.5 25"/><path class="p-grey" d="M38 16C34.5 16 32 16.6 29.5 18M38 23C34.5 23 32 23.6 29.5 25"/>', 3],
+		"forum": [48,
+			// A question, and the answer in front of it
+			'<path class="p-line p-soft" d="M10 5H30Q36 5 36 11V20Q36 26 30 26H17L9 33V26Q4 25.5 4 20V11Q4 5 10 5Z"/>' +
+			'<path class="b-face" d="M21 17H38Q44 17 44 23V32Q44 37.5 39 38V45L31 38H21Q15 38 15 32V23Q15 17 21 17Z"/><path class="p-line" d="M21 17H38Q44 17 44 23V32Q44 37.5 39 38V45L31 38H21Q15 38 15 32V23Q15 17 21 17Z"/>' +
+			'<path class="m-blue-line" d="M22 24.5H37M22 30.5H32"/>', 3],
 		"tips": [48,
 			'<path class="p-line m-yellow-area" d="M24 4C15.5 4 10 10 10 17.5C10 22.5 12.5 25.5 15 28.5C16.6 30.4 17.5 32 17.5 34H30.5C30.5 32 31.4 30.4 33 28.5C35.5 25.5 38 22.5 38 17.5C38 10 32.5 4 24 4Z"/><path class="p-line" d="M18.5 39H29.5M21.5 44H26.5"/><path class="p-grey" d="M17 17.5C17 13.5 19.5 11 23.5 11"/>', 9],
 

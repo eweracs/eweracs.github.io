@@ -19,8 +19,8 @@ Takes the data from another master or font. **Replaces** what the glyphs have.
 Lets masters share the data of one source. Applies to the whole font.
 ## [Settings and Licences…](settings) | settings
 Licences, shortcuts, advanced options and release notes.
-## Handbook | handbook
-Opens these pages.
+## Forum | forum
+Ask questions, report bugs, share your work.
 ```
 
 ```facts

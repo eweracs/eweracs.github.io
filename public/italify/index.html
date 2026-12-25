@@ -19,19 +19,22 @@
 	} catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=41">
+<link rel="stylesheet" href="styles.css?v=42">
 </head>
 <body class="page-landing page-home">
 
 <header class="site">
 	<div class="column">
 		<a class="wordmark" href="/italify"><img class="wordmark-logo" src="images/italify.svg" alt="Italify"></a>
-		<nav class="site-nav">
+		<button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-toggle-top" d="M4 7H20"/><path class="nav-toggle-middle" d="M4 12H20"/><path class="nav-toggle-bottom" d="M4 17H20"/></svg>
+		</button>
+		<nav id="site-nav" class="site-nav">
 			<a href="/italify" aria-current="page">Overview</a>
 			<a href="buy">Buy</a>
 			<a href="handbook/">Handbook</a>
 			<a href="python-api">Python API</a>
-			<a class="site-home" href="/?section=projects">sebastiancarewe.com</a>
+			<a href="https://italify.discourse.group/">Forum</a>
 		</nav>
 	</div>
 	<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
@@ -50,8 +53,8 @@
 </footer>
 
 <script src="vendor/marked.min.js"></script>
-<script src="main.js?v=28"></script>
+<script src="main.js?v=29"></script>
 <script src="italify-demos.js?v=7"></script>
-<script src="italify-figures.js?v=1"></script>
+<script src="italify-figures.js?v=2"></script>
 </body>
 </html>

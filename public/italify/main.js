@@ -973,9 +973,8 @@
 	}
 
 	// The grid-paper bands slide up under the sticky header by its
-	// height (--header-height in styles.css). The header grows when the
-	// nav wraps onto a second line on a phone, so measure it rather than
-	// trust the stylesheet's one-line figure.
+	// height (--header-height in styles.css) – measured, rather than
+	// trusting the stylesheet's figure.
 	// The room the header takes in the page: its height less the
 	// negative margin that hides the extra height of the taller bar at
 	// the top (styles.css, .is-top) – the same figure in both states.
@@ -1031,6 +1030,45 @@
 		});
 	}
 
+	// On a narrow screen the nav links are a menu dropping from the bar
+	// (styles.css, .nav-toggle). It closes on Escape, on a tap beside it,
+	// on a link, when the focus leaves it and when the window gets wide
+	// enough for the row of links.
+	function initNavMenu() {
+		var btn = document.getElementById("nav-toggle");
+		var nav = document.getElementById("site-nav");
+		if (!btn || !nav) return;
+
+		function setOpen(open) {
+			nav.classList.toggle("is-open", open);
+			btn.setAttribute("aria-expanded", open ? "true" : "false");
+		}
+		function outside(target) {
+			return !target || !(nav.contains(target) || btn.contains(target));
+		}
+
+		btn.addEventListener("click", function () {
+			setOpen(!nav.classList.contains("is-open"));
+		});
+		nav.addEventListener("click", function (event) {
+			if (event.target.closest("a")) setOpen(false);
+		});
+		nav.addEventListener("focusout", function (event) {
+			if (event.relatedTarget && outside(event.relatedTarget)) setOpen(false);
+		});
+		document.addEventListener("pointerdown", function (event) {
+			if (outside(event.target)) setOpen(false);
+		});
+		document.addEventListener("keydown", function (event) {
+			if (event.key !== "Escape" || !nav.classList.contains("is-open")) return;
+			setOpen(false);
+			btn.focus();
+		});
+		window.matchMedia("(max-width: 700px)").addEventListener("change", function () {
+			setOpen(false);
+		});
+	}
+
 	// Hand-written documentation pages (<main class="doc"> without a
 	// data-source: the trial and purchase pages) get the same layout as
 	// the Markdown ones, straight away.
@@ -1041,6 +1079,7 @@
 
 	function boot() {
 		initThemeToggle();
+		initNavMenu();
 		initHeaderScroll();
 		syncHeaderHeight();
 		layoutStaticDoc();
