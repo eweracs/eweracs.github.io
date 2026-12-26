@@ -23,6 +23,39 @@
 	var reducedMotion = window.matchMedia &&
 		window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+	/* ---- Text -----------------------------------------------------------
+	   The words in the figures are written in English here and looked up in
+	   italify-strings.js, where a handbook page is read in another language
+	   (main.js). Translations are longer or shorter: what is drawn around a
+	   text takes at least the size it has in English, and grows with
+	   widthOf(). */
+
+	var localized = window.italifyLocalized || function (text) { return text; };
+	var ruler = document.createElement("canvas").getContext("2d");
+	// Measuring needs the font. Without it, it is the fallback’s width, for
+	// the fallback’s letters.
+	var measurable = Promise.all(["400 13px Fizz", "600 13px Fizz"].map(function (font) { return document.fonts.load(font); })).catch(function () {});
+	function widthOf(content, size, strong) {
+		ruler.font = (strong ? "600 " : "400 ") + (size || 13) + "px Fizz, sans-serif";
+		return ruler.measureText(localized(content)).width;
+	}
+	// The text in lines of at most this width.
+	function wrapped(content, width, size, strong) {
+		return localized(content).split(" ").reduce(function (lines, word) {
+			var longer = lines.length ? lines[lines.length - 1] + " " + word : word;
+			if (lines.length && widthOf(longer, size, strong) <= width) lines[lines.length - 1] = longer;
+			else lines.push(word);
+			return lines;
+		}, []);
+	}
+	// The text, cut short where it is wider than that.
+	function clipped(content, width, size, strong) {
+		var whole = localized(content), length = whole.length;
+		if (widthOf(whole, size, strong) <= width) return whole;
+		while (length > 1 && widthOf(whole.slice(0, length).trim() + "…", size, strong) > width) length--;
+		return whole.slice(0, length).trim() + "…";
+	}
+
 	/* ---- Pictograms ----------------------------------------------------
 	   On a 48 × 48 field; the canvas buttons on 22 × 22, traced from the
 	   tagger’s drawing code. Coloured by the .m-… classes in styles.css.
@@ -664,8 +697,12 @@
 	function box(x, y, width, height, radius, cls) {
 		return tag("rect", { x: x, y: y, width: width, height: height, rx: radius, "class": cls });
 	}
+	// How wide a menu is with these items, and `extra` beside them.
+	function widest(items, atLeast, extra) {
+		return Math.max.apply(null, [atLeast].concat(items.map(function (item) { return widthOf(item) + extra; })));
+	}
 	function words(p, content, cls, anchor, size) {
-		return '<text x="' + n(p[0]) + '" y="' + n(p[1]) + '" font-size="' + (size || 13) + '" text-anchor="' + (anchor || "start") + '" class="w-text ' + (cls || "") + '">' + content + "</text>";
+		return '<text x="' + n(p[0]) + '" y="' + n(p[1]) + '" font-size="' + (size || 13) + '" text-anchor="' + (anchor || "start") + '" class="w-text ' + (cls || "") + '">' + localized(content) + "</text>";
 	}
 	// The dialogue’s controls. Its content is 246 wide.
 	var WIRE = {
@@ -684,6 +721,19 @@
 		button: function (x, y, width, content, look) {
 			return box(x, y, width, 22, 6, { dim: "w-line-dim", down: "p-solid", main: "m-blue" }[look] || "w-line") +
 				words([x + width / 2, y + 15], content, { dim: "w-dim", down: "w-lit", main: "w-lit" }[look] || "", "middle");
+		},
+		// Buttons side by side, `right` being where the last one ends: a list
+		// of { width, content, look }. `x` and `width` say what became of them.
+		buttons: function (right, y, list, gap) {
+			var x = right;
+			list = list.map(function (b) { return Object.assign({}, b, { width: Math.max(b.width, widthOf(b.content) + 24) }); });
+			list.slice().reverse().forEach(function (b) { b.x = x -= b.width; x -= gap || 12; });
+			return { x: list[0].x, width: right - list[0].x, list: list, drawing: list.map(function (b) { return WIRE.button(b.x, y, b.width, b.content, b.look); }).join("") };
+		},
+		// The dialogue’s row for the scope, and what it says above.
+		scope: function (y, scope, look) {
+			var save = this.buttons(246, y, [{ width: 54, content: "Save", look: look }]);
+			return words([0, y + 15], "Save for:") + this.popup(60, y, save.x - 72, scope) + save.drawing;
 		},
 		check: function (y, on, content) {
 			return box(0, y - 11.5, 14, 14, 4, on ? "m-blue" : "w-line") + (on ? tag("path", { d: "M3.5 " + (y - 4) + "l2.8 3l4.6 -6.4", "class": "w-line-lit" }) : "") + words([22, y], content);
@@ -916,7 +966,7 @@
 
 		"swap-corner": gesture({
 			data: "extras",
-			views: [[215, -170, 460]],
+			views: [[215, -155, 460, 380]],
 			canvas: function (data, s, px) {
 				// The left leg, with the crossbar’s node as a corner by mistake.
 				var on = points(data.commands, data.upright).on, d = data.diagonals.filter(function (d) { return d.extras.some(function (i) { return on[i][0] < 300; }); })[0];
@@ -932,7 +982,7 @@
 
 		"rebuild-corner": gesture({
 			data: "diagonal",
-			views: [[174, -260, 560]],
+			views: [[174, -260, 560, 448]],
 			canvas: function (data, s, px) {
 				var on = points(data.commands, data.upright).on, d = data.diagonals.filter(function (d) { return on[d.side[0]][0] < 300 && on[d.other[0]][0] < 300; })[0];
 				// Outer and inner edge from the top down; the notch is gone.
@@ -990,7 +1040,7 @@
 					words([0, 27], modified ? "<tspan>Font</tspan> parameters modified." : "Using <tspan>" + this.scopes[scope] + "</tspan> parameters.", modified ? "w-dim" : "") +
 					(modified ? WIRE.reset(212.5, 22.5) : "") + WIRE.more(238, 22) +
 					// The scope, and the button
-					words([0, 57], "Save for:") + WIRE.popup(60, 42, 120, this.scopes[scope]) + WIRE.button(192, 42, 54, "Save", !modified ? "dim" : t > 4.96 ? "down" : "") +
+					WIRE.scope(42, this.scopes[scope], !modified ? "dim" : t > 4.96 ? "down" : "") +
 					// The first sliders
 					words([0, 108], "Curve correction") + WIRE.slider(0, 126, value) +
 					words([0, 156], "Keep terminals") + words([0, 178], "Angle", "w-dim") + WIRE.slider(60, 174, 0) +
@@ -998,10 +1048,10 @@
 			},
 			// Open, with its current item over the button, as on the Mac.
 			menu: function (hand) {
-				var lit = Math.floor((hand[1] - 42) / 22);
-				return box(48, 36, 138, 144, 9, "b-face p-line") + this.scopes.map(function (name, i) {
+				var lit = Math.floor((hand[1] - 42) / 22), width = widest(this.scopes, 138, 36);
+				return box(48, 36, width, 144, 9, "b-face p-line") + this.scopes.map(function (name, i) {
 					var y = 42 + 22 * i;
-					return (i === lit ? box(53, y, 128, 22, 5, "m-blue") : "") +
+					return (i === lit ? box(53, y, width - 10, 22, 5, "m-blue") : "") +
 						(i === 0 ? tag("path", { d: "M58.5 53.5L61.5 57L67 49.5", "class": i === lit ? "w-line-lit" : "w-line" }) : "") +
 						words([72, y + 15], name, i > 3 ? "w-dim" : i === lit ? "w-lit" : "");
 				}).join("");
@@ -1018,12 +1068,15 @@
 			views: [[260, 125, 620, 270]],
 			slim: [170, 109, 364, 300],
 			canvas: function (data, s, px, slim) {
-				var t = s.t, width = slim ? 340 : 520, left = slim ? 104 : 124;
-				var typed = "Italify".slice(0, Math.round(7 * part(t, 1))), field = [slim ? 184 : 344, 12, slim ? 144 : 164];
+				var t = s.t, width = slim ? 340 : 520, left = 32 + widest(["Install", "Remove"], slim ? 72 : 92, 20), search = widthOf("Search");
+				var typed = "Italify".slice(0, Math.round(7 * part(t, 1))), field = [slim ? 184 : 344, 12];
+				// A long title takes room from the field, down to its “Search”.
+				field[0] = Math.max(field[0], Math.min(82 + widthOf("Plugin Manager", 13, true), width - 46 - search));
+				field[2] = width - 12 - field[0];
 				var stops = [[width - 90, 170], [width - 34, 26], [width - 34, 26], [62, 80], [62, 80]], i = Math.min(stops.length - 2, Math.floor(t));
 				var held = (t > 0.96 && t < 1.04) || (t > 2.96 && t < 3.2);
 				return box(-300, -300, 1200, 900, 0, "w-ground") + box(0, 0, width, 250, 14, "b-face p-line") +
-					[0, 1, 2].map(function (n) { return dot([20 + 16 * n, 23], 5, "w-line-dim"); }).join("") + words([72, 27.5], "Plugin Manager", "w-strong") +
+					[0, 1, 2].map(function (n) { return dot([20 + 16 * n, 23], 5, "w-line-dim"); }).join("") + words([72, 27.5], clipped("Plugin Manager", field[0] - 80, 13, true), "w-strong") +
 					box(field[0], field[1], field[2], 22, 6, t > 0.98 ? "m-blue-line" : "w-line-dim") + dot([field[0] + 12, 22], 4, "w-line-dim") + line([field[0] + 15, 25], [field[0] + 18, 28], "w-line-dim") +
 					words([field[0] + 26, 27.5], typed || (t < 0.98 ? "Search" : ""), typed ? "" : "w-dim") +
 					line([0, 46], [width, 46], "f-handle") +
@@ -1037,8 +1090,8 @@
 				}).join("");
 			},
 			entry: function (t, left, width, slim) {
-				var lines = slim ? ["Italify is your solution to", "optically corrected obliques."] : ["Italify is your solution to optically corrected obliques."];
-				var frame = [left, 92 + 18 * lines.length, width - left - 16, slim ? 104 : 122], scale = slim ? 0.062 : 0.093;
+				var lines = wrapped("Italify is your solution to optically corrected obliques.", width - left - 48);
+				var frame = [left, 92 + 18 * lines.length, width - left - 16, 140 - 18 * lines.length], scale = slim ? 0.062 : 0.093;
 				return WIRE.button(16, 64, left - 32, t > 3.5 ? "Remove" : "Install", t > 3.5 ? "" : t > 2.98 ? "down" : "main") +
 					words([left, 80], "Italify", "w-strong", "start", 15) + lines.map(function (content, i) { return words([left, 100 + 18 * i], content); }).join("") +
 					box(frame[0], frame[1], frame[2], frame[3], 6, "w-line-dim") +
@@ -1066,14 +1119,16 @@
 					at(slim ? -331 : 0, 0, (t > 0.98 && t < 2.02 ? this.menu(hand) : "") + pointer(hand, px, held));
 			},
 			palette: function (chosen, open) {
+				var x = this.popupAt();
 				return box(400, 0, 240, 218, 10, "f-plate") + tag("path", { d: "M413 15l4 4l4 -4", "class": "w-line" }) + words([428, 21.5], "Italify Groups", "w-strong") +
 					line([412, 34], [628, 34], "f-handle") + words([412, 56], "8 glyphs selected", "w-strong") +
-					words([412, 84], "Group:") + WIRE.popup(458, 69, 170, chosen ? "Diagonals" : "None") +
+					words([412, 84], "Group:") + WIRE.popup(x, 69, 628 - x, chosen ? "Diagonals" : "None") +
 					box(412, 104, 216, 102, 5, "w-line-dim") + this.groups.map(function (name, i) {
 						var lit = open && i === 1;
 						return (lit ? box(417, 109 + 23 * i, 206, 22, 5, "m-blue") : "") + words([426, 124 + 23 * i], name, lit ? "w-lit" : "");
 					}).join("");
 			},
+			popupAt: function () { return Math.max(458, 419 + widthOf("Group:")); },
 			menu: function (hand) {
 				var lit = Math.floor((hand[1] - 69) / 22);
 				return box(446, 63, 194, 132, 9, "b-face p-line") + line([458, 162], [628, 162], "f-handle") + ["None"].concat(this.groups, "New Group…").map(function (name, i) {
@@ -1095,8 +1150,16 @@
 					row(22, "", ["Curve", "Term. ∠", "Term. ↔", "Diagonal", "Stem"], "w-dim") +
 					row(44, "Font", font) + line([16, 54], [362, 54], "f-handle") +
 					row(74, "Thin", font, "w-dim") + row(96, "Black", ["60%", "0%", "100%", "80%", "0%"]) + line([16, 108], [362, 108], "f-handle") +
-					words([16, 132], "Glyphs", "w-strong") + box(16, 142, 346, 56, 5, "w-line-dim") + words([26, 161], "K M N V W X Y Z") +
-					WIRE.button(16, 212, 118, "Open in new Tab") + WIRE.button(142, 212, 76, "Rename…") + WIRE.button(226, 212, 68, "Delete…") + WIRE.button(308, 212, 54, "Save", "main");
+					words([16, 132], localized("Glyphs", "of a group"), "w-strong") + words([26, 161], "K M N V W X Y Z") + this.buttons();
+			},
+			// In one row, or where the texts are too long for it, the first one
+			// in a row of its own, at the expense of the list above.
+			buttons: function () {
+				function row(right, y, list) { return WIRE.buttons(right, y, list, 8); }
+				var tab = { width: 118, content: "Open in new Tab" }, others = [{ width: 76, content: "Rename…" }, { width: 68, content: "Delete…" }];
+				var save = row(362, 212, [{ width: 54, content: "Save", look: "main" }]), all = row(0, 0, [tab].concat(others)), apart = all.width + 30 > save.x;
+				return box(16, 142, 346, apart ? 30 : 56, 5, "w-line-dim") + save.drawing +
+					(apart ? row(16 + row(0, 0, [tab]).width, 180, [tab]).drawing + row(16 + row(0, 0, others).width, 212, others).drawing : row(16 + all.width, 212, [tab].concat(others)).drawing);
 			},
 		}),
 
@@ -1104,7 +1167,7 @@
 			data: "curves",
 			tour: [{ t: 0 }, { t: 1 }, { t: 2 }, { t: 3 }],
 			hold: [700, 200, 900, 1200],
-			views: [[391, -430, 380]],
+			views: [[391, -430, 380, 304]],
 			canvas: function (data, s, px) {
 				var p = onCurve(data, -440), flipped = s.t > 1.02, arrow = [p[0], p[1] + 24 * px];
 				var sway = 14 * px * Math.sin((flipped ? part(s.t / 2, 0.51) * 2.05 : part(s.t, 0)) * Math.PI * 2);
@@ -1313,17 +1376,24 @@
 	function bulk(data, item, glyph) {
 		return step({ data: data, view: [320, 126, 660, 272], slim: [170, 104, 356, 226], hold: [700, 150, 150, 150, 100, 2600, 0], draw: function (all, t, px, slim) {
 			var width = slim ? 340 : 640, cell = (width - 20) / 3, height = slim ? 162 : 212, scale = slim ? 0.145 : 0.23, open = t > 0.96 && t < 3.99;
-			var row = item === "Tag Diagonals" ? 0 : 1;
-			var hand = along([[width - 60, height - 10], [92, 16], [60, 94], [160, 75], [250, 75 + 22 * row], [300, height - 10]], t);
+			var items = ["Tag Diagonals", "Link Anchors"], row = items.indexOf(item), last = widest(items, 128, 26);
+			// The bar as in English, or further apart. The menus hang from its
+			// “Glyph”; where they don’t fit then, the bar starts later.
+			var bar = ["File", "Edit", localized("Glyph", "menu"), "Path"], x = [12, 42, 79, 128];
+			function spread() { for (var i = 1; i < 4; i++) x[i] = Math.max(x[i], x[i - 1] + widthOf(bar[i - 1]) + [0, 10, 15, 17][i]); }
+			spread();
+			if (x[2] + 99 + last > width + 6) { bar[0] = ""; x = [12, 12, 79, 128]; spread(); }
+			var by = x[2] - 79;
+			var hand = along([[width - 60, height - 10], [92 + by, 16], [60 + by, 94], [160 + by, 75], [250 + by, 75 + 22 * row], [300, height - 10]], t);
 			return all.map(function (one, i) {
 				var x = i * (cell + 10), s = scale, middle = x + cell / 2;
 				return box(x, 38, cell, height, 10, "w-cell") + box(x, 38, cell, height, 10, "m-blue-line") +
 					moved(middle - one.width / 2 * s, 38 + height * (glyphHeight(one) > 600 ? 0.9 : 0.8), s, glyph(one, i, Math.min(1, part(t, 4 + 0.25 * i) / 0.5), px / s));
 			}).join("") +
-				words([12, 20], "File", "w-dim") + words([42, 20], "Edit", "w-dim") + (open ? box(72, 5, 48, 22, 5, "m-blue") : "") + words([79, 20], "Glyph", open ? "w-lit" : "") + words([128, 20], "Path", "w-dim") +
-				(open ? menu(4, 30, 104, [58, 40, "Italify ›"], t > 1.8 ? 2 : -1) : "") +
-				(open && t > 1.96 ? menu(102, 36, 82, [50, "Auto ›", 44], t > 2.6 ? 1 : -1) : "") +
-				(open && t > 2.96 ? menu(178, 58, 128, ["Tag Diagonals", "Link Anchors"], t > 3.5 ? row : -1) : "") +
+				(open ? box(x[2] - 7, 5, widthOf(bar[2]) + 16, 22, 5, "m-blue") : "") + bar.map(function (name, i) { return words([x[i], 20], name, i !== 2 ? "w-dim" : open ? "w-lit" : ""); }).join("") +
+				(open ? menu(4 + by, 30, 104, [58, 40, "Italify ›"], t > 1.8 ? 2 : -1) : "") +
+				(open && t > 1.96 ? menu(102 + by, 36, 82, [50, "Auto ›", 44], t > 2.6 ? 1 : -1) : "") +
+				(open && t > 2.96 ? menu(178 + by, 58, last, items, t > 3.5 ? row : -1) : "") +
 				pointer(hand, px, (t > 0.94 && t < 1.06) || (t > 3.94 && t < 4.06));
 		} });
 	}
@@ -1538,7 +1608,7 @@
 						words([0, 106], "Curve correction") + WIRE.slider(0, 122, 70 * drags[0]) +
 						words([0, 152], "Keep terminals") + words([0, 174], "Angle", "w-dim") + WIRE.slider(60, 170, 40 * drags[2]) + words([0, 204], "Position", "w-dim") + WIRE.slider(60, 200, 50 * drags[1]) +
 						words([0, 234], "Diagonal correction") + WIRE.slider(0, 250, 80 * drags[3]) + WIRE.rule(276) +
-						WIRE.button(102, 300, 66, "Cancel") + WIRE.button(180, 300, 66, "Apply", "main") + pointer(hand, px, held)));
+						WIRE.buttons(246, 300, [{ width: 66, content: "Cancel" }, { width: 66, content: "Apply", look: "main" }]).drawing + pointer(hand, px, held)));
 			},
 		}),
 
@@ -1566,7 +1636,11 @@
 		"flow-unlink": step({ data: [], view: [320, 134, 660, 275], slim: [178, 113, 356, 223], hold: [900, 300, 300, 600, 250, 2600, 0], draw: function (data, t, px, slim, frame) {
 			var from = slim ? [12, 44, 96] : [60, 59, 130], to = slim ? [166, 6, 180] : [300, 14, 214], s = to[2] / 760, own = part(t, 3.05) / 0.95 > 0 ? Math.min(1, (t - 3.05) / 0.3) : 0;
 			// Where it is right-clicked, the item, the button, and halfway along the left edge.
-			var spot = slim ? [212, 92] : [462, 128], ask = slim ? [96, 34] : [272, 56], item = [spot[0] + 74, spot[1] + 42], unlink = [ask[0] + 206, ask[1] + 106];
+			var spot = slim ? [212, 92] : [462, 128], item = [spot[0] + 74, spot[1] + 42];
+			// The question grows with its text, and stays inside the pane.
+			var buttons = [{ width: 70, content: "Cancel" }, { width: 66, content: "Unlink", look: t > 2.96 ? "down" : "main" }], size = Math.max(252, WIRE.buttons(0, 0, buttons, 8).width + 32);
+			var title = wrapped("Unlink the diagonals from Regular?", size - 24, 13, true), body = wrapped("Changes in Regular will no longer be applied in this layer.", size - 32, 12), more = 17 * (title.length - 1) + 16 * (body.length - 2);
+			var ask = [Math.min(slim ? 96 : 272, frame[2] - 8 - size), (slim ? 34 : 56) - more / 2], unlink = [ask[0] + size - 46, ask[1] + more + 106];
 			var v = points(vee(165).commands, vee(165).upright).on, edge = mix(v[5], v[6], 0.5);
 			edge = [to[0] + to[2] / 2 + (edge[0] - 270) * s, to[1] + to[2] / 2 + (edge[1] + 248) * s];
 			function layer(left) { return master(to[0], to[1], to[2], 165, 1, false, px, left); }
@@ -1575,9 +1649,10 @@
 				'<g class="m-linked">' + layer() + "</g>" + (own ? faded(own, layer({ edge: t > 3.98 ? [5, 6] : null, anchored: after(t, 4) })) : "") +
 				words([to[0] + to[2] / 2, to[1] + to[2] + 20], "Bold", "", "middle") +
 				(t > 1.02 && t < 2.02 ? menu(spot[0], spot[1], 140, ["#Source: Regular", "✓Diagonals", 84, 62], t > 1.7 ? 1 : -1) : "") +
-				(t >= 2.02 && t < 3.04 ? box(ask[0], ask[1], 252, 128, 12, "b-face p-line") + words([ask[0] + 16, ask[1] + 27], "Unlink the diagonals from Regular?", "w-strong") +
-					words([ask[0] + 16, ask[1] + 50], "Changes in Regular will no longer be", "", "start", 12) + words([ask[0] + 16, ask[1] + 66], "applied in this layer.", "", "start", 12) +
-					WIRE.button(ask[0] + 92, ask[1] + 92, 70, "Cancel") + WIRE.button(ask[0] + 170, ask[1] + 92, 66, "Unlink", t > 2.96 ? "down" : "main") : "") +
+				(t >= 2.02 && t < 3.04 ? box(ask[0], ask[1], size, 128 + more, 12, "b-face p-line") +
+					title.map(function (line, i) { return words([ask[0] + 16, ask[1] + 27 + 17 * i], line, "w-strong"); }).join("") +
+					body.map(function (line, i) { return words([ask[0] + 16, ask[1] + 33 + 17 * title.length + 16 * i], line, "", "start", 12); }).join("") +
+					WIRE.buttons(ask[0] + size - 16, ask[1] + 92 + more, buttons, 8).drawing : "") +
 				faded(own, keycap("A", frame, px, pressed(t, 4))) +
 				pointer(along([[to[0] + 14, to[1] + to[2] - 14], spot, item, unlink, edge, [edge[0] - 26, edge[1] + 60]], t), px, [1, 2, 3, 4].some(function (stop) { return Math.abs(t - stop) < 0.05; }));
 		} }),
@@ -1598,7 +1673,7 @@
 		"flow-apply": step({ data: "nova", view: [150, 120, 320, 256], hold: [900, 200, 2600, 0], draw: function (data, t, px) {
 			var slant = part(t, 1);
 			return box(8, 14, 284, 150, 14, "b-face p-line") + moved(150, 122, 0.118, nova(data, slant, CORRECTED, 0, 0)) +
-				words([24, 200], after(t, 1) ? "Regular Italic" : "Regular", "w-dim") + WIRE.button(218, 185, 74, "Apply", t > 0.96 && t < 1.15 ? "down" : "main") + pointer(along([[180, 226], [262, 198], [280, 222]], t), px, t > 0.94 && t < 1.15);
+				words([24, 200], after(t, 1) ? "Regular Italic" : "Regular", "w-dim") + WIRE.buttons(292, 185, [{ width: 74, content: "Apply", look: t > 0.96 && t < 1.15 ? "down" : "main" }]).drawing + pointer(along([[180, 226], [262, 198], [280, 222]], t), px, t > 0.94 && t < 1.15);
 		} }),
 		"flow-export": step({ data: "nova", view: [150, 128, 320, 256], hold: [900, 2600, 0], draw: function (data, t, px) {
 			var out = part(t, 0);
@@ -1676,7 +1751,7 @@
 		if (!def || root.dataset.ready) return;
 		root.dataset.ready = "true";
 		var names = [].concat(def.data);
-		Promise.all(names.map(load)).then(function (all) { build(root, def, Array.isArray(def.data) ? all : all[0]); })
+		Promise.all([Promise.all(names.map(load)), measurable]).then(function (ready) { build(root, def, Array.isArray(def.data) ? ready[0] : ready[0][0]); })
 			.catch(function (error) { console.error("italify-figures:", error); root.classList.add("fig-failed"); });
 	}
 
@@ -1691,11 +1766,13 @@
 		var specs = def.panes || [{ kind: "canvas", label: labels[0] }, { kind: "result", label: labels[1] }];
 		var caption = root.querySelector("figcaption");
 		root.querySelector(".fig-panes").dataset.count = specs.length;
+		// The shape of a pane where there is room, as in styles.css.
+		var usual = root.closest(".showcase") ? 1.3 : specs.length > 2 ? 1 : 1.25;
 		var panes = specs.map(function (spec, i) {
 			var pane = document.createElement("div");
 			pane.className = "fig-pane fig-pane-" + spec.kind;
-			pane.innerHTML = (spec.label ? '<span class="fig-pane-label">' + spec.label + "</span>" : "") + '<svg role="img"></svg>';
-			pane.querySelector("svg").setAttribute("aria-label", spec.label || root.dataset.alt || (caption ? caption.textContent : ""));
+			pane.innerHTML = (spec.label ? '<span class="fig-pane-label">' + localized(spec.label) + "</span>" : "") + '<svg role="img"></svg>';
+			pane.querySelector("svg").setAttribute("aria-label", localized(spec.label || "") || root.dataset.alt || (caption ? caption.textContent : ""));
 			root.querySelector(".fig-panes").appendChild(pane);
 			return { kind: spec.kind, svg: pane.querySelector("svg"), view: views[i] };
 		});
@@ -1706,7 +1783,9 @@
 				if (!w || !h) return;
 				var slim = !!def.slim && w < 520, view = slim ? def.slim : pane.view;
 				var width = Math.max(view[2], (view[3] || 0) * w / h), height = width * h / w;
-				var left = view[0] - width / 2, top = view[1] - height / 2;
+				// A view without a height is a close-up. In a flatter pane, on a
+				// phone, it loses its lower part: what matters is at the top.
+				var left = view[0] - width / 2, top = view[1] - Math.max(height, view[3] ? 0 : width / usual) / 2;
 				pane.svg.setAttribute("viewBox", [left, top, width, height].map(n).join(" "));
 				pane.svg.innerHTML = def[pane.kind](data, state, width / w, slim, [left, top, left + width, top + height]);
 			});
@@ -1745,8 +1824,8 @@
 				var key = document.createElement("button");
 				key.type = "button";
 				key.className = "fig-key";
-				key.textContent = c.key;
-				key.setAttribute("aria-label", c.label || c.key);
+				key.textContent = localized(c.key);
+				key.setAttribute("aria-label", localized(c.label || c.key));
 				key.addEventListener("click", function () {
 					pause();
 					var target = {};
@@ -1757,7 +1836,7 @@
 				row.appendChild(key);
 			}
 			var label = document.createElement("label");
-			label.textContent = c.label || "";
+			label.textContent = localized(c.label || "");
 			if (c.check) label.htmlFor = check.id;
 			if (c.label) row.appendChild(label);
 			if (c.max !== undefined) {
@@ -1836,7 +1915,7 @@
 		function setPlaying(on) {
 			playing = on;
 			toggle.innerHTML = on ? PAUSE : PLAY;
-			toggle.setAttribute("aria-label", on ? "Pause" : "Play");
+			toggle.setAttribute("aria-label", localized(on ? "Pause" : "Play"));
 		}
 		function pause() { halt(); setPlaying(false); }
 		function play() { halt(); setPlaying(true); next(); }
@@ -1881,7 +1960,7 @@
 				angle: { rows: [36, 72], draw: function () { return words([0, 60], "Angle") + WIRE.reset(150, 55.5) + WIRE.field(167, 44, 52, "10°") + WIRE.lock(238, 54); } },
 				"generate-from": { rows: [72, 108], draw: function () { return WIRE.check(88, false, "Generate from") + WIRE.popup(130, 73, 116, "Regular", true); } },
 				"save-for": { rows: [108, 188], draw: function () {
-					return words([0, 134], "Using <tspan>Font</tspan> parameters.") + WIRE.more(238, 129) + words([0, 164], "Save for:") + WIRE.popup(60, 149, 120, "Font") + WIRE.button(192, 149, 54, "Save", "dim");
+					return words([0, 134], "Using <tspan>Font</tspan> parameters.") + WIRE.more(238, 129) + WIRE.scope(149, "Font", "dim");
 				} },
 				"curve-correction": { rows: [188, 244], draw: function () { return words([0, 212], "Curve correction") + WIRE.slider(0, 230, 70); } },
 				"keep-terminals": { rows: [244, 324], draw: function () {
@@ -1891,7 +1970,7 @@
 				"stem-compensation": { rows: [374, 432], draw: function () { return words([0, 390], "Stem compensation") + WIRE.slider(0, 408, 0); } },
 				"keep-extremes": { rows: [432, 472], draw: function () { return WIRE.check(457, true, "Keep nodes on extremes"); } },
 				menu: { rows: [472, 524], to: 60, draw: function () { return WIRE.more(7.5, 493); } },
-				"": { rows: [472, 524], draw: function () { return WIRE.rule(108) + WIRE.rule(188) + WIRE.rule(432) + WIRE.button(102, 482, 66, "Cancel") + WIRE.button(180, 482, 66, "Apply", "main"); } },
+				"": { rows: [472, 524], draw: function () { return WIRE.rule(108) + WIRE.rule(188) + WIRE.rule(432) + WIRE.buttons(246, 482, [{ width: 66, content: "Cancel" }, { width: 66, content: "Apply", look: "main" }]).drawing; } },
 			},
 		},
 	};
@@ -2139,7 +2218,7 @@
 	function init() {
 		document.querySelectorAll("[data-icon]").forEach(function (el) { el.innerHTML = icon(el.dataset.icon); });
 		document.querySelectorAll(".fig[data-figure]").forEach(initFigure);
-		document.querySelectorAll(".explore[data-explore]").forEach(initExplore);
+		measurable.then(function () { document.querySelectorAll(".explore[data-explore]").forEach(initExplore); });
 		document.querySelectorAll(".showcase").forEach(initShowcase);
 		document.querySelectorAll(".carousel").forEach(initCarousel);
 	}

@@ -14,6 +14,69 @@
 			.replace(/"/g, "&quot;");
 	}
 
+	/* ---- Languages ----------------------------------------------------
+	   The handbook exists in several languages: content/handbook/ holds the
+	   English chapters, content/handbook/<code>/ their translations, and
+	   italify-strings.js the words that aren’t in the Markdown. The language
+	   comes from the address (?lang=de) or, without that, is the one chosen
+	   last. The other pages are in English only. */
+	const LANGUAGES = [["en", "English"], ["fr", "Français"], ["es", "Español"], ["de", "Deutsch"]];
+	const inHandbook = !!document.querySelector('main[data-source*="content/handbook/"]');
+	const language = inHandbook ? findLanguage() : "en";
+
+	function isLanguage(code) {
+		return LANGUAGES.some(function (l) { return l[0] === code; });
+	}
+	function storedLanguage() {
+		try { return localStorage.getItem("italify-language"); } catch (e) { return null; }
+	}
+	function storeLanguage(code) {
+		try { localStorage.setItem("italify-language", code); } catch (e) {}
+	}
+	function findLanguage() {
+		const asked = new URLSearchParams(location.search).get("lang"), stored = storedLanguage();
+		// Going back to a page, the choice made since then counts.
+		const visit = performance.getEntriesByType("navigation")[0];
+		const returning = !!visit && visit.type === "back_forward";
+		const code = [returning ? stored : asked, stored, asked].find(isLanguage) || "en";
+		if (asked) storeLanguage(code);
+		return code;
+	}
+	// This page’s address in a language, for sharing.
+	function addressIn(code) {
+		const url = new URL(location.href);
+		if (code === "en") url.searchParams.delete("lang");
+		else url.searchParams.set("lang", code);
+		return url;
+	}
+
+	// A text of the page or the figures in the reader’s language. `context`
+	// tells apart what is one word in English only.
+	function localized(text, context) {
+		const strings = window.ITALIFY_STRINGS;
+		if (language === "en" || !strings) return text;
+		const entry = strings.texts[context ? text + " (" + context + ")" : text];
+		return entry ? entry[strings.languages.indexOf(language)] || text : text;
+	}
+	window.italifyLocalized = localized; // for italify-figures.js
+
+	// The header, the footer and the title, which the page has in English.
+	function localizePage() {
+		if (language === "en") return;
+		document.documentElement.lang = language;
+		document.title = document.title.split(" – ").map(function (part) { return localized(part); }).join(" – ");
+		document.querySelectorAll("header.site, footer").forEach(function (root) {
+			const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+			while (walker.nextNode()) {
+				const text = walker.currentNode.nodeValue.trim();
+				if (text) walker.currentNode.nodeValue = walker.currentNode.nodeValue.replace(text, localized(text));
+			}
+			root.querySelectorAll("[aria-label]").forEach(function (el) {
+				el.setAttribute("aria-label", localized(el.getAttribute("aria-label")));
+			});
+		});
+	}
+
 	function inline(md) {
 		return marked.parseInline(md);
 	}
@@ -574,11 +637,11 @@
 
 		var nav = document.createElement("nav");
 		nav.className = "toc handbook-toc";
-		nav.setAttribute("aria-label", "Handbook contents");
+		nav.setAttribute("aria-label", localized("Handbook contents"));
 		var home = document.createElement("a");
 		home.className = "toc-home";
 		home.href = "./";
-		home.textContent = "Contents";
+		home.textContent = localized("Contents");
 		nav.appendChild(home);
 
 		var list = document.createElement("ol");
@@ -586,7 +649,7 @@
 			var li = document.createElement("li");
 			var a = document.createElement("a");
 			a.href = chapter.slug + ext;
-			a.textContent = chapter.title;
+			a.textContent = localized(chapter.title);
 			li.appendChild(a);
 			if (chapter.slug === slug) {
 				li.className = "toc-current";
@@ -635,14 +698,14 @@
 			if (!chapter) return "<span></span>";
 			return '<a class="' + cls + '" href="' + chapter.slug + ext + '">' +
 				'<span class="page-nav-label">' + label + "</span>" +
-				escapeHtml(chapter.title) + "</a>";
+				escapeHtml(localized(chapter.title)) + "</a>";
 		}
 		var nav = document.createElement("nav");
 		nav.className = "page-nav";
-		nav.setAttribute("aria-label", "Chapter navigation");
+		nav.setAttribute("aria-label", localized("Chapter navigation"));
 		nav.innerHTML =
-			link(HANDBOOK_CHAPTERS[index - 1], "page-nav-prev", "← Previous") +
-			link(HANDBOOK_CHAPTERS[index + 1], "page-nav-next", "Next →");
+			link(HANDBOOK_CHAPTERS[index - 1], "page-nav-prev", localized("← Previous")) +
+			link(HANDBOOK_CHAPTERS[index + 1], "page-nav-next", localized("Next →"));
 		main.appendChild(nav);
 	}
 
@@ -721,7 +784,7 @@
 
 		const sheet = document.createElement("dialog");
 		sheet.className = "toc-sheet";
-		sheet.setAttribute("aria-label", "Contents");
+		sheet.setAttribute("aria-label", localized("Contents"));
 		function list(links) {
 			const ul = document.createElement("ul");
 			if (links.length > 8) ul.className = "is-long";
@@ -741,11 +804,11 @@
 		const top = document.createElement("div");
 		top.className = "toc-sheet-top";
 		const h1 = heading.querySelector("h1");
-		top.appendChild(title(h1 ? h1.textContent.trim() : "Contents"));
+		top.appendChild(title(h1 ? h1.textContent.trim() : localized("Contents")));
 		const close = document.createElement("button");
 		close.type = "button";
 		close.className = "toc-sheet-close";
-		close.setAttribute("aria-label", "Close");
+		close.setAttribute("aria-label", localized("Close"));
 		close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5"/></svg>';
 		close.addEventListener("click", function () { sheet.close(); });
 		top.appendChild(close);
@@ -754,7 +817,7 @@
 		if (sections.length) body.appendChild(list(sections));
 		if (chapters.length) {
 			const all = home.cloneNode(false);
-			all.textContent = "All chapters";
+			all.textContent = localized("All chapters");
 			body.append(title(all), list(chapters));
 		}
 		sheet.append(top, body);
@@ -790,10 +853,10 @@
 			links.forEach(function (link, i) {
 				if (i === here) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
 			});
-			const name = here < 0 ? "Contents" : links[here].textContent;
+			const name = here < 0 ? localized("Contents") : links[here].textContent;
 			if (label.textContent === name) return;
 			label.textContent = name;
-			button.setAttribute("aria-label", here < 0 ? name : "Contents: " + name);
+			button.setAttribute("aria-label", here < 0 ? name : localized("Contents") + ": " + name);
 		}
 		function schedule() {
 			if (ticking) return;
@@ -938,7 +1001,7 @@
 
 		function sync() {
 			var dark = root.getAttribute("data-theme") === "dark";
-			var label = dark ? "Switch to light mode" : "Switch to dark mode";
+			var label = localized(dark ? "Switch to light mode" : "Switch to dark mode");
 			btn.setAttribute("aria-label", label);
 			btn.setAttribute("title", label);
 			btn.setAttribute("aria-pressed", dark ? "true" : "false");
@@ -955,12 +1018,33 @@
 
 	/* ---- Boot --------------------------------------------------------- */
 
+	// To the section in the address – and to it again while the figures above
+	// it arrive and take up their room, until the reader takes over.
+	function scrollToSection(main) {
+		const target = document.getElementById(location.hash.slice(1));
+		if (!target) return;
+		target.scrollIntoView();
+		if (!window.ResizeObserver) return;
+		const observer = new ResizeObserver(function () { target.scrollIntoView(); });
+		function stop() { observer.disconnect(); }
+		observer.observe(main);
+		["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (type) {
+			window.addEventListener(type, stop, { once: true, passive: true });
+		});
+		setTimeout(stop, 3000);
+	}
+
 	async function render() {
 		const main = document.querySelector("main[data-source]");
 		if (!main) return;
 		try {
 			// no-cache: always revalidate so edits to the .md show on reload
-			const response = await fetch(main.dataset.source, { cache: "no-cache" });
+			let response = await fetch(main.dataset.source.replace(/handbook\/(?=[\w-]+\.md$)/, language === "en" ? "$&" : "$&" + language + "/"), { cache: "no-cache" });
+			// A chapter that isn’t translated yet is shown in English.
+			if (response.status === 404 && language !== "en") {
+				response = await fetch(main.dataset.source, { cache: "no-cache" });
+				main.lang = "en";
+			}
 			if (!response.ok) throw new Error(response.status + " " + response.statusText);
 			const markdown = await response.text();
 			main.innerHTML = marked.parse(preprocess(markdown));
@@ -979,10 +1063,7 @@
 			// freshly rendered DOM, whichever load order won.
 			window.__italifyContentRendered = true;
 			document.dispatchEvent(new CustomEvent("italify:rendered"));
-			if (location.hash) {
-				const target = document.getElementById(location.hash.slice(1));
-				if (target) target.scrollIntoView();
-			}
+			scrollToSection(main);
 		} catch (error) {
 			main.innerHTML =
 				"<section><h1>Couldn’t load the page content.</h1>" +
@@ -1090,6 +1171,95 @@
 		});
 	}
 
+	// The handbook’s languages, beside the wordmark: small capitals as high
+	// as its x-height (styles.css, .lang-switch). Only the handbook has them.
+	// The switch fades in on the way into it, and out on the way to another
+	// page.
+	function initLanguageSwitch() {
+		const mark = document.querySelector("header.site .wordmark");
+		if (!mark) return;
+		let cameFromHandbook = false;
+		try { cameFromHandbook = sessionStorage.getItem("italify-from-handbook") === "yes"; } catch (e) {}
+		window.addEventListener("pagehide", function () {
+			try { sessionStorage.setItem("italify-from-handbook", inHandbook ? "yes" : "no"); } catch (e) {}
+		});
+		if (!inHandbook && !cameFromHandbook) return;
+
+		const shown = inHandbook ? language : [storedLanguage()].find(isLanguage) || "en";
+		const root = document.createElement("div");
+		root.className = "lang-switch" + (inHandbook && !cameFromHandbook ? " is-away" : "");
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = "lang-button";
+		button.setAttribute("aria-expanded", "false");
+		button.setAttribute("aria-controls", "lang-menu");
+		const menu = document.createElement("ul");
+		menu.className = "lang-menu";
+		menu.id = "lang-menu";
+		LANGUAGES.forEach(function (l) {
+			const item = document.createElement("li"), link = document.createElement("a");
+			link.href = addressIn(l[0]);
+			link.lang = link.hreflang = l[0];
+			link.textContent = l[0];
+			link.setAttribute("aria-label", l[1]);
+			if (l[0] === shown) {
+				link.setAttribute("aria-current", "true");
+				button.innerHTML = '<span>' + l[0] + '</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1"/></svg>';
+				button.setAttribute("aria-label", localized("Language") + ": " + l[1]);
+			}
+			link.addEventListener("click", function (event) {
+				if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+				event.preventDefault();
+				setOpen(false);
+				if (l[0] !== language) switchTo(l[0]);
+			});
+			item.appendChild(link);
+			menu.appendChild(item);
+		});
+		root.append(button, menu);
+		mark.after(root);
+		// Two frames on, so that the change is a transition.
+		requestAnimationFrame(function () {
+			requestAnimationFrame(function () { root.classList.toggle("is-away", !inHandbook); });
+		});
+		if (!inHandbook) {
+			root.inert = true;
+			setTimeout(function () { root.remove(); }, 600);
+			return;
+		}
+
+		function setOpen(open) {
+			root.classList.toggle("is-open", open);
+			button.setAttribute("aria-expanded", open ? "true" : "false");
+		}
+		// The same page in the other language, at the section being read.
+		function switchTo(code) {
+			storeLanguage(code);
+			const url = addressIn(code);
+			url.hash = Array.from(document.querySelectorAll("main :is(h2, h3, h4)[id]")).reduce(function (here, heading) {
+				return heading.getBoundingClientRect().top <= window.innerHeight / 3 ? heading.id : here;
+			}, "");
+			location.replace(url);
+		}
+		button.addEventListener("click", function () { setOpen(!root.classList.contains("is-open")); });
+		root.addEventListener("focusout", function (event) {
+			if (event.relatedTarget && !root.contains(event.relatedTarget)) setOpen(false);
+		});
+		document.addEventListener("pointerdown", function (event) {
+			if (!root.contains(event.target)) setOpen(false);
+		});
+		document.addEventListener("keydown", function (event) {
+			if (event.key !== "Escape" || !root.classList.contains("is-open")) return;
+			setOpen(false);
+			button.focus();
+		});
+		// Kept in the browser’s memory while another language was chosen.
+		window.addEventListener("pageshow", function (event) {
+			const stored = storedLanguage();
+			if (event.persisted && isLanguage(stored) && stored !== language) location.replace(addressIn(stored));
+		});
+	}
+
 	// Hand-written documentation pages (<main class="doc"> without a
 	// data-source: the trial and purchase pages) get the same layout as
 	// the Markdown ones, straight away.
@@ -1099,6 +1269,9 @@
 	}
 
 	function boot() {
+		localizePage();
+		if (inHandbook) history.replaceState(history.state, "", addressIn(language));
+		initLanguageSwitch();
 		initThemeToggle();
 		initNavMenu();
 		initHeaderScroll();

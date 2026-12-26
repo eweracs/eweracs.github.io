@@ -205,6 +205,144 @@ header.site .column {
 	filter: brightness(0) invert(1);
 }
 
+/* The handbook’s languages (main.js, initLanguageSwitch): a menu beside the
+   wordmark, in small capitals as high as its x-height and on its baseline.
+   The x-height is 500 of the drawing’s 903 units, Fizz’s small capitals
+   are 0.498 em high: 500 / 903 / 0.498 = 1.112 times the wordmark. */
+.lang-switch {
+	--wordmark-height: 26px;
+	position: relative;
+	margin: 0 auto 0 14px;
+	font-size: calc(var(--wordmark-height) * 1.112);
+	line-height: var(--wordmark-height);
+	transition:
+		font-size 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		line-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		opacity 0.3s ease,
+		visibility 0s;
+}
+
+/* Every other page: faded out, and out of the tab order. */
+.lang-switch.is-away {
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.3s ease, visibility 0s 0.3s;
+}
+
+.lang-button {
+	display: flex;
+	align-items: center;
+	gap: 0.28em;
+	padding: 0;
+	background: none;
+	border: none;
+	color: var(--color-secondary);
+	font: inherit;
+	cursor: pointer;
+}
+
+.lang-button span,
+.lang-menu a {
+	text-transform: lowercase;
+	font-feature-settings: "smcp";
+	letter-spacing: 0.02em;
+}
+
+.lang-button span {
+	transform: translateY(-0.024em);
+}
+
+/* Short of room, the row of links moves closer. */
+@media (min-width: 701px) and (max-width: 820px) {
+	.lang-switch ~ nav.site-nav a {
+		margin-left: 11px;
+		font-size: 17px;
+	}
+}
+
+.lang-button svg {
+	width: 0.36em;
+	overflow: visible;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lang-switch.is-open svg {
+	transform: rotate(180deg);
+}
+
+.lang-button:hover,
+.lang-switch.is-open .lang-button {
+	color: var(--color-primary);
+}
+
+.lang-button:focus-visible {
+	outline: 2px solid var(--color-link);
+	outline-offset: 4px;
+}
+
+.lang-menu {
+	position: absolute;
+	top: calc(100% + 14px);
+	left: -23px;
+	margin: 0;
+	padding: 8px;
+	list-style: none;
+	border: 1px solid var(--color-border);
+	border-radius: 14px;
+	background: var(--color-surface);
+	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-6px);
+	transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s 0.18s;
+}
+
+.lang-switch.is-open .lang-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+}
+
+.lang-menu li {
+	margin: 0;
+}
+
+.lang-menu a {
+	display: block;
+	padding: 4px 14px 7px;
+	border-radius: var(--rounded-md);
+	color: var(--color-secondary);
+	line-height: 32px;
+	text-decoration: none;
+}
+
+.lang-menu a:hover {
+	background: var(--color-muted);
+	color: var(--color-primary);
+}
+
+.lang-menu a[aria-current] {
+	color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lang-switch {
+		transition: opacity 0.3s ease, visibility 0s;
+	}
+
+	.lang-button svg,
+	.lang-menu,
+	.lang-switch.is-open .lang-menu {
+		transition: none;
+	}
+}
+
 nav.site-nav a {
 	margin-left: var(--space-md);
 	color: var(--color-primary);
@@ -1306,6 +1444,10 @@ main.landing > section,
 
 	.page-landing header.site.is-top .wordmark-logo {
 		height: 30px;
+	}
+
+	.page-landing header.site.is-top .lang-switch {
+		--wordmark-height: 30px;
 	}
 
 	/* The home page's small wordmark is hidden at the top (below), so it
@@ -2793,6 +2935,17 @@ main.doc {
 	white-space: nowrap;
 }
 
+/* The longer labels of a translation may break on a phone. */
+@media (max-width: 700px) {
+	html:not([lang="en"]) .fig-control label {
+		white-space: normal;
+	}
+
+	html:not([lang="en"]) .fig-control .hero-slider {
+		width: 60px;
+	}
+}
+
 .fig-value {
 	min-width: 3.4em;
 	text-align: right;
@@ -3176,7 +3329,10 @@ main.doc {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.fig-panes[data-count="3"] svg,
+	.fig-panes[data-count="3"] svg {
+		aspect-ratio: 1.4;
+	}
+
 	.fig-gesture .fig-panes svg {
 		aspect-ratio: 1.8;
 	}
