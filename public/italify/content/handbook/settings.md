@@ -15,7 +15,7 @@ The release notes.
 
 ## Licences {#licences}
 
-Paste the key from your licence email – `ITFY-` and eight characters – and click *Add*. You do this once per Mac, with an internet connection.
+Paste the key from your licence email – `ITFY-` and eight characters – and click *Add*. You do this once per Mac. Requires an internet connection.
 
 ```facts
 Macs: Three per seat, one for a trial
@@ -27,7 +27,7 @@ Older licences: A long licence code works in the same field.
 ### Credits and passes {#credits-passes}
 
 ```facts
-Master credit: Activates one master for good. You spend it in the filter dialogue, with *Activate…*. Renaming the master or the file changes nothing.
+Master credit: Activates one master forever. You spend it in the filter dialogue, with *Activate…*. Renaming the master or the file changes nothing.
 Time pass: Covers all masters while it runs. It starts when you click *Start Pass…*, on all Macs of the licence at once. This needs an internet connection.
 Second pass: Starts when the first one ends, so no day is lost.
 Trial: Starts as soon as you enter it.

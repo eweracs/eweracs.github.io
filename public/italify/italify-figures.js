@@ -382,7 +382,7 @@
 			data: "noCurveCorrection",
 			controls: [{ id: "on", key: "N", label: "No Curve Correction", at: 1 }],
 			tour: [{ on: 0 }, { on: 1 }],
-			views: [[370, -110, 330], [320, -110, 330]],
+			views: [[385, -110, 330], [335, -110, 330]],
 			canvas: function (data, s, px) {
 				return canvas(data, px) + (s.on > 0.5 ? this.segment(data, data.upright) : "");
 			},
@@ -404,7 +404,7 @@
 			data: "inktrap",
 			controls: [{ id: "on", key: "I", label: "Inktrap", at: 1 }],
 			tour: [{ on: 0 }, { on: 1 }],
-			views: [[245, -375, 360], [265, -375, 360]],
+			views: [[225, -375, 360], [245, -375, 360]],
 			canvas: function (data, s, px) {
 				var on = points(data.commands, data.upright).on;
 				var a = on[data.tagged[0]], b = on[data.tagged[1]];
@@ -429,7 +429,7 @@
 				{ id: "position", label: "Position", min: 0, max: 100, step: 1, at: 100, format: percent },
 			],
 			tour: [{ angle: 100 }, { angle: 0 }, { position: 0 }, { position: 100 }],
-			views: [[290, -250, 640], [300, -250, 640]],
+			views: [[285, -250, 640], [295, -250, 640]],
 			canvas: function (data, s, px) {
 				var on = points(data.commands, data.upright).on;
 				var name = s.angle > 0.5 || s.position < 99.5 ? "button-settings-own" : "button-settings";
@@ -457,7 +457,7 @@
 				return [side("outer", "Outer line", data.outerShares), side("inner", "Inner line", data.innerShares)];
 			},
 			tour: [{ outer: 30 }, { outer: 0 }, { outer: 10, inner: -10 }, { outer: 0, inner: 0 }],
-			views: [[405, -316, 450], [420, -316, 450]],
+			views: [[400, -316, 450], [415, -316, 450]],
 			canvas: function (data, s, px) {
 				var step = this.step(data, s);
 				var on = points(data.commands, data.upright).on, cut = data.cuts[0];
@@ -568,7 +568,8 @@
 	}
 
 	// A diagonal as the tagger draws it. `o` leaves out what the figure
-	// switches off: { selected, anchored, hinge, extras, flipped }.
+	// switches off: { selected, anchored, hinge, extras, flipped } – `edge` is
+	// one that has been clicked, and gets thicker.
 	function diagonal(data, on, d, o, px) {
 		var side = d.side, other = d.other;
 		if (o.flipped) { side = [d.other[0], d.side[0]]; other = [d.other[1], d.side[1]]; }
@@ -586,13 +587,13 @@
 		straights(data.commands).forEach(function (pair) {
 			if (members.indexOf(pair[0]) < 0 || members.indexOf(pair[1]) < 0) return;
 			if (o.anchored !== false && samePair(pair, d.anchored)) return;
-			out += band(on[pair[0]], on[pair[1]], blue);
+			out += band(on[pair[0]], on[pair[1]], samePair(pair, o.edge) ? "blue-lit" : blue);
 		});
 		if (o.anchored !== false && d.anchored) out += band(on[d.anchored[0]], on[d.anchored[1]], "pink");
-		if (o.hinge !== false && d.hinge) out += hinge(on, d, px);
 		corners.forEach(function (i) { out += dot(on[i], 9 * px, o.selected ? "m-amber-halo" : "m-green-halo"); });
 		extras.forEach(function (i) { out += dot(on[i], 5.5 * px, "m-" + blue + "-halo"); });
 		members.forEach(function (i) { out += dot(on[i], 3 * px, "m-blue"); });
+		if (o.hinge !== false && d.hinge) out += hinge(on, d, px);
 		return out;
 	}
 	function hinge(on, d, px) {
@@ -709,7 +710,7 @@
 	}
 
 	Object.assign(FIGURES, {
-		"diagonal": diagonalFigure("diagonal", "D", "Diagonals", [[260, -250, 600], [327, -250, 600]],
+		"diagonal": diagonalFigure("diagonal", "D", "Diagonals", [[244, -250, 600], [311, -250, 600]],
 			function (on) { return on ? {} : null; }, {
 				weigh: true,
 				canvas: function (data, s, px) {
@@ -721,7 +722,7 @@
 				frames: function (data) { return [data.untagged, data.italics[4]]; },
 			}),
 
-		"anchored-edge": diagonalFigure("diagonal", "A", "Anchored edges", [[260, -250, 600], [327, -250, 600]],
+		"anchored-edge": diagonalFigure("diagonal", "A", "Anchored edges", [[244, -250, 600], [311, -250, 600]],
 			function (on) { return { anchored: on }; }, {
 				frames: function (data) { return [data.loose, data.italics[4]]; },
 				marks: function (data, on) { return data.diagonals.map(function (d) { return band(on[d.anchored[0]], on[d.anchored[1]], "pink"); }).join(""); },
@@ -764,7 +765,7 @@
 			data: "curves", labels: ["Upright", "Italic"],
 			controls: [{ id: "amount", label: "Curve correction", min: 0, max: 100, step: 1, at: 100, format: percent }],
 			tour: [{ amount: 0 }, { amount: 100 }],
-			views: [[280, -250, 660], [280, -250, 660]],
+			views: [[271, -250, 660], [271, -250, 660]],
 			canvas: function (data, s, px) { return tag("path", { d: pathData(data.commands, data.upright), "class": "f-result-fill" }) + tag("path", { d: pathData(data.commands, data.upright), "class": "f-result" }); },
 			result: function (data, s) { return result(data, at(data.italics, s.amount / 25), data.italics[0]); },
 		},
@@ -773,7 +774,7 @@
 			data: "diagonal", labels: ["Upright", "Italic"],
 			controls: [{ id: "amount", label: "Diagonal correction", min: 0, max: 100, step: 1, at: 100, format: percent }],
 			tour: [{ amount: 0 }, { amount: 100 }],
-			views: [[260, -250, 600], [327, -250, 600]],
+			views: [[244, -250, 600], [311, -250, 600]],
 			weigh: function (data, coords, px) {
 				var on = points(data.commands, coords).on;
 				return data.diagonals.map(function (d) { return gauge(on, d, px); }).join("");
@@ -825,7 +826,7 @@
 				{ id: "position", label: "Position", min: 0, max: 100, step: 1, at: 100, format: percent },
 			],
 			tour: [{ angle: 100 }, { angle: 0 }, { position: 0 }, { position: 100 }],
-			views: [[290, -250, 640], [300, -250, 640]],
+			views: [[285, -250, 640], [295, -250, 640]],
 			canvas: function (data) { return result(data, data.upright, data.upright) + FIGURES["terminal-settings"].terminals(points(data.commands, data.upright).on, data.cuts); },
 			result: function (data, s) { return FIGURES["terminal-settings"].result(data, s); },
 		},
@@ -834,7 +835,7 @@
 			data: "curves", labels: ["Upright", "Italic"],
 			controls: [{ id: "on", check: true, label: "Keep nodes on extremes", at: 1 }],
 			tour: [{ on: 0 }, { on: 1 }],
-			views: [[280, -250, 660], [280, -250, 660]],
+			views: [[271, -250, 660], [271, -250, 660]],
 			nodes: function (data, coords, px) {
 				var p = points(data.commands, coords);
 				return tag("path", { d: pathData(data.commands, coords), "class": "f-result-fill" }) + tag("path", { d: pathData(data.commands, coords), "class": "f-canvas" }) +
@@ -849,7 +850,7 @@
 			data: ["curves", "accent"],
 			controls: [{ id: "on", check: true, label: "Anchor linked", at: 1 }],
 			tour: [{ on: 0 }, { on: 1 }],
-			views: [[270, -350, 890], [285, -350, 890]],
+			views: [[261, -350, 890], [276, -350, 890]],
 			accent: function (data, coords, from, to) {
 				var c = coords.map(function (v, i) { return v + to[i % 2] - from[i % 2]; });
 				return tag("path", { d: pathData(data.commands, c), "class": "f-result-fill" }) + tag("path", { d: pathData(data.commands, c), "class": "f-result" });
@@ -860,7 +861,7 @@
 					(lit ? link(o.anchor, node, px) : "") + anchorMark(o.anchor, lit, px);
 			},
 			result: function (data, s, px) {
-				var o = data[0], a = data[1], coords = o.italics[4], anchor = mix(o.anchors[0], o.anchors[1], s.on);
+				var o = data[0], a = data[1], coords = o.italic, anchor = mix(o.anchors[0], o.anchors[1], s.on);
 				var c = a.italic.map(function (v, i) { return v + o.anchors[0][i % 2] - a.italicAnchor[i % 2]; });
 				return result(o, coords, coords) + tag("path", { d: pathData(a.commands, c), "class": "f-compare" }) +
 					this.accent(a, a.italic, a.italicAnchor, anchor) + anchorMark(anchor, s.on > 0.5, px);
@@ -879,7 +880,7 @@
 			canvas: function (data, s, px) {
 				var x = 0, filled = s.space > 0.5, italic = filled && s.shift > 0.5;
 				return data.map(function (glyph, i) {
-					var active = i === 1, coords = active && italic ? glyph.italics[4] : glyph.upright;
+					var active = i === 1, coords = active && italic ? glyph.italic : glyph.upright;
 					var g = '<g transform="translate(' + x + ' 0)">' + (active && !filled
 						? canvas(glyph, px)
 						: tag("path", { d: pathData(glyph.commands, coords), "class": "f-solid" })) + "</g>";
@@ -890,27 +891,27 @@
 		},
 
 		"smooth-shoulder": {
-			data: "shoulder",
+			data: ["shoulder", "openCornerShoulder"],
 			controls: [], tour: [],
 			panes: [
 				{ kind: "two", label: "Two paths" },
 				{ kind: "one", label: "One path" },
 				{ kind: "tagged", label: "Tagged" },
 			],
-			views: [[205, -318, 200], [205, -318, 200], [205, -318, 200]],
-			two: function (data, s, px) {
-				var join = points(data.commands, data.italic).on[data.foot[1]];
-				return this.draw(data.commands, data.italic, data, px) + dot([join[0], join[1] - 8 * px], 20 * px, "m-red-line");
+			views: [[258, -290, 540], [258, -290, 540], [258, -290, 540]],
+			two: function (all, s, px) {
+				var data = all[0];
+				var on = points(data.commands, data.italic).on;
+				return this.draw(data.commands, data.italic, px) + dot(mix(on[data.foot[0]], on[data.foot[1]], 0.5), 20 * px, "m-red-line");
 			},
-			tagged: function (data, s, px) { return this.draw(data.commands, data.tagged, data, px, true); },
-			one: function (data, s, px) { return this.draw(data.one.commands, data.one.italic, null, px); },
-			draw: function (commands, coords, data, px, tagged) {
-				var d = pathData(commands, coords);
-				var on = data ? points(commands, coords).on : [];
-				return tag("path", { d: d, "class": "f-solid" }) + tag("path", { d: d, "class": "p-knockout" }) +
-					(tagged ? band(on[data.foot[0]], on[data.foot[1]], "green") : "") +
-					(data ? data.foot.map(function (i) { return dot(on[i], 3 * px, "f-node"); }).join("") : "");
+			tagged: function (all, s, px) {
+				var data = all[0];
+				var on = points(data.commands, data.tagged).on;
+				return this.draw(data.commands, data.tagged, px) + band(on[data.foot[0]], on[data.foot[1]], "green");
 			},
+			one: function (all, s, px) { return this.draw(all[1].commands, all[1].italic, px); },
+			// Unfilled, so that the shoulder can be seen inside the stem.
+			draw: function (commands, coords, px) { return canvas({ commands: commands, upright: coords }, px); },
 		},
 
 		"swap-corner": gesture({
@@ -931,7 +932,7 @@
 
 		"rebuild-corner": gesture({
 			data: "diagonal",
-			views: [[190, -260, 560]],
+			views: [[174, -260, 560]],
 			canvas: function (data, s, px) {
 				var on = points(data.commands, data.upright).on, d = data.diagonals.filter(function (d) { return on[d.side[0]][0] < 300 && on[d.other[0]][0] < 300; })[0];
 				// Outer and inner edge from the top down; the notch is gone.
@@ -949,20 +950,20 @@
 
 		"link-anchor": gesture({
 			data: "curves",
-			views: [[340, -430, 380]],
+			views: [[331, -430, 380]],
 			canvas: function (data, s, px) {
-				var node = points(data.commands, data.upright).on[data.linkedTo[0]], a = [430, -545], done = s.t > 2.5, held = s.t > 0.98 && !done;
-				var hand = s.t < 1 ? mix([500, -440], a, part(s.t, 0)) : mix(a, node, part(s.t, 1));
+				var node = points(data.commands, data.upright).on[data.linkedTo[0]], a = [421, -545], done = s.t > 2.5, held = s.t > 0.98 && !done;
+				var hand = s.t < 1 ? mix([491, -440], a, part(s.t, 0)) : mix(a, node, part(s.t, 1));
 				return canvas(data, px) + (s.t > 0.98 ? link(a, hand, px) : "") + anchorMark(a, done, px) + pointer(hand, px, held);
 			},
 		}),
 
 		"unlink-anchor": gesture({
 			data: "curves",
-			views: [[340, -430, 380]],
+			views: [[331, -430, 380]],
 			canvas: function (data, s, px) {
-				var node = points(data.commands, data.upright).on[data.linkedTo[0]], a = [430, -545], off = [300, -400], done = s.t > 2.5, held = s.t > 0.98 && !done;
-				var hand = s.t < 1 ? mix([360, -390], node, part(s.t, 0)) : mix(node, off, part(s.t, 1));
+				var node = points(data.commands, data.upright).on[data.linkedTo[0]], a = [421, -545], off = [291, -400], done = s.t > 2.5, held = s.t > 0.98 && !done;
+				var hand = s.t < 1 ? mix([351, -390], node, part(s.t, 0)) : mix(node, off, part(s.t, 1));
 				return canvas(data, px) + (done ? "" : held && s.t > 1.3 ? line(a, hand, "f-guide") + dot(hand, 9 * px, "m-gone") : link(a, held ? hand : node, px)) +
 					anchorMark(a, !done, px) + pointer(hand, px, held);
 			},
@@ -1103,14 +1104,14 @@
 			data: "curves",
 			tour: [{ t: 0 }, { t: 1 }, { t: 2 }, { t: 3 }],
 			hold: [700, 200, 900, 1200],
-			views: [[400, -430, 380]],
+			views: [[391, -430, 380]],
 			canvas: function (data, s, px) {
 				var p = onCurve(data, -440), flipped = s.t > 1.02, arrow = [p[0], p[1] + 24 * px];
 				var sway = 14 * px * Math.sin((flipped ? part(s.t / 2, 0.51) * 2.05 : part(s.t, 0)) * Math.PI * 2);
-				var a = flipped ? [p[0], p[1] + sway] : [p[0] + sway, p[1]];
+				var a = flipped ? [p[0] + sway, p[1]] : [p[0], p[1] + sway];
 				if (s.t <= 0.02 || s.t >= 2.98) a = p;
 				return canvas(data, px) + dot(p, 11 * px, "m-link-halo") + anchorMark(a, true, px) +
-					doubleArrow([arrow[0], arrow[1] + 2 * px], flipped ? [0, 1] : [1, 0], 9, "m-link-line", px) +
+					doubleArrow([arrow[0], arrow[1] + 2 * px], flipped ? [1, 0] : [0, 1], 9, "m-link-line", px) +
 					pointer(mix([arrow[0] + 75, arrow[1] + 45], [arrow[0] + 2 * px, arrow[1] + 4 * px], part(s.t, 0)), px, s.t > 0.9 && s.t < 1.15);
 			},
 		}),
@@ -1135,10 +1136,10 @@
 		return gesture({
 			data: def.data, views: [def.view], still: last,
 			tour: def.hold.map(function (_, t) { return { t: t }; }),
-			hold: def.hold, relay: def.relay,
-			canvas: function (data, s, px) {
+			hold: def.hold, relay: def.relay, slim: def.slim,
+			canvas: function (data, s, px, slim, frame) {
 				var over = part(s.t, last);
-				return faded(Math.abs(1 - 2 * over), def.draw(data, over > 0.5 ? 0 : Math.min(s.t, last), px));
+				return faded(Math.abs(1 - 2 * over), def.draw(data, over > 0.5 ? 0 : Math.min(s.t, last), px, slim, frame));
 			},
 		});
 	}
@@ -1199,10 +1200,10 @@
 		var d = pathData(commands, coords);
 		return tag("path", { d: d, "class": "f-result-fill" }) + tag("path", { d: d, "class": "f-result" });
 	}
-	var WORD_VIEW = [545, -351, 1220, 1090];
+	var WORD_VIEW = [505, -351, 1220, 1090];
 
 	Object.assign(FIGURES, {
-		"step-prepare": step({ data: "curves", view: [275, -280, 640, 720], hold: [500, 300, 2400, 0], relay: [700, 300, 8600, 0], draw: function (data, t, px) {
+		"step-prepare": step({ data: "curves", view: [266, -280, 640, 720], hold: [500, 300, 2400, 0], relay: [700, 300, 8600, 0], draw: function (data, t, px) {
 			var straight = part(t, 0), even = part(t, 1), o = untidy(data, 1 - straight, 1 - even);
 			function faults(list, amount) {
 				function p(i) { return [o.coords[i], o.coords[i + 1]]; }
@@ -1235,16 +1236,378 @@
 			var open = part(t, 0), slant = part(t, 1), drag = part(t, 2), scale = 1 - 0.15 * open, size = 3.5;
 			function italic(upright, frames) { return slant < 1 ? mix(upright, frames[0], slant) : at(frames, drag * (frames.length - 1)); }
 			var knob = [94 + 136 * drag, 67], near = part(slant, 0.6) / 0.4;
-			return moved(545 * (1 - scale), -351 * (1 - scale) - 176 * open, scale, word(data, function (v) {
+			return moved(WORD_VIEW[0] * (1 - scale), WORD_VIEW[1] * (1 - scale) - 176 * open, scale, word(data, function (v) {
 				return filled(v.commands, italic(v.upright, v.italics));
 			}, function (o, accent) {
 				return filled(o.commands, italic(o.upright, o.italics)) +
 					filled(accent.commands, shifted(italic(accent.upright, accent.italics), italic(accent.anchor, accent.anchors), italic(o.anchor, o.anchors)));
-			})) + faded(open, moved(545 - 125 * size, -170 + 120 * (1 - open), size,
+			})) + faded(open, moved(WORD_VIEW[0] - 125 * size, -170 + 120 * (1 - open), size,
 				box(0, 0, 250, 86, 12, "b-face p-line") + words([125, 17], "Italify", "w-dim", "middle", 12) +
 				words([14, 43], "Angle") + WIRE.field(56, 28, 46, Math.round(data.o.angle * slant) + "°") + WIRE.button(176, 28, 60, "Apply", "main") +
 				words([14, 71], "Correction") + line([94, 67], [230, 67], "p-grey") + line([94, 67], knob, "m-blue-line") + dot(knob, 6, "b-face p-line") +
 				faded(near, pointer([knob[0] + 1 + 30 * (1 - near), knob[1] + 1 + 24 * (1 - near)], px / size, drag > 0 && drag < 1))));
+		} }),
+	});
+
+	/* ---- The workflow ---------------------------------------------------
+	   What the steps of the chapter say, shown. They loop as the overview’s
+	   steps do. `frame` is what the pane shows, [left, top, right, bottom],
+	   for a keycap in its corner. */
+
+	// Something is being pressed during the glide that starts at stop `at`,
+	// and has had its effect from the middle of it on.
+	function pressed(t, at) { return t > at + 0.15 && t < at + 0.85; }
+	function after(t, at) { return t > at + 0.5; }
+
+	function keycap(label, frame, px, down) {
+		return moved(frame[0] + 34 * px, frame[3] - (down ? 32 : 34) * px, px,
+			box(-17, -17, 34, 34, 8, down ? "p-solid" : "b-face p-line") + words([0, 5.5], label, down ? "w-lit" : "", "middle", 16));
+	}
+	function chosen(p, px) { return dot(p, 8 * px, "f-guide") + dot(p, 4 * px, "f-node"); }
+	function marquee(a, b) {
+		return tag("rect", { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(a[0] - b[0]), height: Math.abs(a[1] - b[1]), "class": "f-marquee" });
+	}
+	// The hand on its way past these places, one per stop.
+	function along(stops, t) {
+		var i = Math.min(stops.length - 2, Math.floor(t));
+		return mix(stops[i], stops[i + 1], Math.min(1, t - i));
+	}
+	// The v’s left and right leg.
+	function legs(data) {
+		var on = points(data.commands, data.upright).on;
+		return data.diagonals.slice().sort(function (a, b) { return on[a.other[0]][0] - on[b.other[0]][0]; });
+	}
+
+	// A tag on the upright, and the italic it gives. `goal` and `plain` are
+	// the italics with and without the tag; `tagging` draws the way to it.
+	function tagInUse(name, def) {
+		return step({ data: name, view: def.view, hold: [700, 700, 2800, 0], draw: function (data, t, px, slim, frame) {
+			var slant = part(t, 1), goal = def.goal(data), coords = mix(data.upright, goal, slant);
+			var on = points(data.commands, coords).on, set = def.key ? after(t, 0) : true;
+			return (slant < 1 ? faded(1 - slant, canvas({ commands: data.commands, upright: coords }, px)) : "") +
+				(slant === 1 ? result(data, coords, def.plain(data)) : slant > 0 ? faded(slant, filled(data.commands, coords)) : "") +
+				(set ? def.mark(data, on, px) : def.nodes(data).map(function (i) { return chosen(on[i], px); }).join("")) +
+				(def.tagging ? def.tagging(data, t, px, 1 - slant) : "") +
+				(def.key ? faded(1 - slant, keycap(def.key, frame, px, pressed(t, 0))) : "");
+		} });
+	}
+
+	// A menu, the rows 22 high; a row without a name is a grey bar, “#” makes
+	// a section’s header, “✓” ticks an item in it.
+	function menu(x, y, width, rows, lit) {
+		return box(x, y, width, 22 * rows.length + 12, 9, "b-face p-line") + rows.map(function (name, i) {
+			var top = y + 6 + 22 * i, more = /›$/.test(name);
+			if (/^#/.test(name)) return words([x + 13, top + 15], name.slice(1), "w-dim", "start", 12);
+			if (/^✓/.test(name)) return (i === lit ? box(x + 5, top, width - 10, 22, 5, "m-blue") : "") + words([x + 31, top + 15.5], name.slice(1), i === lit ? "w-lit" : "") +
+				tag("path", { d: "M" + (x + 15) + " " + (top + 11.5) + "l3 3.2l5.2 -7", "class": i === lit ? "w-line-lit" : "w-line" });
+			return (i === lit ? box(x + 5, top, width - 10, 22, 5, "m-blue") : "") +
+				(typeof name === "number" ? box(x + 13, top + 8, name, 6, 3, "w-bar") : words([x + 13, top + 15.5], name.replace(/ ›$/, ""), i === lit ? "w-lit" : "")) +
+				(more ? tag("path", { d: "M" + (x + width - 16) + " " + (top + 7.5) + "l3.5 3.5l-3.5 3.5", "class": i === lit ? "w-line-lit" : "w-line" }) : "");
+		}).join("");
+	}
+
+	function glyphHeight(data) { return -Math.min.apply(null, data.upright.filter(function (v, i) { return i % 2; })); }
+
+	// All glyphs are selected; *Glyph → Italify → Auto* tags them at once.
+	// `glyph(data, i, amount, px)` draws one, `amount` of it tagged.
+	function bulk(data, item, glyph) {
+		return step({ data: data, view: [320, 126, 660, 272], slim: [170, 104, 356, 226], hold: [700, 150, 150, 150, 100, 2600, 0], draw: function (all, t, px, slim) {
+			var width = slim ? 340 : 640, cell = (width - 20) / 3, height = slim ? 162 : 212, scale = slim ? 0.145 : 0.23, open = t > 0.96 && t < 3.99;
+			var row = item === "Tag Diagonals" ? 0 : 1;
+			var hand = along([[width - 60, height - 10], [92, 16], [60, 94], [160, 75], [250, 75 + 22 * row], [300, height - 10]], t);
+			return all.map(function (one, i) {
+				var x = i * (cell + 10), s = scale, middle = x + cell / 2;
+				return box(x, 38, cell, height, 10, "w-cell") + box(x, 38, cell, height, 10, "m-blue-line") +
+					moved(middle - one.width / 2 * s, 38 + height * (glyphHeight(one) > 600 ? 0.9 : 0.8), s, glyph(one, i, Math.min(1, part(t, 4 + 0.25 * i) / 0.5), px / s));
+			}).join("") +
+				words([12, 20], "File", "w-dim") + words([42, 20], "Edit", "w-dim") + (open ? box(72, 5, 48, 22, 5, "m-blue") : "") + words([79, 20], "Glyph", open ? "w-lit" : "") + words([128, 20], "Path", "w-dim") +
+				(open ? menu(4, 30, 104, [58, 40, "Italify ›"], t > 1.8 ? 2 : -1) : "") +
+				(open && t > 1.96 ? menu(102, 36, 82, [50, "Auto ›", 44], t > 2.6 ? 1 : -1) : "") +
+				(open && t > 2.96 ? menu(178, 58, 128, ["Tag Diagonals", "Link Anchors"], t > 3.5 ? row : -1) : "") +
+				pointer(hand, px, (t > 0.94 && t < 1.06) || (t > 3.94 && t < 4.06));
+		} });
+	}
+
+	// A v of any weight, its nodes in the order of the v in Figures.glyphs. The
+	// heavier it is, the deeper its notch: the legs get thinner on their way
+	// down, or the join would be too dark. (25 is what the v there has.)
+	function vee(weight) {
+		var foot = weight / 2, inner = -497 + 497 * (250 - weight) / (250 - foot) + 25 * Math.pow(weight / 100, 3);
+		return { commands: "MLLLLLLZ", width: 540, upright: [270 + foot, 0, 520, -497, 520 - weight, -497, 270, inner, 20 + weight, -497, 20, -497, 270 - foot, 0],
+			diagonals: [{ side: [1, 0], other: [2, 3], extras: [], anchored: [0, 1] }, { side: [4, 3], other: [5, 6], extras: [], anchored: [5, 6] }] };
+	}
+	// A master at work: the v on a card, `amount` of its tags showing, and
+	// its anchored edges. `left` are other options for its left leg.
+	function master(x, y, size, weight, amount, anchored, px, left) {
+		var v = vee(weight), s = size / 760, on = points(v.commands, v.upright).on;
+		return box(x, y, size, size, size > 90 ? 14 : 10, "b-face p-line") + moved(x + size / 2 - 270 * s, y + size / 2 + 248 * s, s,
+			tag("path", { d: pathData(v.commands, v.upright), "class": "f-result-fill" }) + tag("path", { d: pathData(v.commands, v.upright), "class": "f-canvas" }) +
+			faded(amount, v.diagonals.map(function (d, i) { return diagonal(v, on, d, i && left || { anchored: anchored }, px * (size > 160 ? 0.9 : size > 90 ? 0.62 : 0.42) / s); }).join("")));
+	}
+	var MASTERS = [[214, 12, 70, 45], [214, 93, 70, 100], [214, 174, 70, 165]]; // x, y, size, weight
+	var EDGE = [49, 128]; // halfway along the left edge of the v on the big card, for the hand
+	var WIRES = MASTERS.map(function (m) { return [[126, 128], [m[0], m[1] + m[2] / 2]]; });
+
+	// “nova”, set from its glyphs’ outlines at `x` on their row of frames
+	// (`slant` of the way there, straight from the upright), its middle at 0.
+	// `under` is a place on the row to compare it with, in red behind it –
+	// `only` one of the letters, if named.
+	var CORRECTED = 16; // the last frame, all sliders set
+	// `line` draws the straight segments that have moved since over it as well:
+	// where the letters have grown, the red would be hidden.
+	function nova(data, slant, x, under, amount, line, only) {
+		function run(slant, x, draw, only) {
+			var starts = novaStarts(data, slant, x);
+			return ["n", "o", "v", "a"].map(function (name, i) {
+				var g = data[name];
+				return only && only !== name ? "" : moved(starts[i], 0, 1, draw(g.commands, mix(g.upright, at(g.italics, x), slant)));
+			}).join("");
+		}
+		function fill(cls) { return function (commands, coords) { return tag("path", { d: pathData(commands, coords), "class": cls }); }; }
+		return (amount > 0 ? faded(amount, run(1, under, fill("m-red"), only)) : "") + run(slant, x, fill("f-solid")) +
+			(line > 0 ? faded(line, ["n", "o", "v", "a"].map(function (name, i) {
+				var g = data[name];
+				return moved(novaStarts(data, 1, under)[i], 0, 1, tag("path", { d: changed(g.commands, at(g.italics, under), at(g.italics, x)), "class": "m-red-line" }));
+			}).join("")) : "");
+	}
+	// The straight segments of an outline that are elsewhere in another version
+	// of it, rather than just longer or shorter.
+	function changed(commands, coords, other) {
+		var a = points(commands, coords).on, b = points(commands, other).on;
+		return straights(commands).map(function (pair) {
+			var p = a[pair[0]], q = a[pair[1]], length = Math.hypot(q[0] - p[0], q[1] - p[1]);
+			var off = pair.some(function (i) { return Math.abs((q[0] - p[0]) * (b[i][1] - p[1]) - (q[1] - p[1]) * (b[i][0] - p[0])) > 0.5 * length; });
+			return off ? "M" + p.map(n).join(" ") + "L" + q.map(n).join(" ") : "";
+		}).join("");
+	}
+	// Where its letters begin.
+	function novaStarts(data, slant, x) {
+		var widths = [data.n, data.o, data.v, data.a].map(function (g) { return mix(g.width, at(g.widths, x), slant); });
+		var left = -widths.reduce(function (a, b) { return a + b; }) / 2;
+		return widths.map(function (width) { left += width; return left - width; });
+	}
+	// A camera on the slanted word, [x, y, scale], that fills the area [left,
+	// top, right, bottom] with `size` units around a place on a letter, given
+	// as shares of its width and height.
+	function closeUp(data, name, share, size, area) {
+		var g = data[name], xs = g.upright.filter(function (v, i) { return i % 2 === 0; }), left = Math.min.apply(null, xs);
+		var y = -share[1] * glyphHeight(g), x = novaStarts(data, 1, 0)["nova".indexOf(name)] + mix(left, Math.max.apply(null, xs), share[0]) - y * Math.tan(g.angle * Math.PI / 180);
+		var scale = Math.min((area[2] - area[0]) / size[0], (area[3] - area[1]) / size[1]);
+		return [(area[0] + area[2]) / 2 - x * scale, (area[1] + area[3]) / 2 - y * scale, scale];
+	}
+	// From one camera to another, zooming at an even speed towards one point.
+	function travelled(a, b, t) {
+		var scale = a[2] * Math.pow(b[2] / a[2], t), way = Math.abs(b[2] - a[2]) < 1e-6 ? t : (scale - a[2]) / (b[2] - a[2]);
+		return [mix(a[0], b[0], way), mix(a[1], b[1], way), scale];
+	}
+
+	Object.assign(FIGURES, {
+		// 1. The o gets its extremes and handles in order, the n’s shoulder
+		// is joined with its stem, with an open corner.
+		"flow-upright": step({ data: ["curves", "shoulder", "openCornerShoulder"], view: [551, -265, 1400, 780], hold: [900, 400, 400, 2400, 0], draw: function (data, t, px) {
+			var straight = part(t, 0), even = part(t, 1), joined = part(t, 2), o = untidy(data[0], 1 - straight, 1 - even), n = data[1], one = data[2];
+			function faults(list, amount) {
+				function p(i) { return [o.coords[i], o.coords[i + 1]]; }
+				return faded(amount, list.map(function (end) { return line(p(end[0]), p(end[1]), "m-red-line") + dot(p(end[1]), 4 * px, "m-red"); }).join(""));
+			}
+			var on = points(n.commands, n.upright).on, foot = mix(on[n.foot[0]], on[n.foot[1]], 0.5);
+			// The one path with its open corner still where the shoulder’s foot
+			// is: the same drawing as the two paths, from which the corner
+			// moves into place.
+			var apart = one.upright.slice(), end = 2 * one.commands.slice(0, one.commands.lastIndexOf("C")).split("").reduce(function (k, c) { return k + { M: 1, L: 1, C: 3 }[c]; }, 0);
+			var arch = curves(n.commands, n.upright).filter(function (c) { return c.to === n.foot[0]; })[0].points;
+			arch.slice(2).concat(on[n.foot[1]]).forEach(function (v, i) { apart[end + i] = v; });
+			return canvas(data[0], px, o.coords) + faults(o.tilted, 1 - straight) + faults(o.uneven, 1 - even) +
+				done([o.top[0], o.top[1] - 22 * px], part(straight, 0.6) / 0.4, px) + done([o.corner[0] + 10 * px, o.corner[1] - 10 * px], part(even, 0.6) / 0.4, px) +
+				moved(621, 0, 1, (joined > 0 ? canvas({ commands: one.commands, upright: mix(apart, one.upright, joined) }, px) : canvas(n, px)) + faded(1 - Math.min(1, 2 * joined), dot(foot, 20 * px, "m-red-line")) +
+					done([foot[0] + 40 * px, foot[1]], part(joined, 0.6) / 0.4, px));
+		} }),
+
+		// 2. and 3.
+		"flow-diagonals": bulk(["extras", "diagonal", "hinge"], "Tag Diagonals", function (glyph, i, amount, px) {
+			var on = points(glyph.commands, glyph.upright).on;
+			return canvas(glyph, px) + faded(amount, glyph.diagonals.map(function (d) { return diagonal(glyph, on, d, { hinge: false }, px * 0.8); }).join(""));
+		}),
+		"flow-anchors": bulk(["fixPoint", "curves", "noCurveCorrection"], "Link Anchors", function (glyph, i, amount, px) {
+			// Each anchor above the topmost node, high enough for its link to show.
+			var node = points(glyph.commands, glyph.upright).on.reduce(function (a, b) { return b[1] < a[1] ? b : a; }), anchor = [node[0], node[1] - 100];
+			return canvas(glyph, px) + faded(amount, line(anchor, mix(anchor, node, amount), "m-link-dash") + dot(node, 8 * px, "m-link-halo")) +
+				anchorMark(anchor, false, px) + faded(amount, anchorMark(anchor, true, px));
+		}),
+
+		// 4. What there is to correct. The other leg has been tagged already.
+		"add-diagonal": step({ data: "diagonal", view: [244, -245, 640, 640], hold: [600, 100, 500, 2400, 0], draw: function (data, t, px, slim, frame) {
+			var on = points(data.commands, data.upright).on, pair = legs(data), missing = pair[0], nodes = missing.side.concat(missing.other);
+			var from = [-26, -545], to = [272, 45], drag = part(t, 1), hand = along([[104, 0], from, to, [344, 25]], t), set = after(t, 2);
+			var corner = drag < 1 ? mix(from, to, drag) : to;
+			return canvas(data, px) + diagonal(data, on, pair[1], {}, px) + (set ? diagonal(data, on, missing, {}, px) : nodes.filter(function (i) {
+				return t > 1 && on[i][0] <= corner[0] && on[i][1] <= corner[1];
+			}).map(function (i) { return chosen(on[i], px); }).join("")) + (drag > 0 && drag < 1 ? marquee(from, corner) : "") +
+				keycap("D", frame, px, pressed(t, 2)) + pointer(hand, px, drag > 0 && drag < 1);
+		} }),
+		"anchor-edge": step({ data: "diagonal", view: [244, -245, 640, 640], hold: [600, 500, 2400, 0], draw: function (data, t, px, slim, frame) {
+			var on = points(data.commands, data.upright).on, pair = legs(data), edge = mix(on[pair[0].anchored[0]], on[pair[0].anchored[1]], 0.5);
+			return canvas(data, px) + diagonal(data, on, pair[1], {}, px) + diagonal(data, on, pair[0], { edge: t > 0.98 ? pair[0].anchored : null, anchored: after(t, 1) }, px) +
+				keycap("A", frame, px, pressed(t, 1)) + pointer(along([[14, -90], edge, [edge[0] - 70, edge[1] + 90]], t), px, t > 0.94 && t < 1.06);
+		} }),
+		// A clicked corner gets a ring; its diagonal isn’t selected with it.
+		"set-hinge": step({ data: "hinge", view: [260, -245, 660, 660], hold: [600, 500, 2400, 0], draw: function (data, t, px, slim, frame) {
+			var on = points(data.commands, data.upright).on, d = data.diagonals[0], corner = on[d.hinge[0]];
+			return canvas(data, px) + diagonal(data, on, d, { hinge: after(t, 1) }, px) + (t > 0.98 && !after(t, 1) ? dot(corner, 9 * px, "p-line") + dot(corner, 4 * px, "f-node") : "") +
+				keycap("H", frame, px, pressed(t, 1)) + pointer(along([[corner[0] - 20, corner[1] + 190], corner, [corner[0] + 60, corner[1] + 90]], t), px, t > 0.94 && t < 1.06);
+		} }),
+		"add-extras": step({ data: "extras", view: [338, -345, 880, 860], hold: [600, 250, 500, 2400, 0], draw: function (data, t, px, slim, frame) {
+			// Those at the crossbar of the left leg are still missing.
+			var on = points(data.commands, data.upright).on, pair = legs(data), d = pair[0];
+			var bar = d.extras.filter(function (i) { return on[i][1] > -300; }).sort(function (a, b) { return on[a][1] - on[b][1]; }), set = after(t, 2);
+			var before = Object.assign({}, d, { extras: d.extras.filter(function (i) { return bar.indexOf(i) < 0; }) });
+			return canvas(data, px) + diagonal(data, on, pair[1], {}, px) + diagonal(data, on, set ? d : before, { selected: true }, px) +
+				(set ? "" : bar.map(function (i, k) { return t > 0.98 + k ? chosen(on[i], px) : ""; }).join("")) + keycap("E", frame, px, pressed(t, 2)) +
+				pointer(along([[330, -60], on[bar[0]], on[bar[1]], [320, -70]], t), px, (t > 0.94 && t < 1.06) || (t > 1.94 && t < 2.06));
+		} }),
+		"remove-link": step({ data: "curves", view: [321, -430, 420], hold: [600, 500, 2200, 0], draw: function (data, t, px, slim, frame) {
+			var node = points(data.commands, data.upright).on[data.linkedTo[0]], anchor = [421, -560], set = after(t, 1);
+			return canvas(data, px) + (set ? "" : link(anchor, node, px)) + anchorMark(anchor, !set, px) + (t > 0.98 ? dot(anchor, 12 * px, "f-guide") : "") +
+				keycap("⌫", frame, px, pressed(t, 1)) + pointer(along([[471, -400], anchor, [471, -470]], t), px, t > 0.94 && t < 1.06);
+		} }),
+
+		// 5. The tags in use.
+		"use-fix-point": tagInUse("fixPoint", {
+			view: [275, -335, 480], key: "F",
+			goal: function (data) { return data.italics[10]; }, plain: function (data) { return data.italics[0]; },
+			nodes: function (data) { return data.knobs.map(function (knob) { return knob.node; }); },
+			mark: function (data, on, px) { return data.knobs.map(function (knob) { var p = on[knob.node]; return box(p[0] - 9 * px, p[1] - 9 * px, 18 * px, 18 * px, 0, "m-teal-line"); }).join(""); },
+		}),
+		"use-inktrap": tagInUse("inktrap", {
+			view: [230, -375, 380], key: "I",
+			goal: function (data) { return data.italics[1]; }, plain: function (data) { return data.italics[0]; },
+			nodes: function (data) { return data.tagged; },
+			mark: function (data, on, px) { return band(on[data.tagged[0]], on[data.tagged[1]], "purple"); },
+		}),
+		// Its handle is turned instead of a key pressed.
+		"use-curve-flow": tagInUse("curveFlow", {
+			view: [275, -335, 480], offset: 16,
+			goal: function (data) { return FIGURES["curve-flow"].step(data, this.offset).italic; }, plain: function (data) { return FIGURES["curve-flow"].step(data, 0).italic; },
+			mark: function (data, on, px) { return dot(on[data.tagged[0]], 4 * px, "m-teal f-rim"); },
+			tagging: function (data, t, px, amount) {
+				var now = FIGURES["curve-flow"].step(data, this.offset * part(t, 0)), corner = points(data.commands, data.upright).on[data.tagged[0]];
+				var length = Math.hypot(now.tangent[0], now.tangent[1]) / 50 / px, handle = [corner[0] + now.tangent[0] / length, corner[1] + now.tangent[1] / length];
+				return faded(amount, tag("path", { d: cubic(now.assumed), "class": "m-teal-dash" }) + line(corner, handle, "m-teal-thin") + diamond(now.extreme, 7 * px, "m-teal f-rim") +
+					dot(handle, 6 * px, "m-teal f-rim") + pointer(handle, px, t > 0 && t < 1));
+			},
+		}),
+		// Angle 100 %, Position 50 %.
+		"use-terminal": tagInUse("terminal", {
+			view: [285, -250, 640, 580],
+			goal: function (data) { return data.italics[4][2]; }, plain: function (data) { return data.italics[0][4]; },
+			mark: function (data, on) { return FIGURES["terminal-settings"].terminals(on, data.cuts); },
+		}),
+
+		// 6. The filter opens beside “nova”; the angle is typed, then slider
+		// after slider dragged up from 0. For the terminals it zooms in on the
+		// top left of the a, for the diagonals on the v, and out again in the
+		// end. Red: before the last one was – for the terminals, which grow over
+		// it, with a line on top. The window has the sliders’ part only.
+		"flow-parameters": step({
+			data: "nova", view: [410, 172, 860, 402], slim: [147, 92, 326, 520],
+			hold: [900, 300, 250, 900, 150, 900, 300, 900, 150, 900, 300, 1600, 2000, 0],
+			draw: function (data, t, px, slim, frame) {
+				var open = part(t, 0), slant = part(t, 2), scale = slim ? 0.138 : 0.225;
+				// Curve, Position, Angle, Diagonal: each has a glide to get to it
+				// and one to drag it, and four steps on the row of frames.
+				var drags = [4, 6, 8, 10].map(function (from) { return part(t, from); }), x = 4 * drags.reduce(function (a, b) { return a + b; });
+				var last = Math.max(0, Math.min(3, Math.floor((t - 3.5) / 2))), ghost = Math.min(1, drags[last] * 2) * (1 - Math.min(1, 2 * part(t, 5 + 2 * last)));
+				var place = slim ? [147, 130 - 190 * open] : [410 - 167 * open, 232], typed = t < 2.25 ? "0°" : t < 2.5 ? "1" : t < 3 ? "12" : "12°";
+				function knob(from, y, value) { return [from + (180 - from) * value, y]; }
+				// In the window: the field, and each slider before and after
+				var hand = along([[300, 330], [205, 58], [205, 58], [230, 82], knob(0, 122, 0), knob(0, 122, 0.7), knob(60, 200, 0), knob(60, 200, 0.5), knob(60, 170, 0), knob(60, 170, 0.4), knob(0, 250, 0), knob(0, 250, 0.8), [226, 272]], t);
+				var held = (t > 0.96 && t < 1.1) || drags.some(function (drag) { return drag > 0 && drag < 1; });
+				// What the window leaves free. The letters go on behind it, but
+				// don’t come out on its other side.
+				var area = slim ? [frame[0], frame[1], frame[2], -20] : [frame[0], frame[1], 506, frame[3]], camera = [place[0], place[1], scale * (slim ? 1 : 1.3 - 0.3 * open)];
+				if (t > 5) {
+					var whole = camera, terminal = closeUp(data, "a", [0.2, 0.75], [260, 265], area), v = closeUp(data, "v", [0.5, 0.5], [780, 560], area);
+					camera = t < 9 ? travelled(whole, terminal, part(t, 5)) : t < 11 ? travelled(terminal, v, part(t, 9)) : travelled(v, whole, part(t, 11));
+				}
+				var close = part(t, 5) * (1 - part(t, 11));
+				return '<clipPath id="nova-area' + (slim ? "-slim" : "") + '">' + tag("rect", { x: frame[0], y: frame[1], width: (slim ? frame[2] : 800) - frame[0], height: (slim ? -20 : frame[3]) - frame[1] }) + '</clipPath><g clip-path="url(#nova-area' + (slim ? "-slim" : "") + ')">' +
+					moved(camera[0], camera[1], camera[2], nova(data, slant, x, 4 * last, ghost, last < 3 ? ghost * close : 0, last < 3 ? "" : "v")) + "</g>" +
+					faded(open, moved(slim ? 24 : 530, (slim ? -20 : 0) + 30 * (1 - open), 1,
+						box(-24, 0, 294, 344, 16, "b-face p-line") + words([123, 22], "Italify", "w-dim", "middle") +
+						words([0, 60], "Angle") + WIRE.reset(150, 55.5) + (t > 0.98 && t < 3.5 ? box(167, 44, 52, 22, 5, "m-blue-line") : "") + WIRE.field(167, 44, 52, typed) + WIRE.lock(238, 54) + WIRE.rule(84) +
+						words([0, 106], "Curve correction") + WIRE.slider(0, 122, 70 * drags[0]) +
+						words([0, 152], "Keep terminals") + words([0, 174], "Angle", "w-dim") + WIRE.slider(60, 170, 40 * drags[2]) + words([0, 204], "Position", "w-dim") + WIRE.slider(60, 200, 50 * drags[1]) +
+						words([0, 234], "Diagonal correction") + WIRE.slider(0, 250, 80 * drags[3]) + WIRE.rule(276) +
+						WIRE.button(102, 300, 66, "Cancel") + WIRE.button(180, 300, 66, "Apply", "main") + pointer(hand, px, held)));
+			},
+		}),
+
+		// 8. One source that every master reads; or a copy for each of them.
+		// The edge is anchored, and that very moment on its way to the others.
+		"flow-link": step({ data: [], view: [150, 128, 316, 256], hold: [700, 250, 2600, 0], draw: function (data, t, px) {
+			var linked = part(t, 0), sent = part(t, 1.1) / 0.9;
+			return WIRES.map(function (w) { return line(w[0], mix(w[0], w[1], linked), "m-link-dash") + (sent > 0 && t < 1.99 ? dot(mix(w[0], w[1], sent), 4, "m-pink") : ""); }).join("") +
+				master(16, 73, 110, 100, 1, sent > 0, px) + MASTERS.map(function (m) { return master(m[0], m[1], m[2], m[3], 0.55 * part(linked, 0.5) * 2, sent > 0.97, px); }).join("") +
+				pointer(along([[96, 236], EDGE, [70, 205]], t), px, t > 0.94 && t < 1.2);
+		} }),
+		// What is anchored afterwards stays in the source.
+		"flow-propagate": step({ data: [], view: [150, 128, 316, 256], hold: [700, 700, 150, 2400, 0], draw: function (data, t, px) {
+			// The lines shoot across at an even speed, their ends after their
+			// tips, and the tags land.
+			var shot = steady(part(t, 0)), tip = Math.min(1, shot / 0.6), end = part(shot, 0.35) / 0.65, landed = part(shot, 0.6) / 0.4;
+			return (shot > 0 && shot < 1 ? WIRES.map(function (w) { return line(mix(w[0], w[1], end), mix(w[0], w[1], tip), "m-link-line"); }).join("") : "") + master(16, 73, 110, 100, 1, t > 2.15, px) +
+				MASTERS.map(function (m) { return master(m[0], m[1], m[2], m[3], landed, false, px); }).join("") +
+				pointer(along([[96, 236], [96, 236], EDGE, [70, 205]], t), px, t > 1.94 && t < 2.2);
+		} }),
+
+		// A layer that reads its diagonals from Regular, greyed as in the tagger.
+		// The right-click menu unlinks them, after a question; then they are
+		// its own, and an edge gets anchored here only.
+		"flow-unlink": step({ data: [], view: [320, 134, 660, 275], slim: [178, 113, 356, 223], hold: [900, 300, 300, 600, 250, 2600, 0], draw: function (data, t, px, slim, frame) {
+			var from = slim ? [12, 44, 96] : [60, 59, 130], to = slim ? [166, 6, 180] : [300, 14, 214], s = to[2] / 760, own = part(t, 3.05) / 0.95 > 0 ? Math.min(1, (t - 3.05) / 0.3) : 0;
+			// Where it is right-clicked, the item, the button, and halfway along the left edge.
+			var spot = slim ? [212, 92] : [462, 128], ask = slim ? [96, 34] : [272, 56], item = [spot[0] + 74, spot[1] + 42], unlink = [ask[0] + 206, ask[1] + 106];
+			var v = points(vee(165).commands, vee(165).upright).on, edge = mix(v[5], v[6], 0.5);
+			edge = [to[0] + to[2] / 2 + (edge[0] - 270) * s, to[1] + to[2] / 2 + (edge[1] + 248) * s];
+			function layer(left) { return master(to[0], to[1], to[2], 165, 1, false, px, left); }
+			return faded(1 - own, line([from[0] + from[2], to[1] + to[2] / 2], [to[0], to[1] + to[2] / 2], "m-link-dash")) +
+				master(from[0], from[1], from[2], 100, 1, false, px) + words([from[0] + from[2] / 2, from[1] + from[2] + 20], "Regular", "w-dim", "middle") +
+				'<g class="m-linked">' + layer() + "</g>" + (own ? faded(own, layer({ edge: t > 3.98 ? [5, 6] : null, anchored: after(t, 4) })) : "") +
+				words([to[0] + to[2] / 2, to[1] + to[2] + 20], "Bold", "", "middle") +
+				(t > 1.02 && t < 2.02 ? menu(spot[0], spot[1], 140, ["#Source: Regular", "✓Diagonals", 84, 62], t > 1.7 ? 1 : -1) : "") +
+				(t >= 2.02 && t < 3.04 ? box(ask[0], ask[1], 252, 128, 12, "b-face p-line") + words([ask[0] + 16, ask[1] + 27], "Unlink the diagonals from Regular?", "w-strong") +
+					words([ask[0] + 16, ask[1] + 50], "Changes in Regular will no longer be", "", "start", 12) + words([ask[0] + 16, ask[1] + 66], "applied in this layer.", "", "start", 12) +
+					WIRE.button(ask[0] + 92, ask[1] + 92, 70, "Cancel") + WIRE.button(ask[0] + 170, ask[1] + 92, 66, "Unlink", t > 2.96 ? "down" : "main") : "") +
+				faded(own, keycap("A", frame, px, pressed(t, 4))) +
+				pointer(along([[to[0] + 14, to[1] + to[2] - 14], spot, item, unlink, edge, [edge[0] - 26, edge[1] + 60]], t), px, [1, 2, 3, 4].some(function (stop) { return Math.abs(t - stop) < 0.05; }));
+		} }),
+
+		// 9. The activated original is copied, changes places with its copy and
+		// becomes the italic.
+		"flow-duplicate": step({ data: "nova", view: [310, 95, 660, 220], slim: [145, 200, 320, 420], hold: [900, 500, 500, 2600, 0], draw: function (data, t, px, slim) {
+			var out = part(t, 0), swap = part(t, 1), slant = part(t, 2), named = slant > 0.5;
+			function card(place, slant, name, active) {
+				return moved(slim ? 0 : 330 * place, slim ? 210 * place : 0, 1, box(0, 0, 290, 190, 14, "b-face p-line") + moved(145, 122, 0.115, nova(data, slant, CORRECTED, 0, 0)) +
+					words([18, 170], name, "w-strong") + (active ? words([246, 170], "Activated", "w-dim", "end") + done([264, 165.5], 1, 1) : words([272, 170], "Not activated", "w-dim", "end")));
+			}
+			return faded(Math.min(1, out * 2), card(out - swap, 0, named ? "Regular" : "Regular copy", false)) +
+				card(swap, slant, named ? "Regular Italic, 12°" : "Regular", true);
+		} }),
+
+		// 10. In the master itself, or only in the exported font.
+		"flow-apply": step({ data: "nova", view: [150, 120, 320, 256], hold: [900, 200, 2600, 0], draw: function (data, t, px) {
+			var slant = part(t, 1);
+			return box(8, 14, 284, 150, 14, "b-face p-line") + moved(150, 122, 0.118, nova(data, slant, CORRECTED, 0, 0)) +
+				words([24, 200], after(t, 1) ? "Regular Italic" : "Regular", "w-dim") + WIRE.button(218, 185, 74, "Apply", t > 0.96 && t < 1.15 ? "down" : "main") + pointer(along([[180, 226], [262, 198], [280, 222]], t), px, t > 0.94 && t < 1.15);
+		} }),
+		"flow-export": step({ data: "nova", view: [150, 128, 320, 256], hold: [900, 2600, 0], draw: function (data, t, px) {
+			var out = part(t, 0);
+			function sheet(x, y, slant, name, cls) {
+				return moved(x, y, 1, tag("path", { d: "M12 0H108L132 24V88a12 12 0 0 1 -12 12H12a12 12 0 0 1 -12 -12V12a12 12 0 0 1 12 -12Z", "class": "b-face p-line" }) + tag("path", { d: "M108 0V24H132", "class": "p-line" }) +
+					moved(66, 68, 0.054, nova(data, slant, CORRECTED, 0, 0)) + words([66, 118], name, cls, "middle"));
+			}
+			return sheet(10, 8, 0, "Regular.glyphs", "") +
+				faded(out, tag("path", { d: "M76 140V168Q76 176 84 176H142M134 168L142 176L134 184", "class": "m-blue-line" }) + sheet(158, 126 - 20 * (1 - out), 1, "Italic.otf", "w-strong"));
 		} }),
 	});
 
@@ -1293,6 +1656,8 @@
 
 	var MOVE = 900, HOLD = 1500;
 	function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+	// Undoes it, for what should move at an even speed.
+	function steady(t) { return t < 0.5 ? Math.cbrt(t / 4) : 1 - Math.cbrt(2 * (1 - t)) / 2; }
 
 	var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 	var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"/></svg>';
@@ -1341,8 +1706,9 @@
 				if (!w || !h) return;
 				var slim = !!def.slim && w < 520, view = slim ? def.slim : pane.view;
 				var width = Math.max(view[2], (view[3] || 0) * w / h), height = width * h / w;
-				pane.svg.setAttribute("viewBox", [view[0] - width / 2, view[1] - height / 2, width, height].map(n).join(" "));
-				pane.svg.innerHTML = def[pane.kind](data, state, width / w, slim);
+				var left = view[0] - width / 2, top = view[1] - height / 2;
+				pane.svg.setAttribute("viewBox", [left, top, width, height].map(n).join(" "));
+				pane.svg.innerHTML = def[pane.kind](data, state, width / w, slim, [left, top, left + width, top + height]);
 			});
 		}
 
@@ -1488,6 +1854,8 @@
 			if (now === visible) return;
 			visible = now;
 			halt();
+			// In a showcase, an action is shown from its beginning.
+			if (visible && playing && root.closest(".showcase")) { stop = 0; Object.assign(state, aim, def.tour[0]); update(); }
 			if (visible && playing) timer = setTimeout(next, def.gesture ? 0 : HOLD);
 		}
 		root.addEventListener("italify:turn", look);
@@ -1597,6 +1965,34 @@
 			if (event.key === "Escape") { if (inNote) parts[id].focus(); else show(null); }
 			else if (inNote && event.key === "Tab") { parts[id].focus(); if (event.shiftKey) event.preventDefault(); }
 			else if (!inNote && target && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); target.focus(); }
+		});
+	}
+
+	/* ---- Showcase --------------------------------------------------------
+	   A list of actions, and beside it the figure of the one pointed at. A
+	   click follows its link; a tap shows it, and the link below the figure
+	   leads on. Figures out of sight don’t play (see `look`). */
+
+	function initShowcase(root) {
+		if (root.dataset.ready) return;
+		root.dataset.ready = "true";
+		var items = Array.from(root.querySelectorAll(".showcase-item")), views = Array.from(root.querySelectorAll(".showcase-view"));
+		function show(item) {
+			items.forEach(function (other, i) {
+				other.classList.toggle("is-active", other === item);
+				views[i].classList.toggle("is-active", other === item);
+			});
+		}
+		items.forEach(function (item) {
+			var touched = false;
+			item.addEventListener("pointerenter", function (event) { if (event.pointerType === "mouse") show(item); });
+			item.addEventListener("pointerdown", function (event) { touched = event.pointerType !== "mouse"; });
+			item.addEventListener("focusin", function () { show(item); });
+			item.addEventListener("click", function (event) {
+				show(item);
+				if (touched) event.preventDefault();
+				touched = false;
+			});
 		});
 	}
 
@@ -1744,6 +2140,7 @@
 		document.querySelectorAll("[data-icon]").forEach(function (el) { el.innerHTML = icon(el.dataset.icon); });
 		document.querySelectorAll(".fig[data-figure]").forEach(initFigure);
 		document.querySelectorAll(".explore[data-explore]").forEach(initExplore);
+		document.querySelectorAll(".showcase").forEach(initShowcase);
 		document.querySelectorAll(".carousel").forEach(initCarousel);
 	}
 

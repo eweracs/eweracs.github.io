@@ -15,11 +15,11 @@ Copies the data of the selected layers to the other masters.
 Removes it from the selected layers. Hold the key for all masters.
 ## Import | copy-paste
 Takes the data from another master or font. **Replaces** what the glyphs have.
-## [Link Masters…](copy-paste#linked-masters) | link-masters
+## [Link Masters…](sync-masters#linked-masters) | link-masters
 Lets masters share the data of one source. Applies to the whole font.
 ## [Settings and Licences…](settings) | settings
 Licences, shortcuts, advanced options and release notes.
-## Forum | forum
+## [Forum](https://italify.discourse.group/) | forum
 Ask questions, report bugs, share your work.
 ```
 

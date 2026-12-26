@@ -1,6 +1,6 @@
 # Glyph groups {#groups}
 
-@lede Different parameters for the round letters, the diagonals or the Arabic: put the glyphs in a group and save values for it.
+@lede Different parameters for different shape groups, or for different scripts.
 
 ## The groups palette {#groups-palette}
 

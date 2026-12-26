@@ -27,6 +27,7 @@
 	   ```steps                    "## Title" lines split the steps
 	   ```figure <id>              live figure (italify-figures.js)
 	   ```tiles                    "## Title | icon | key" pictogram tiles
+	   ```showcase                 "## Title | figure | key" list of actions
 	   ```facts                    "Label: text" reference strip
 	   ```more Title               closed disclosure
 	   ```toc                      markdown list, wrapped in the TOC box */
@@ -265,6 +266,26 @@
 					"<p>" + inline(c.body.join(" ")) + "</p></div>";
 			});
 			return '<div class="tiles">' + tiles.join("") + "</div>";
+		},
+
+		// Actions as a list of single lines, with the figure of the one
+		// pointed at beside it: `## [Title](link) | figure-id | key` and a
+		// line of text, which goes under the figure. The first one is shown
+		// to begin with (initShowcase in italify-figures.js).
+		showcase(body) {
+			const items = splitTitledChunks(body).map(function (c, i) {
+				const parts = c.title.split("|").map(function (p) { return p.trim(); });
+				const link = parts[0].match(/^\[(.+)\]\(([^)]+)\)$/), title = link ? link[1] : parts[0];
+				const active = i ? "" : " is-active";
+				return {
+					row: '<li class="showcase-item' + active + '"><p>' + inline(parts[0]) + (parts[2] ? " [[" + escapeHtml(parts[2]) + "]]" : "") + "</p></li>",
+					view: '<div class="showcase-view' + active + '"><figure class="fig fig-gesture" data-figure="' + escapeHtml(parts[1]) + '" data-alt="' + escapeHtml(title) + '">' +
+						'<div class="fig-panes"></div><div class="fig-controls"></div><figcaption>' + inline(c.body.join(" ")) +
+						(link ? ' <a class="showcase-more" href="' + escapeHtml(link[2]) + '">→ ' + inline(title) + "</a>" : "") + "</figcaption></figure></div>",
+				};
+			});
+			return '<div class="showcase"><ul class="showcase-list">' + items.map(function (i) { return i.row; }).join("") + "</ul>" +
+				'<div class="showcase-stage">' + items.map(function (i) { return i.view; }).join("") + "</div></div>";
 		},
 
 		// The reference strip under a figure: `Label: text` lines.
@@ -521,12 +542,12 @@
 		{ slug: "installation", title: "Installation" },
 		{ slug: "workflow", title: "A typical workflow" },
 		{ slug: "filter", title: "The filter" },
-		{ slug: "groups", title: "Glyph groups" },
 		{ slug: "tagger", title: "The tagger" },
 		{ slug: "diagonals", title: "Diagonals" },
 		{ slug: "tags", title: "Tags" },
 		{ slug: "anchor-links", title: "Anchor links" },
-		{ slug: "copy-paste", title: "Copy, paste & propagate" },
+		{ slug: "groups", title: "Glyph groups" },
+		{ slug: "sync-masters", title: "Working across masters" },
 		{ slug: "glyph-menu", title: "The Glyph → Italify menu" },
 		{ slug: "settings", title: "Settings and licences" },
 		{ slug: "tips", title: "Tips" },

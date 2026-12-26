@@ -1,6 +1,6 @@
 # Installation {#installation}
 
-@lede Italify needs Glyphs 3.2 or later. The Plugin Manager also keeps it up to date.
+@lede Italify requires Glyphs 3.2 or later. It is automatically kept up to date if installed via the Plugin Manager.
 
 Open *Window → Plugin Manager*, search for Italify, click *Install* and relaunch Glyphs.
 

@@ -1,25 +1,25 @@
 # Tags {#node-flags}
 
-@lede Small marks on the outline that tell the filter to treat one spot differently.
+@lede Control specific aspects with more precision.
 
 ```tiles
 ## [Fix Point](#fix-point) | fix-point | F
-Keeps a node from sliding along a straight line.
+Keeps a node in place.
 ## [Curve Flow](#curve-flow) | curve-flow
 Changes how Italify continues a short curve.
 ## [No Curve Correction](#no-curve-correction) | no-curve-correction | N
-Slants a curve and leaves it at that.
+Only slant a curve.
 ## [Inktrap](#inktrap) | inktrap | I
 Keeps an ink trap at its size.
 ## [Terminal](#terminal) | terminal | C
 Treats a straight segment as the end of a stroke.
 ```
 
-Select the nodes in the [tagger](tagger) and press the key, or right-click for the *Tags* section. The same key takes the tag off again. Hold [[⌥]] to do either in all compatible masters at once. Tags can also be [copied and pasted](copy-paste).
+Select the nodes in the [tagger](tagger) and press the key, or right-click for the *Tags* section. The same key takes the tag off again. Hold [[⌥]] to do either in all compatible masters at once. Tags can also be [copied and pasted](sync-masters).
 
 ## Fix Point {#fix-point}
 
-Where a curve meets a straight line, the correction slides the node along that line. A Fix Point holds the node in place, and the rest of the curve is corrected around it.
+Fix Point holds node in place that sits between a curve and a line. Adjust its percentage to have it use a custom amount of correction.
 
 ```figure fix-point
 caption: Dashed: the same curve without a Fix Point.
@@ -82,7 +82,7 @@ Remove: [[I]] or [[⌫]]
 
 ## Terminal {#terminal}
 
-A terminal is the straight cut at the end of a stroke. The filter’s [*Keep terminals*](filter#parameters) sliders decide what happens to its angle and position. Every terminal the filter keeps is drawn in green.
+A terminal is the straight cut at the end of a stroke. Use the [*Keep terminals*](filter#parameters) sliders to control what happens to its angle and position. Every terminal the filter recognises is drawn in green.
 
 ```tiles
 ## Found by Italify | terminal
@@ -94,14 +94,14 @@ Press the key on a terminal Italify found, and it becomes an ordinary segment.
 ```
 
 ```more Open corners, doubled nodes and automatic detection
-- Open corners and doubled nodes are fine: Italify looks past them to the visible cut, and the overlap survives the correction.
+- Open corners and doubled nodes are fine: Italify looks past them to the visible cut.
 - *Clear all Tags* hands the layer’s terminals back to automatic detection. To switch the detection off altogether, use the [advanced settings](filter#hidden-settings).
 - An [anchor](anchor-links) linked to a node of a terminal follows it completely, sideways and up or down.
 ```
 
 ### A terminal’s own angle and position {#terminal-settings}
 
-Hover over a terminal and click [[icon:button-settings]] to give it values of its own instead of the filter’s.
+Hover over a terminal and click [[icon:button-settings]] to use custom values that override the filter’s.
 
 ```figure terminal-settings
 caption: Dashed: Angle 0 %, Position 100 %.
@@ -110,7 +110,7 @@ caption: Dashed: Angle 0 %, Position 100 %.
 ```facts
 Angle: At 0 %, the angle the correction leads to. At 100 %, the cut keeps the angle it has to its stroke in the upright.
 Position: At 0 %, the cut moves along with the corrected curves. At 100 %, it stays where a plain slant puts it.
-Grey value: Comes from the filter. Once you change it, it is the terminal’s own, and [[↺]] takes it back.
+Grey value: Comes from the filter. Once you change it, it is the terminal’s own, and [[↺]] resets it.
 Several: Select them first, or [[⇧]]-click more while the settings are open. *Mixed* means that their values differ.
 Marker: The button stays filled: [[icon:button-settings-own]]
 Remove: [[↺]] at the top of the settings resets angle and position. With the terminal selected, [[⌫]] or *Remove Custom Terminal Settings* resets these and its Curve Flow.

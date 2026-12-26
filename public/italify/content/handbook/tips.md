@@ -25,7 +25,7 @@ Find flipped components: *mekkablue → Components → Component Problem Finder*
 
 Untagged diagonals are only slanted. Run *Auto-Tag Diagonals* before you judge the parameters.
 
-## A shoulder with its own path {#separate-shoulder}
+## The disconnected shoulder case {#separate-shoulder}
 
 If a shoulder joins its stem smoothly but is a separate path, the join breaks. There are two ways around it:
 

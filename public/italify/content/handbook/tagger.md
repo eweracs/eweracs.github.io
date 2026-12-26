@@ -1,6 +1,6 @@
 # The tagger {#tagger}
 
-@lede An Edit View tool for marking what the filter should treat with care.
+@lede An Edit View tool to control how the filter treats your outlines.
 
 ## What it does {#tagger-overview}
 
@@ -15,7 +15,7 @@ Spots the filter treats differently.
 Anchors that follow the correction.
 ```
 
-Tag one master, then [bring everything to the others](copy-paste). All keys are listed in the [keyboard reference](shortcuts).
+Tag one master, then [sync your work](sync-masters) with the other masters. All keys are listed in the [keyboard reference](shortcuts).
 
 ## Live preview {#preview}
 

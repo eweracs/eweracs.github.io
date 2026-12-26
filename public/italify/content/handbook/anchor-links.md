@@ -1,6 +1,6 @@
 # Anchor links {#anchor-links}
 
-@lede The correction moves curves sideways, but not the anchors on them. Link an anchor to the outline, and it moves along.
+@lede Have anchors corrected in the same way your curves are.
 
 ```figure anchor-link
 caption: Dashed: the accent on an anchor without a link.
@@ -31,10 +31,10 @@ Linked to a node on a curve, an anchor moves half as far as the node, which keep
 ```facts
 On an intersection: Links to the intersection
 On a curve: Links to that point of the curve
-Anywhere else: Links to the nearest smooth node, at most 220 units away
+Anywhere else: Links to the nearest smooth node, at most 220 units away (at 1000 UPM)
 Options: *Auto-link anchors to* in the [advanced settings](settings#advanced) limits or extends the choice. An anchor that finds nothing suitable stays unlinked.
-Precision: Up to 4 units off still counts as *on*. Both distances are for a font with 1000 UPM.
-Other masters: Check one master first, then [propagate](copy-paste) the links.
+Precision: Up to 4 units (at 1000 UPM) off still counts as *on*. 
+Other masters: Check one master first, then [propagate](sync-masters#copying) the links.
 ```
 
 From a script, [`auto_link_anchors`](../python-api#bulk) picks anchors by name.

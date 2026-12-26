@@ -19,19 +19,19 @@ Keeps the slider values for the font, a master, a glyph, a layer or a group. The
 Slanting distorts the weight and shape of curves. This corrects them. Depending on the angle and the design, a value between 40 and 70 % usually works best.
 [→ Curve correction](#curve-correction)
 ## Keep terminals | keep-terminals
-What happens to the cut at the end of a stroke when the curves beside it are corrected: how much of its angle it keeps, and whether it stays in place or moves along.
+What happens to the cut at the end of a stroke when the curves beside it are corrected: how much of its angle it keeps, and whether it stays in place or moves with the curve correction.
 [→ Keep terminals](#keep-terminals)
 ## Diagonal correction | diagonal-correction
-Slanting makes some diagonals heavier and others lighter. This restores their weight. It only acts on tagged diagonals.
+Slanting makes some diagonals heavier and others lighter. This keeps their weight. It only acts on tagged diagonals.
 [→ Diagonal correction](#diagonal-correction)
 ## Stem compensation | stem-compensation
 A slanted stem is a little thinner than an upright one. This widens the whole glyph to make up for it.
 [→ Stem compensation](#stem-compensation)
 ## Keep nodes on extremes | keep-extremes
-The correction can move nodes off the extremes of their curves. This puts them back without changing the shape, wherever that is possible.
+Place nodes back on curve extremes, wherever that is possible.
 [→ Keep nodes on extremes](#keep-extremes)
 ## Menu | menu
-Holds *Copy PreFilter Parameter*, which takes your settings to an export, and the [*Settings and Licences…*](settings) window.
+Holds *Copy PreFilter Parameter*, which you can use on export, and the [*Settings and Licences…*](settings) window.
 [→ Using Italify at export](#export)
 ```
 
@@ -76,13 +76,15 @@ caption: The numbers are the thickness of each leg. Dashed: just slanted.
 
 A slanted stem is a little thinner than an upright one. This widens the whole glyph to make up for it, together with its advance width.
 
+Useful for perfectly maintaining contrast, for subsequent adjustments with RMX tools.
+
 ```figure stem-compensation
 caption: Thickness of the stem, and advance width. Dashed: at 0 %.
 ```
 
 #### Keep nodes on extremes {#keep-extremes} | on / off | default off
 
-The correction can move nodes off the extremes of their curves. This puts them back without changing the shape, wherever that is possible.
+Place nodes back on curve extremes, wherever that is possible. You can adjust the tolerance in the advanced settings.
 
 ```figure keep-extremes
 caption: Where the outline would move by more than the [tolerance](#hidden-settings), the node stays where it is.

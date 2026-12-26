@@ -1,10 +1,10 @@
 # Diagonals {#diagonal-marks}
 
-@lede Slanting makes one leg of a *v* heavier and the other lighter. Tagged as a diagonal, a stroke keeps its weight.
+@lede Have diagonals keep their weight, even when slanted.
 
 ## What a diagonal is {#diagonals}
 
-Four **corners** that frame a stroke, plus any nodes along it. The filter corrects them together.
+Four **corners** that frame a stroke, plus any nodes along it. The filter corrects these together.
 
 ```figure diagonal
 ```
@@ -49,7 +49,7 @@ Limit: One per diagonal, and not together with hinge corners
 
 ## Hinge corners {#hinge-corners}
 
-Two opposite corners stay put, and the stroke changes its angle instead. This keeps the diagonal of a *z* attached to its bars.
+Two opposite corners stay put, and the stroke changes its angle instead. For example, this keeps the diagonal of a *z* attached to its bars.
 
 ```figure hinge-corners
 caption: Dashed: without hinge corners.
@@ -62,7 +62,7 @@ Marker: Pink rings, joined by a dashed line
 
 ## Extras {#extras}
 
-Nodes along the stroke that aren’t corners, such as those where the crossbar meets the legs of an *A*. As extras, they move along with the diagonal.
+Nodes along the stroke that aren’t corners. As extras, they move along with the diagonal.
 
 ```figure extras
 caption: Dashed: without extras, the correction doesn’t reach the legs.

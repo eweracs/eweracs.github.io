@@ -2630,6 +2630,70 @@ main.doc {
 .fig[data-figure="group-window"] .fig-panes svg,
 .fig[data-figure="plugin-manager"] .fig-panes svg { aspect-ratio: 2.3; }
 
+.fig[data-figure^="flow-"] .fig-panes svg { aspect-ratio: 2.4; }
+.fig[data-figure="flow-parameters"] .fig-panes svg { aspect-ratio: 1.8; }
+.fig[data-figure="flow-duplicate"] .fig-panes svg { aspect-ratio: 2.9; }
+.fig-row .fig[data-figure^="flow-"] .fig-panes svg { aspect-ratio: 1.25; }
+
+/* A list of actions, the figure of the current one beside it. */
+.showcase {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 24px;
+	align-items: start;
+	margin: 0 0 32px;
+}
+
+.showcase .showcase-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.showcase .showcase-item {
+	position: relative;
+	margin: 0 0 8px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--rounded-lg);
+	transition: border-color 0.15s, background-color 0.15s;
+}
+
+.showcase-item.is-active {
+	border-color: var(--color-secondary);
+	background: var(--color-muted);
+}
+
+.showcase-item p {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 48px;
+	margin: 0;
+	padding: 4px 10px 4px 16px;
+	font-size: 18px;
+	line-height: 24px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.showcase-item a { color: inherit; }
+/* The whole line follows its link. */
+.showcase-item a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.showcase-item kbd { font-weight: 400; }
+
+.showcase-view { display: none; }
+.showcase-view.is-active { display: block; }
+.showcase .fig-panes svg { aspect-ratio: 1.3; }
+/* Two lines, so that nothing below moves from one to the next. */
+.showcase .fig figcaption { min-height: 72px; }
+.showcase-more { white-space: nowrap; }
+
 .fig-check {
 	flex: none;
 	width: 20px;
@@ -2818,6 +2882,7 @@ main.doc {
 .f-rim { stroke: var(--color-surface); stroke-width: 1; }
 .f-solid { fill: var(--color-primary); }
 .f-handle-strong { stroke: var(--color-secondary); stroke-width: 1; }
+.f-marquee { fill: var(--color-secondary); fill-opacity: 0.08; stroke: var(--color-secondary); stroke-width: 1; }
 .f-guide { fill: none; stroke: var(--color-secondary); stroke-width: 1.2; }
 .f-measure { fill: none; stroke: var(--color-primary); stroke-width: 1.6; }
 .f-plate { fill: var(--color-surface); stroke: var(--color-border); stroke-width: 1; }
@@ -2843,9 +2908,13 @@ main.doc {
 .m-purple-line { fill: none; stroke: var(--mark-purple); stroke-width: 2.4; stroke-linecap: round; }
 .m-purple-glow { fill: none; stroke: var(--mark-purple); stroke-width: 9; stroke-opacity: 0.25; stroke-linecap: round; }
 .m-blue { fill: var(--mark-blue); }
+/* Data read from another master: grey, whatever its colour. */
+.m-linked { --mark-blue: rgb(140, 140, 145); --mark-green: rgb(165, 165, 170); --mark-pink: rgb(140, 140, 145); }
 .m-blue-line { fill: none; stroke: var(--mark-blue); stroke-width: 2; stroke-linecap: round; }
 .m-blue-thin { fill: none; stroke: var(--mark-blue); stroke-width: 1.2; }
 .m-blue-glow { fill: none; stroke: var(--mark-blue); stroke-width: 7; stroke-opacity: 0.2; stroke-linecap: round; }
+.m-blue-lit-line { fill: none; stroke: var(--mark-blue); stroke-width: 3.2; stroke-linecap: round; }
+.m-blue-lit-glow { fill: none; stroke: var(--mark-blue); stroke-width: 11; stroke-opacity: 0.35; stroke-linecap: round; }
 .m-blue-area { fill: var(--mark-blue); fill-opacity: 0.1; }
 .m-blue-halo { fill: var(--mark-blue); fill-opacity: 0.6; }
 .m-amber-line { fill: none; stroke: var(--mark-amber); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -2935,6 +3004,7 @@ main.doc {
 
 /* Wireframes of the dialogue */
 .w-ground { fill: var(--color-muted); }
+.w-cell { fill: var(--mark-blue); fill-opacity: 0.08; }
 .w-line { fill: none; stroke: var(--color-primary); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .w-line-dim { fill: none; stroke: var(--color-secondary); stroke-width: 1.5; stroke-opacity: 0.4; }
 .w-bar { fill: var(--color-secondary); fill-opacity: 0.22; }
@@ -3126,6 +3196,19 @@ main.doc {
 	.fig[data-figure="plugin-manager"] .fig-panes svg {
 		aspect-ratio: 1.2;
 	}
+
+	.fig[data-figure^="flow-"] .fig-panes svg { aspect-ratio: 1.6; }
+	.fig[data-figure="flow-parameters"] .fig-panes svg { aspect-ratio: 0.62; }
+	.fig[data-figure="flow-duplicate"] .fig-panes svg { aspect-ratio: 0.77; }
+	.fig-row .fig[data-figure^="flow-"] .fig-panes svg { aspect-ratio: 1.25; }
+
+	/* The figure above its list. */
+	.showcase {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+	}
+
+	.showcase-stage { order: -1; }
 
 	/* The window first, its text on a card that stays in sight. */
 	.explore {
