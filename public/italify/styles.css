@@ -2494,6 +2494,13 @@ main.doc {
 	font-variant-numeric: tabular-nums;
 }
 
+/* The date of a release (changelog.html). */
+.page-doc h2 .chip {
+	margin-left: 4px;
+	font-weight: 400;
+	vertical-align: middle;
+}
+
 .page-doc .param {
 	padding: 28px 0;
 }

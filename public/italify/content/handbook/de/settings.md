@@ -60,3 +60,5 @@ Die Optionen sind im [Kapitel zum Filter](filter#hidden-settings) erklärt.
 ## Neuheiten {#whats-new}
 
 Nach einer Aktualisierung zeigt Italify die Änderungen einmal an. Um das abzuschalten, *Neuheiten nach einer Aktualisierung anzeigen* abwählen.
+
+Alle Änderungen stehen in den [Versionshinweisen](../changelog) (auf Englisch).

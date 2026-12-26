@@ -29,4 +29,6 @@ De nombreux glyphes à la fois.
 Comment dessiner pour obtenir de bons résultats.
 ## [Raccourcis clavier](shortcuts) | keyboard
 Toutes les touches sur une seule page.
+## [Notes de version](../changelog) | news
+Les nouveautés de chaque version (en anglais).
 ```

@@ -474,6 +474,21 @@
 		return out.join("\n");
 	}
 
+	// The release notes the plugin ships, for the changelog page. They begin
+	// with the newest release: the file’s preamble and the unreleased notes
+	// aren’t for the reader. `## [0.38.1] – 2026-12-25` becomes a heading with
+	// an anchor (#v0-38-1), and every version gets a line in the contents.
+	function releaseNotes(src) {
+		const contents = [];
+		const notes = src.slice(src.search(/^## \[\d/m)).replace(/^## \[([\d.]+)\]\D*([\d-]+)\s*$/gm, function (line, version, date) {
+			const id = "v" + version.replace(/\./g, "-");
+			const day = new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+			contents.push("- [" + version + "](#" + id + ")");
+			return "## " + version + ' <span class="chip">' + day + "</span> {#" + id + "}\n";
+		});
+		return "\n```toc\n" + contents.join("\n") + "\n```\n\n" + notes;
+	}
+
 	/* ---- DOM post-processing ---------------------------------------- */
 
 	// "## Heading {#anchor}" → id on the heading element.
@@ -1046,7 +1061,12 @@
 				main.lang = "en";
 			}
 			if (!response.ok) throw new Error(response.status + " " + response.statusText);
-			const markdown = await response.text();
+			let markdown = await response.text();
+			if (main.dataset.releaseNotes) {
+				const notes = await fetch(main.dataset.releaseNotes, { cache: "no-cache" });
+				if (!notes.ok) throw new Error(notes.status + " " + notes.statusText);
+				markdown += releaseNotes(await notes.text());
+			}
 			main.innerHTML = marked.parse(preprocess(markdown));
 			applyHeadingIds(main);
 			wrapParams(main);

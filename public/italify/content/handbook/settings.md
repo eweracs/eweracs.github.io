@@ -60,3 +60,5 @@ The options are explained in [the filter chapter](filter#hidden-settings).
 ## What’s New {#whats-new}
 
 After an update, Italify shows the changes once. To turn this off, untick *Show what’s new after an update*.
+
+View the [changelog](../changelog).

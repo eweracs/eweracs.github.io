@@ -60,3 +60,5 @@ Les options sont expliquées dans [le chapitre sur le filtre](filter#hidden-sett
 ## Nouveautés {#whats-new}
 
 Après une mise à jour, Italify affiche les changements une seule fois. Pour désactiver cet affichage, décochez *Afficher les nouveautés après une mise à jour*.
+
+Consultez les [notes de version](../changelog) (en anglais).

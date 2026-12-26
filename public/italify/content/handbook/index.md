@@ -10,23 +10,25 @@ From upright to italic, step by step.
 ## [The filter](filter) | filter
 [Parameters](filter#parameters), [saving them](filter#saving-parameters), [export](filter#export).
 ## [The tagger](tagger) | toolbar
-The tool for marking glyphs, and the [live preview](tagger#preview).
+Tell the filter how to read your design.
 ## [Diagonals](diagonals) | diagonal
-Strokes that keep their weight.
+Keep the weight of diagonal strokes.
 ## [Tags](tags) | terminal
 [Fix Point](tags#fix-point), [Curve Flow](tags#curve-flow), [Inktrap](tags#inktrap), [Terminal](tags#terminal) …
 ## [Anchor links](anchor-links) | anchor-link
-Accents that stay in place.
+Apply correction to anchors as well.
 ## [Glyph groups](groups) | groups
 Shared parameters for similar glyphs.
 ## [Working across masters](sync-masters) | link-masters
 [Link masters](sync-masters#linked-masters), or [copy, paste and propagate](sync-masters#copying).
 ## [The Glyph → Italify menu](glyph-menu) | menu
-Many glyphs at once.
+Settings for multiple glyphs and more.
 ## [Settings and licences](settings) | settings
 [Licences](settings#licences), [shortcuts](settings#custom-shortcuts), [advanced options](settings#advanced).
 ## [Tips](tips) | tips
 How to draw for good results.
 ## [Keyboard reference](shortcuts) | keyboard
 All keys on one page.
+## [Changelog](../changelog) | news
+What’s new in each version.
 ```

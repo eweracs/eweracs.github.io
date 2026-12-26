@@ -60,3 +60,5 @@ Las opciones se explican en [el capítulo del filtro](filter#hidden-settings).
 ## Novedades {#whats-new}
 
 Después de una actualización, Italify muestra los cambios una vez. Para desactivarlo, desmarque *Mostrar las novedades tras una actualización*.
+
+Consulte las [notas de versión](../changelog) (en inglés).

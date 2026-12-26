@@ -29,4 +29,6 @@ Muchos glifos a la vez.
 Cómo dibujar para obtener buenos resultados.
 ## [Atajos de teclado](shortcuts) | keyboard
 Todas las teclas en una sola página.
+## [Notas de versión](../changelog) | news
+Las novedades de cada versión (en inglés).
 ```
