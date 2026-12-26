@@ -19,7 +19,7 @@ Select the nodes in the [tagger](tagger) and press the key, or right-click for t
 
 ## Fix Point {#fix-point}
 
-Fix Point holds node in place that sits between a curve and a line. Adjust its percentage to have it use a custom amount of correction.
+Fix Point holds a node in place that sits between a curve and a line. Adjust its percentage to have it use a custom amount of correction.
 
 ```figure fix-point
 caption: Dashed: the same curve without a Fix Point.
