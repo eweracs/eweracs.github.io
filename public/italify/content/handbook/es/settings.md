@@ -9,7 +9,7 @@ Introducir claves, iniciar pases, ver los másteres activados.
 Elegir sus propias teclas para el Tagger.
 ## [Avanzado](#advanced) | settings
 Opciones del filtro que rara vez se necesitan.
-## [Novedades](#whats-new) | news
+## [Novedades](#whats-new) | changelog
 Las notas de versión.
 ```
 

@@ -29,6 +29,6 @@ Viele Glyphen auf einmal.
 So zeichnen, dass das Ergebnis stimmt.
 ## [Tastaturübersicht](shortcuts) | keyboard
 Alle Tasten auf einer Seite.
-## [Versionshinweise](../changelog) | news
+## [Versionshinweise](../changelog) | changelog
 Was sich in jeder Version geändert hat (auf Englisch).
 ```

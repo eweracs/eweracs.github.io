@@ -9,7 +9,7 @@ Enter keys, start passes, see activated masters.
 Choose your own keys for the tagger.
 ## [Advanced](#advanced) | settings
 Rarely needed options of the filter.
-## [What’s New](#whats-new) | news
+## [What’s New](#whats-new) | changelog
 The release notes.
 ```
 

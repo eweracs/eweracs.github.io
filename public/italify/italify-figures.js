@@ -169,9 +169,11 @@
 			[[5, 5], [27, 27]].map(function (p) { return box(p[0], p[1], 16, 16, 4.5, "p-line") + slab(p[0] + 8, p[1] + 8, 0.72); }).join("") +
 			[[27, 5], [5, 27]].map(function (p) { return box(p[0], p[1], 16, 16, 4.5, "p-soft") + dot([p[0] + 8, p[1] + 8], 4, "p-grey"); }).join(""), 4],
 		"settings": [48,
-			[[12, 30], [24, 17], [36, 34]].map(function (row) {
-				return '<path class="p-grey" d="M6 ' + row[0] + 'H42"/><path class="m-blue-line" d="M6 ' + row[0] + "H" + row[1] + '"/>' + dot([row[1], row[0]], 4.3, "b-face p-line");
-			}).join(""), 5],
+			// Three options, the last one switched off
+			[[10.5, 20, true], [24, 15, true], [37.5, 18, false]].map(function (row) {
+				var y = row[0], on = row[2];
+				return box(5, y - 2, row[1], 4, 2, "w-bar") + tag("rect", { x: 29, y: y - 4.5, width: 15, height: 9, rx: 4.5, "class": on ? "m-blue" : "w-bar", style: on ? "" : "fill-opacity: 0.4" }) + dot([on ? 39.5 : 33.5, y], 2.8, "b-face");
+			}).join(""), 4],
 		"licence": [48,
 			// A licence key being entered; wider than the others, to be legible
 			box(1, 13, 58, 22, 6, "p-line") + words([7.5, 28.3], "ITFY-", "w-strong", "start", 12.5) +
@@ -180,9 +182,11 @@
 			// The left end of a keyboard, its rows cut off on the right
 			[[1, 7, 16], [19, 7, 10], [31, 7, 10], [1, 19, 19], [34, 19, 10], [1, 31, 25], [28, 31, 10]].map(function (key) { return box(key[0], key[1], key[2], 10, 2.5, "w-bar"); }).join("") +
 			'<path class="w-bar" d="M47 7H45.5Q43 7 43 9.5V14.5Q43 17 45.5 17H47ZM47 31H42.5Q40 31 40 33.5V38.5Q40 41 42.5 41H47Z"/>' + box(22, 19, 10, 10, 2.5, "m-blue")],
-		"news": [48,
-			box(9, 5, 30, 38, 6, "p-line") + box(15, 12, 11, 4, 2, "m-blue") + box(15, 21, 18, 3, 1.5, "w-bar") + box(15, 27.5, 18, 3, 1.5, "w-bar") + box(15, 34, 11, 3, 1.5, "w-bar") +
-			dot([39, 7], 6, "b-face") + dot([39, 7], 4, "m-blue"), 8],
+		"changelog": [48,
+			// A page with the versions on it, the latest one in blue
+			'<path class="p-line" d="M12.5 4H35Q39.5 4 39.5 8.5V35.7L30.8 44H12.5Q8 44 8 39.5V8.5Q8 4 12.5 4ZM30.8 44V38.2Q30.8 35.7 33.3 35.7H39.5"/>' +
+			'<path class="p-grey" d="M25.8 23.8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M14.4 26a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M20.6 35.4a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M25.8 24.3L19.4 25.5M18.3 28.1L21.7 33.3"/>' +
+			'<path class="m-blue-line" style="stroke-linecap: butt" d="M30.5 12.6L28.9 20.7"/>' + dot([30.5, 12.6], 3.2, "m-blue"), 7],
 		"forum": [48,
 			'<path class="p-line" d="M31.2 38A17.5 17.5 0 1 1 38.9 29.9C38.2 33.8 38.9 37.3 41 40.5C37.3 40.9 34 40 31.2 38Z"/>' +
 			[15.5, 23, 30.5].map(function (x) { return dot([x, 22.5], 2.3, "m-blue"); }).join(""), 4.5],

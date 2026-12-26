@@ -29,6 +29,6 @@ Settings for multiple glyphs and more.
 How to draw for good results.
 ## [Keyboard reference](shortcuts) | keyboard
 All keys on one page.
-## [Changelog](../changelog) | news
+## [Changelog](../changelog) | changelog
 What’s new in each version.
 ```

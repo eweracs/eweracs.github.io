@@ -9,7 +9,7 @@ Schlüssel eingeben, Pässe starten, aktivierte Master ansehen.
 Eigene Tasten für den Tagger wählen.
 ## [Erweitert](#advanced) | settings
 Selten benötigte Optionen des Filters.
-## [Neuheiten](#whats-new) | news
+## [Neuheiten](#whats-new) | changelog
 Die Versionshinweise.
 ```
 
