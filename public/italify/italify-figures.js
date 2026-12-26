@@ -68,6 +68,15 @@
 			return n(x + p[0] * size) + " " + n(y + p[1] * size);
 		}).join("L") + 'Z"/>';
 	}
+	// Italify’s “a”, from ItalifyInterface/ToolbarIconTemplate.pdf.
+	function letter(x, y, size) {
+		return '<path class="m-blue" transform="translate(' + x + " " + y + ") scale(" + size + ')" d="M7.04 11.74C7.64 11.74 7.96 11.4 8.14 10.58L8.28 9.98L7.54 9.98C6.83 9.98 6.44 10.21 6.3 10.71C6.15 11.27 6.49 11.74 7.04 11.74M3.94 15.79C1.52 15.79 0.23 14.11 0.84 11.74C1.5 9.14 3.99 7.88 10.33 7.01L8.62 8.61C9.27 5.98 5.46 5.98 3.1 7.06L4.15 2.86C5.57 2.17 7.3 1.8 8.96 1.8C12.75 1.8 15.93 3.56 14.74 8.3L14.24 10.27C14.01 11.13 14.51 11.32 15.11 11.24L14.14 15.13C13.72 15.42 12.75 15.79 11.48 15.79C9.36 15.79 8.09 14.95 7.93 13.63L7.75 13.63C6.96 14.92 5.36 15.79 3.94 15.79Z"/>';
+	}
+	function sparkle(x, y, size, cls) {
+		return '<path class="' + cls + '" d="M' + [[0, -1], [0.14, -0.4, 0.4, -0.14, 1, 0], [0.4, 0.14, 0.14, 0.4, 0, 1], [-0.14, 0.4, -0.4, 0.14, -1, 0], [-0.4, -0.14, -0.14, -0.4, 0, -1]].map(function (c) {
+			return c.map(function (v, i) { return n((i % 2 ? y : x) + v * size); }).join(" ");
+		}).join("C") + 'Z"/>';
+	}
 	// One master’s work reaching three others, along lines of this class.
 	function masters(line) {
 		return '<path class="' + line + '" d="M19 24H33M19 20.5C27 18 24 9 33 7.5M19 27.5C27 30 24 39 33 40.5"/>' +
@@ -113,13 +122,6 @@
 		"anchor-link": [48,
 			'<path class="p-soft" d="M4 40C5 26 13 19 24 19C35 19 43 26 44 40H33C32 33 29 29 24 29C19 29 16 33 15 40Z"/><path class="p-line" d="M4 40C5 26 13 19 24 19C35 19 43 26 44 40"/>' +
 			'<path class="m-link-dash" d="M35 7L24 19"/>' + dot([24, 19], 5.5, "m-link-halo") + '<path class="m-anchor-linked" d="M35 2L40 7L35 12L30 7Z"/>' + dot([24, 19], 2.4, "p-node"), 3],
-		"anchor-unlink": [48,
-			'<path class="p-soft" d="M2 45C3 37 8 32 16 32C25 32 32 36 35 45H25C23 42 20 41 16 41C13 41 11 42 10 45Z"/><path class="p-line" d="M2 45C3 37 8 32 16 32C25 32 32 36 35 45"/>' +
-			'<path class="m-link-dash" d="M41 7L16 32"/><path class="m-anchor-linked" d="M41 2L46 7L41 12L36 7Z"/>' + dot([16, 32], 2.4, "p-node") +
-			dot([28.5, 19.5], 7, "b-face") + dot([28.5, 19.5], 7, "m-red-line") + '<path class="m-red-line" d="M26 17L31 22M31 17L26 22"/>', 1],
-		"anchor-direction": [48,
-			'<path class="p-soft" d="M4 40C4 18 14 6 34 4V13C21 14 14 22 14 40Z"/><path class="p-line" d="M4 40C4 18 14 6 34 4"/>' + dot([11.6, 15.6], 7.5, "m-link-halo") + '<path class="m-anchor-linked" d="M11.6 10.6L16.6 15.6L11.6 20.6L6.6 15.6Z"/>' +
-			'<path class="p-grey" d="M20 31H44M24 27L20 31L24 35M40 27L44 31L40 35"/><path class="m-link-line" d="M32 19V43M28 23L32 19L36 23M28 39L32 43L36 39"/>', 3],
 
 		// Drawing tips
 		"path-extremes": [48,
@@ -133,22 +135,27 @@
 			dot([20, 28], 5.5, "m-green-halo") + dot([20, 28], 2.4, "p-node") + dot([20, 14], 2.4, "p-node"), 7],
 		"path-inflection": [48,
 			'<path class="p-line" d="M5 38.4C9 42.3 14.7 44.7 20.1 44.7C26.8 44.7 32 41.1 32 34.2C32 19.1 7.2 27.7 7.2 13.4C7.2 7.2 12.4 3.3 19 3.3C23.9 3.3 29.4 5.3 32.3 8.3"/>' + [[20.1, 44.7], [32, 34.2], [7.2, 13.4], [19, 3.3]].map(function (p) { return dot(p, 2.4, "p-node"); }).join("") +
-			dot([19.6, 23.5], 6, "b-face m-red-line") + '<path class="m-red-line" d="M17.4 21.3l4.4 4.4m0 -4.4l-4.4 4.4"/>', 4],
+			dot([19.6, 23.5], 6.7, "b-face") + '<path class="m-red-line" d="M17.4 21.3l4.4 4.4m0 -4.4l-4.4 4.4"/>', 4],
 
 		// Getting started, and the parts of the plugin
 		"installation": [48,
-			'<path class="p-line p-soft" d="M7 27V34Q7 41 14 41H34Q41 41 41 34V27"/><path class="m-blue-line" d="M24 6V31M15.5 22.5L24 31L32.5 22.5"/>', 6],
-		"export": [48,
-			'<path class="p-line p-soft" d="M7 27V34Q7 41 14 41H34Q41 41 41 34V27"/><path class="m-blue-line" d="M24 31V6M15.5 14.5L24 6L32.5 14.5"/>', 6],
+			// A corner piece of a puzzle; its hole is cut out of the “a”
+			letter(11.42, 17.19, 1.4) + '<path class="b-face" d="M38 24.4C38 25.5 37.2 26.1 36.3 26.1C34.7 26.1 34.1 24.1 31.9 24.1C29.5 24.1 27.9 26.5 27.9 29.5C27.9 32.5 29.5 34.9 31.9 34.9C34.1 34.9 34.7 32.9 36.3 32.9C37.2 32.9 38 33.5 38 34.6Z"/>' +
+			'<path class="p-line" d="M7 41.5V17.5Q7 14 10.5 14H17.4C18.5 14 19.1 13.2 19.1 12.3C19.1 10.7 17.1 10.1 17.1 7.9C17.1 5.5 19.5 3.9 22.5 3.9C25.5 3.9 27.9 5.5 27.9 7.9C27.9 10.1 25.9 10.7 25.9 12.3C25.9 13.2 26.5 14 27.6 14H34.5Q38 14 38 17.5V24.4' +
+			'C38 25.5 37.2 26.1 36.3 26.1C34.7 26.1 34.1 24.1 31.9 24.1C29.5 24.1 27.9 26.5 27.9 29.5C27.9 32.5 29.5 34.9 31.9 34.9C34.1 34.9 34.7 32.9 36.3 32.9C37.2 32.9 38 33.5 38 34.6V41.5Q38 45 34.5 45H10.5Q7 45 7 41.5Z"/>', 6],
 		"workflow": [48,
 			'<path class="p-grey" d="M10 17V18.5M10 30V31.5"/>' + dot([10, 10.5], 5, "m-blue") + dot([10, 24], 5, "m-blue") + dot([10, 37.5], 4.5, "p-line") +
 			'<path class="w-line-lit" d="M7.7 10.7L9.4 12.4L12.4 8.8M7.7 24.2L9.4 25.9L12.4 22.3"/>' + box(21, 8.5, 22, 4, 2, "w-bar") + box(21, 22, 17, 4, 2, "w-bar") + box(21, 35.5, 20, 4, 2, "w-bar"), 4],
 		"filter": [48,
-			box(15.5, 7, 17, 34, 3, "p-grey p-soft") + '<path class="m-blue-area" d="M23 7H34.2Q37.8 7 36.9 10.4L29.2 37.8Q28.3 41 25.2 41H13.8Q10.2 41 11.1 37.6L18.8 10.2Q19.7 7 23 7Z"/><path class="p-line" d="M23 7H34.2Q37.8 7 36.9 10.4L29.2 37.8Q28.3 41 25.2 41H13.8Q10.2 41 11.1 37.6L18.8 10.2Q19.7 7 23 7Z"/>', 9.9],
+			// The dialog: the angle, the sliders, Cancel and Apply
+			box(8, 3, 32, 42, 5, "b-face p-line") + box(13, 9, 11, 3, 1.5, "w-bar") + box(28.5, 8.5, 6.5, 4, 1.5, "w-bar") +
+			[[19.5, 28], [28, 21]].map(function (row) {
+				return '<path class="p-grey" d="M14 ' + row[0] + 'H34"/><path class="m-blue-line" d="M14 ' + row[0] + "H" + row[1] + '"/>' + dot([row[1], row[0]], 2.9, "b-face p-line");
+			}).join("") + box(14.5, 35, 9, 5.5, 2, "w-bar") + box(26, 35, 9, 5.5, 2, "m-blue"), 7],
 		"toolbar": [48,
-			// The tool as it looks when selected; its “a” is ItalifyInterface/ToolbarIconTemplate.pdf.
+			// The tool as it looks when selected
 			'<path class="p-line" d="M2 7H46M2 41H46"/><path class="m-gone" d="M2 17.5V30L4.9 27.2L9.4 27Z"/>' + dot([42.5, 24], 3.6, "p-grey") + box(11.5, 11.5, 25, 25, 5, "w-bar") +
-			'<path class="m-blue" transform="translate(14 13) scale(1.25)" d="M7.04 11.74C7.64 11.74 7.96 11.4 8.14 10.58L8.28 9.98L7.54 9.98C6.83 9.98 6.44 10.21 6.3 10.71C6.15 11.27 6.49 11.74 7.04 11.74M3.94 15.79C1.52 15.79 0.23 14.11 0.84 11.74C1.5 9.14 3.99 7.88 10.33 7.01L8.62 8.61C9.27 5.98 5.46 5.98 3.1 7.06L4.15 2.86C5.57 2.17 7.3 1.8 8.96 1.8C12.75 1.8 15.93 3.56 14.74 8.3L14.24 10.27C14.01 11.13 14.51 11.32 15.11 11.24L14.14 15.13C13.72 15.42 12.75 15.79 11.48 15.79C9.36 15.79 8.09 14.95 7.93 13.63L7.75 13.63C6.96 14.92 5.36 15.79 3.94 15.79Z"/>', 1],
+			letter(14, 13, 1.25), 1],
 		"menu": [48,
 			// Pulled down from the menu bar, with the pointer on an item that opens another
 			box(2, 4, 44, 9, 3, "p-soft") + box(8, 4, 15, 9, 3, "w-bar") + box(8, 15, 32, 29, 5, "b-face p-line") + box(13.5, 20.5, 14, 3, 1.5, "w-bar") +
@@ -170,24 +177,28 @@
 			box(1, 13, 58, 22, 6, "p-line") + words([7.5, 28.3], "ITFY-", "w-strong", "start", 12.5) +
 			[40, 44.3, 48.6, 52.9].map(function (x) { return dot([x, 24], 1.5, "m-blue"); }).join("")],
 		"keyboard": [48,
-			box(7, 9, 34, 33, 8, "p-line p-soft") + box(7, 6, 34, 31, 8, "b-face p-line") + '<path class="m-blue-line" d="M19.5 14.5V28.5H22.5C27.5 28.5 30 26 30 21.5C30 17 27.5 14.5 22.5 14.5Z"/>', 6],
+			// The left end of a keyboard, its rows cut off on the right
+			[[1, 7, 16], [19, 7, 10], [31, 7, 10], [1, 19, 19], [34, 19, 10], [1, 31, 25], [28, 31, 10]].map(function (key) { return box(key[0], key[1], key[2], 10, 2.5, "w-bar"); }).join("") +
+			'<path class="w-bar" d="M47 7H45.5Q43 7 43 9.5V14.5Q43 17 45.5 17H47ZM47 31H42.5Q40 31 40 33.5V38.5Q40 41 42.5 41H47Z"/>' + box(22, 19, 10, 10, 2.5, "m-blue")],
 		"news": [48,
 			box(9, 5, 30, 38, 6, "p-line") + box(15, 12, 11, 4, 2, "m-blue") + box(15, 21, 18, 3, 1.5, "w-bar") + box(15, 27.5, 18, 3, 1.5, "w-bar") + box(15, 34, 11, 3, 1.5, "w-bar") +
 			dot([39, 7], 6, "b-face") + dot([39, 7], 4, "m-blue"), 8],
-		"handbook": [48,
-			'<path class="p-line p-soft" d="M24 12C20 9 14 8 7 8Q4 8 4 11V35Q4 38 7 38C14 38 20 39 24 42C28 39 34 38 41 38Q44 38 44 35V11Q44 8 41 8C34 8 28 9 24 12Z"/><path class="p-line" d="M24 12V42"/>' +
-			'<path class="m-blue-line" d="M10 16C13.5 16 16 16.6 18.5 18M10 23C13.5 23 16 23.6 18.5 25"/><path class="p-grey" d="M38 16C34.5 16 32 16.6 29.5 18M38 23C34.5 23 32 23.6 29.5 25"/>', 3],
 		"forum": [48,
-			// A question, and the answer in front of it
-			'<path class="p-line p-soft" d="M10 5H30Q36 5 36 11V20Q36 26 30 26H17L9 33V26Q4 25.5 4 20V11Q4 5 10 5Z"/>' +
-			'<path class="b-face" d="M21 17H38Q44 17 44 23V32Q44 37.5 39 38V45L31 38H21Q15 38 15 32V23Q15 17 21 17Z"/><path class="p-line" d="M21 17H38Q44 17 44 23V32Q44 37.5 39 38V45L31 38H21Q15 38 15 32V23Q15 17 21 17Z"/>' +
-			'<path class="m-blue-line" d="M22 24.5H37M22 30.5H32"/>', 3],
+			'<path class="p-line" d="M31.2 38A17.5 17.5 0 1 1 38.9 29.9C38.2 33.8 38.9 37.3 41 40.5C37.3 40.9 34 40 31.2 38Z"/>' +
+			[15.5, 23, 30.5].map(function (x) { return dot([x, 22.5], 2.3, "m-blue"); }).join(""), 4.5],
 		"tips": [48,
-			'<path class="p-line m-yellow-area" d="M24 4C15.5 4 10 10 10 17.5C10 22.5 12.5 25.5 15 28.5C16.6 30.4 17.5 32 17.5 34H30.5C30.5 32 31.4 30.4 33 28.5C35.5 25.5 38 22.5 38 17.5C38 10 32.5 4 24 4Z"/><path class="p-line" d="M18.5 39H29.5M21.5 44H26.5"/><path class="p-grey" d="M17 17.5C17 13.5 19.5 11 23.5 11"/>', 9],
+			sparkle(18, 26, 13, "m-blue-area") + sparkle(18, 26, 13, "m-blue-line") + sparkle(34, 12.5, 5.5, "p-line") + sparkle(34.5, 36, 3.8, "p-line"), 4],
 
 		// Copying, and other masters
 		"copy-paste": [48,
 			box(6, 6, 25, 25, 6, "p-line p-soft") + box(17, 17, 25, 25, 6, "b-face p-line") + slab(29.5, 29.5, 1), 5],
+		"import": [48,
+			// The box of one font on its way to another; the edges are drawn
+			// from their middle, for the dashes to match at top and bottom
+			box(1, 15, 18, 18, 4.5, "p-line") + slab(10, 24, 0.77, "p-grey-slab") + box(39, 15, 18, 18, 4.5, "p-line") + slab(48, 24, 0.77) +
+			[[25.8, 0.5], [32.6, 0.8]].map(function (edge) {
+				return '<path class="p-line" style="stroke-dasharray: 3 3.4; stroke-dashoffset: 1.5; stroke-opacity: ' + edge[1] + '" d="M' + edge[0] + " 24v-4.5q0 -4.5 -4.5 -4.5M" + edge[0] + ' 24v4.5q0 4.5 -4.5 4.5"/>';
+			}).join("")],
 		"copy-all": [48,
 			box(4, 4, 28, 28, 6, "p-line p-soft") + box(13, 13, 31, 31, 6, "b-face p-line") + slab(23.5, 30.5, 1.05) + box(31.5, 19, 7, 7, 2, "m-teal-line") + '<path class="m-anchor-linked" d="M35 31.5L39 35.5L35 39.5L31 35.5Z"/>', 3],
 		"cut": [48,
@@ -197,12 +208,20 @@
 		"paste": [48,
 			box(8, 8, 32, 36, 6, "p-line") + box(16.5, 4, 15, 8.5, 3.5, "b-face") + box(16.5, 4, 15, 8.5, 3.5, "p-line p-soft") + slab(24, 28, 1.15), 7],
 		"clear": [48,
-			// A broom
-			'<path class="p-line p-soft" d="M23.5 21.4L39.1 5.8A2.4 2.4 0 0 1 42.6 9.2L27.0 24.8"/><path class="m-blue-area" d="M16.8 21.4C13.7 24.3 9.4 25.7 5.2 26.3C7.1 35.2 14 42.1 22.1 43.3C22.9 38.1 24.4 34.1 27.1 31.6Z"/><path class="p-line" d="M16.8 21.4C13.7 24.3 9.4 25.7 5.2 26.3C7.1 35.2 14 42.1 22.1 43.3C22.9 38.1 24.4 34.1 27.1 31.6Z"/><path class="p-line p-soft" d="M22.1 19.9L28.6 26.4L26.7 30L27.1 31.6L16.8 21.4L18 22.1Z"/><path class="m-blue-line" d="M8.9 31.9L13.8 29.4M16.3 39.5L17.3 37.4"/>', 3],
+			// What the tagger leaves on a glyph – a diagonal, a Fix Point, an
+			// anchor link, a terminal – and an X in front of it
+			slab(12, 12.5, 1.2) + box(27.5, 6.5, 13, 13, 3.2, "m-teal-line") + '<path class="m-anchor-linked" d="M12.5 28L20 35.5L12.5 43L5 35.5Z"/><path class="m-green-glow" d="M29 37.9L41 33.1"/><path class="m-green-line" d="M29 37.9L41 33.1"/>' +
+			'<path class="p-knockout" style="stroke-width: 7; stroke-linecap: round" d="M15.5 15.5L32.5 32.5M32.5 15.5L15.5 32.5"/><path class="m-red-line" style="stroke-width: 2.8" d="M15.5 15.5L32.5 32.5M32.5 15.5L15.5 32.5"/>', 4],
 		"propagate": [48, masters("m-link-line"), 1],
 		"link-masters": [48, masters("m-link-dash"), 1],
 		"generate-from": [48,
-			box(3, 10, 14, 28, 4, "p-line p-soft") + '<path class="m-blue-line" d="M21.5 24H30M26.5 20.5L30 24L26.5 27.5"/><path class="m-blue-area" d="M40 10H43.9Q47.6 10 47 13.4L43.1 34.8Q42.5 38 39.3 38H35.6Q32 38 32.6 34.6L36.5 13.2Q37.1 10 40 10Z"/><path class="p-line" d="M40 10H43.9Q47.6 10 47 13.4L43.1 34.8Q42.5 38 39.3 38H35.6Q32 38 32.6 34.6L36.5 13.2Q37.1 10 40 10Z"/>', 2],
+			// The n of the figures, and what the filter makes of it at 12° and
+			// 70 % curve correction (docs/figures/nova.json), in font units, the
+			// corners rounded. The band’s lines are clipped to lie inside it.
+			'<g transform="translate(-1.1 37.2) scale(0.052)"><clipPath id="generate-from-band"><path d="M450 0V-327C450 -430 396 -490 308 -497H766L660 0Z"/></clipPath>' +
+			'<g clip-path="url(#generate-from-band)"><path class="m-blue-area" d="M300 -500H780V0H300Z"/><path class="m-blue-line" style="stroke-width: 4" d="M300 -497H780M440 0H670"/></g>' +
+			'<path class="p-solid" d="M160 -14L160 -290C160 -377 210 -431 280 -431C338 -431 370 -396 370 -323L370 -14Q370 0 384 0L456 0Q470 0 470 -14L470 -327C470 -440 408 -506 308 -506C238 -506 189 -474 160 -417L160 -483Q160 -497 146 -497L74 -497Q60 -497 60 -483L60 -14Q60 0 74 0L146 0Q160 0 160 -14Z"/>' +
+			'<path class="m-blue" transform="translate(640 0)" d="M109.9 -13.7L173 -311C189 -385 242 -431 306 -431C372 -431 400 -391 382 -307L319.9 -13.7Q317 0 331 0L403 0Q417 0 419.9 -13.7L481 -301C509 -430 454 -506 339 -506C281 -506 234 -480 200 -435L210.1 -483.3Q213 -497 199 -497L127 -497Q113 -497 110.1 -483.3L9.9 -13.7Q7 0 21 0L93 0Q107 0 109.9 -13.7Z"/></g>', 1.6],
 
 		// Buttons on the canvas, as in the plugin
 		"button-flip": [22,

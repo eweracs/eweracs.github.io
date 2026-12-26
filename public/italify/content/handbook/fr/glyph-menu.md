@@ -13,7 +13,7 @@ Lie les ancres qui n’ont pas de lien : *Toutes*, ou celles que vous cochez so
 Copie les données des calques sélectionnés dans les autres masters.
 ## Supprimer | clear | ⌥
 Retire les données des calques sélectionnés. Maintenez la touche pour tous les masters.
-## Importer | copy-paste
+## Importer | import
 Prend les données d’un autre master ou d’une autre police. **Remplace** ce que contiennent les glyphes.
 ## [Lier les masters…](sync-masters#linked-masters) | link-masters
 Permet aux masters de partager les données d’une seule source. S’applique à toute la police.

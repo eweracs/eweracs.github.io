@@ -13,7 +13,7 @@ Links anchors that have no link: *All*, or those you tick under *Define…*
 Copies the data of the selected layers to the other masters.
 ## Clear | clear | ⌥
 Removes it from the selected layers. Hold the key for all masters.
-## Import | copy-paste
+## Import | import
 Takes the data from another master or font. **Replaces** what the glyphs have.
 ## [Link Masters…](sync-masters#linked-masters) | link-masters
 Lets masters share the data of one source. Applies to the whole font.

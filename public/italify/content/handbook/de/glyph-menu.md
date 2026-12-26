@@ -13,7 +13,7 @@ Verknüpft Anker, die noch keine Verknüpfung haben: *Alle* oder die unter *Fest
 Kopiert die Daten der ausgewählten Ebenen auf die anderen Master.
 ## Entfernen | clear | ⌥
 Entfernt die Daten von den ausgewählten Ebenen. Mit gedrückter Taste in allen Mastern.
-## Importieren | copy-paste
+## Importieren | import
 Übernimmt die Daten aus einem anderen Master oder einer anderen Schrift. **Ersetzt**, was die Glyphen haben.
 ## [Master verknüpfen…](sync-masters#linked-masters) | link-masters
 Lässt Master die Daten einer Quelle gemeinsam nutzen. Gilt für die ganze Schrift.

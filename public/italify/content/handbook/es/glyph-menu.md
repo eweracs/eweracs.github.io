@@ -13,7 +13,7 @@ Vincula las anclas que no tienen vínculo: *Todas*, o las que marque en *Definir
 Copia los datos de las capas seleccionadas a los demás másteres.
 ## Eliminar | clear | ⌥
 Quita los datos de las capas seleccionadas. Mantenga presionada la tecla para todos los másteres.
-## Importar | copy-paste
+## Importar | import
 Toma los datos de otro máster o de otra fuente. **Reemplaza** lo que tienen los glifos.
 ## [Vincular másteres…](sync-masters#linked-masters) | link-masters
 Permite que los másteres compartan los datos de un solo origen. Se aplica a toda la fuente.

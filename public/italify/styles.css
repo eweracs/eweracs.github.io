@@ -3172,7 +3172,7 @@ main.doc {
 .icon .p-line { stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon .p-soft { fill: var(--color-secondary); fill-opacity: 0.14; }
 .icon .m-blue-slab { fill: var(--mark-blue); fill-opacity: 0.25; stroke: var(--mark-blue); stroke-width: 1.7; stroke-linejoin: round; }
-.icon .m-yellow-area { fill: var(--mark-yellow); fill-opacity: 0.22; }
+.icon .p-grey-slab { fill: var(--color-secondary); fill-opacity: 0.14; stroke: var(--color-secondary); stroke-opacity: 0.5; stroke-width: 1.7; stroke-linejoin: round; }
 .icon .b-face { fill: var(--color-surface); }
 .p-solid { fill: var(--color-primary); }
 .p-knockout { fill: none; stroke: var(--color-surface); stroke-width: 1.8; }
