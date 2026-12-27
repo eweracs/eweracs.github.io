@@ -55,6 +55,8 @@ Theoretically, any curve can be treated with Italify. Whether it actually makes 
 If you want to leave off your horizontal or vertical extreme nodes for curve segments, no problem.
 ## Vertical extremes | extremes
 Keep your vertical extremes, if you prefer.
+## Quadratic outlines | quadratic
+You can even use Italify on quadratic curves.
 ```
 
 ## Why not one of the existing approaches? {#prior-art}

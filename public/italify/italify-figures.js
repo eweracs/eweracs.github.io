@@ -254,24 +254,33 @@
 
 	/* ---- Outlines ------------------------------------------------------
 	   `commands` is one string for all of a glyph’s paths (M L C Z), the
-	   coordinates a flat array beside it. */
+	   coordinates a flat array beside it. Quadratic paths have Q, an
+	   off-curve point and a node, and O, an off-curve point followed by
+	   another one: the node halfway between the two is implied, so it is
+	   neither stored nor shown. */
 
 	function n(v) { return Math.round(v * 100) / 100; }
 
 	function pathData(commands, c) {
 		var d = "", k = 0;
 		for (var i = 0; i < commands.length; i++) {
-			var count = { M: 2, L: 2, C: 6, Z: 0 }[commands[i]];
-			d += commands[i];
+			var count = { M: 2, L: 2, C: 6, O: 2, Q: 4, Z: 0 }[commands[i]], implied = commands[i] === "O";
+			d += implied ? "Q" : commands[i];
 			for (var j = 0; j < count; j++) d += (j ? " " : "") + n(c[k++]);
+			if (implied) d += " " + n((c[k - 2] + c[k]) / 2) + " " + n((c[k - 1] + c[k + 1]) / 2);
 		}
 		return d;
 	}
 
 	// The glyph’s points: on-curve nodes in path order (as the exporter
-	// numbers them) and every handle with the node it belongs to.
+	// numbers them), off-curve points, and the handles as lines – from a node
+	// to its off-curve point; on quadratic paths from point to point.
 	function points(commands, c) {
-		var on = [], handles = [], k = 0, cur, start;
+		var on = [], off = [], handles = [], k = 0, cur, start;
+		function arrive(end) {
+			if (end[0] !== start[0] || end[1] !== start[1]) on.push(end);
+			cur = end;
+		}
 		for (var i = 0; i < commands.length; i++) {
 			var type = commands[i];
 			if (type === "M" || type === "L") {
@@ -280,14 +289,24 @@
 				if (type === "M") start = cur;
 				k += 2;
 			} else if (type === "C") {
-				var end = [c[k + 4], c[k + 5]];
-				handles.push([cur, [c[k], c[k + 1]]], [end, [c[k + 2], c[k + 3]]]);
-				if (end[0] !== start[0] || end[1] !== start[1]) on.push(end);
-				cur = end;
+				var end = [c[k + 4], c[k + 5]], out = [c[k], c[k + 1]], into = [c[k + 2], c[k + 3]];
+				off.push(out, into);
+				handles.push([cur, out], [end, into]);
+				arrive(end);
 				k += 6;
+			} else if (type === "O" || type === "Q") {
+				var point = [c[k], c[k + 1]];
+				off.push(point);
+				handles.push([cur, point]);
+				cur = point;
+				k += 2;
+				if (type === "O") continue;
+				handles.push([point, [c[k], c[k + 1]]]);
+				arrive([c[k], c[k + 1]]);
+				k += 2;
 			}
 		}
-		return { on: on, handles: handles };
+		return { on: on, off: off, handles: handles };
 	}
 
 	function mix(a, b, t) {
@@ -348,7 +367,8 @@
 	function canvas(data, px, coords) {
 		var p = points(data.commands, coords || data.upright);
 		return tag("path", { d: pathData(data.commands, data.upright), "class": "f-canvas" }) +
-			p.handles.map(function (h) { return line(h[0], h[1], "f-handle") + dot(h[1], 2 * px, "f-offcurve"); }).join("") +
+			p.handles.map(function (h) { return line(h[0], h[1], "f-handle"); }).join("") +
+			p.off.map(function (q) { return dot(q, 2 * px, "f-offcurve"); }).join("") +
 			p.on.map(function (q) { return dot(q, 2.6 * px, "f-node"); }).join("");
 	}
 
@@ -912,7 +932,8 @@
 			nodes: function (data, coords, px) {
 				var p = points(data.commands, coords);
 				return tag("path", { d: pathData(data.commands, coords), "class": "f-result-fill" }) + tag("path", { d: pathData(data.commands, coords), "class": "f-canvas" }) +
-					p.handles.map(function (h) { return line(h[0], h[1], "f-handle-strong") + dot(h[1], 2.6 * px, "f-offcurve"); }).join("") +
+					p.handles.map(function (h) { return line(h[0], h[1], "f-handle-strong"); }).join("") +
+					p.off.map(function (q) { return dot(q, 2.6 * px, "f-offcurve"); }).join("") +
 					p.on.map(function (q) { return dot(q, 4 * px, "f-node"); }).join("");
 			},
 			canvas: function (data, s, px) { return this.nodes(data, data.upright, px); },
@@ -1747,6 +1768,7 @@
 	}
 	["diagonal", "sweep", "inflect", "sinhala", "contrast", "implicit"].forEach(function (id) { FIGURES["demo-" + id] = demo(id); });
 	FIGURES["demo-overlap"] = demo("overlap", { option: "Remove overlap" });
+	FIGURES["demo-quadratic"] = demo("quadratic", { option: "Quadratic" });
 	FIGURES["demo-extremes"] = demo("extremes", { setting: "Keep nodes on extremes" });
 	FIGURES["demo-retal"] = demo("retal", { styles: true }); // italic, retalic
 
