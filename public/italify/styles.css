@@ -2094,9 +2094,10 @@ main.landing .quote figcaption {
 }
 
 /* Obfuscated email: the domain is supplied by CSS, matching the main
-   site’s convention. */
-.email-protected::after {
-	content: "@gmail.com";
+   site’s convention. hello@ is forwarded to the vendor's mailbox by the
+   Worker (Scripts/TrialWorker/src/inbound.mjs). */
+.email-italify::after {
+	content: "@italify.sebastiancarewe.com";
 }
 
 /* ---- Documentation pages (handbook, Python API, licence terms) ------

@@ -8,7 +8,7 @@ caption: Font in use: [MNKY Wilson](https://mnkytype.com/wilson).
 
 ## A corrected oblique in an instant {#overview}
 
-The Glyphs plugin is available directly from the Plugin Manager in Glyphs 3 and Glyphs 4, and is licensed per master or per time period. I am happy to give you a demo, in person or by video: sebastian.carewe<span class="email-protected"></span>
+The Glyphs plugin is available directly from the Plugin Manager in Glyphs 3 and Glyphs 4, and is licensed per master or per time period. I am happy to give you a demo, in person or by video: hello<span class="email-italify"></span>
 
 ```buttons
 [Read the handbook](handbook/) primary

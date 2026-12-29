@@ -40,7 +40,7 @@ Count everyone who works for your organisation, whether employed or working free
 <!-- Seats, part of the size step: the first at full price, each further
      one at 20 % – the same rule the Worker prices from, server-side. The
      stepper stops at the chosen size's data-max-seats. -->
-<div class="seat-row" id="seats" role="group" aria-label="Seats">
+<div class="choice-grid seat-row" id="seats" role="group" aria-label="Seats">
 	<div class="seat-stepper" id="seat-stepper">
 		<button type="button" id="seats-down" aria-label="One seat fewer">−</button>
 		<output id="seats-value" aria-live="polite">1 seat</output>
@@ -48,6 +48,7 @@ Count everyone who works for your organisation, whether employed or working free
 	</div>
 	<p class="seat-text">One seat is one person, on up to three Macs. Each extra seat is 80% off.</p>
 </div>
+<p class="seat-contact">Get in touch for custom licensing options: hello<span class="email-italify"></span></p>
 
 ## Licence {#licence}
 
@@ -219,7 +220,7 @@ For the invoice. Your licence key is sent to the email you enter during payment.
 
 ## Free credits {#free}
 
-**Student, or working on a minority script?** Get in touch for free master credits for your whole project: sebastian.carewe<span class="email-protected"></span>
+**Student, or working on a minority script?** Get in touch for free master credits for your whole project: hello<span class="email-italify"></span>
 
 ## FAQ {#faq}
 

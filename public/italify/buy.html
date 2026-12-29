@@ -18,7 +18,7 @@
 	} catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=48">
+<link rel="stylesheet" href="styles.css?v=49">
 <style>
 	/* The Buy page, in the landing page's wide layout (styles.css,
 	   "Landing page"): a short grid-paper intro, then the order as steps
@@ -280,20 +280,27 @@
 	.renew-switch input:disabled { opacity: 0.45; cursor: default; }
 	.renew-note { margin: 6px 0 0; font-size: 16px; line-height: 24px; color: var(--color-secondary); }
 
-	/* ---- Seats: the stepper under the size cards, its terms beside it ---- */
-	.seat-row { display: flex; align-items: center; gap: 16px 24px; margin-top: 28px; }
-	.seat-row .seat-text { margin: 0; font-size: 16px; line-height: 24px; color: var(--color-secondary); }
+	/* ---- Seats: on the size cards' own grid (.choice-grid) – the stepper
+	   as wide as one card, its terms across the other columns ---- */
+	.seat-row { align-items: center; margin-top: 28px; }
+	.seat-row .seat-text { grid-column: 2 / -1; margin: 0; font-size: 16px; line-height: 24px; color: var(--color-secondary); }
+	/* The size step's last line: whom to ask when none of it fits. */
+	.page-buy .seat-contact { margin: 20px 0 0; font-size: 16px; line-height: 24px; color: var(--color-secondary); }
 	.seat-stepper {
-		flex: none;
-		display: inline-flex;
+		display: flex;
 		align-items: center;
+		justify-content: space-between;
 		border: 1px solid var(--color-border);
 		border-radius: var(--rounded-full);
 		background: var(--color-surface);
 	}
+	/* The buttons give way where the cards are narrow; the count keeps the
+	   room "10 seats" needs, so nothing shifts while stepping. */
 	.seat-stepper button {
-		width: 48px;
+		flex: 0 1 48px;
+		min-width: 0;
 		height: 48px;
+		padding: 0;
 		border: none;
 		border-radius: var(--rounded-full);
 		background: transparent;
@@ -304,9 +311,20 @@
 	}
 	.seat-stepper button:hover:not(:disabled) { background: var(--color-muted); }
 	.seat-stepper button:disabled { color: var(--color-border); cursor: default; }
-	.seat-stepper output { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+	.seat-stepper output {
+		flex: none;
+		min-width: 3.7em;
+		font-size: 18px;
+		text-align: center;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+	/* The narrowest cards: just before the order summary moves below. */
+	@media (min-width: 1001px) and (max-width: 1060px) {
+		.seat-stepper output { font-size: 16px; }
+	}
 	@media (max-width: 700px) {
-		.seat-row { flex-direction: column; align-items: flex-start; }
+		.seat-row .seat-text { grid-column: 1 / -1; }
 	}
 
 	/* ---- Your details ---- */
