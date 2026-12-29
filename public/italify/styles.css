@@ -208,7 +208,9 @@ header.site .column {
 /* The handbook’s languages (main.js, initLanguageSwitch): a menu beside the
    wordmark, in small capitals as high as its x-height and on its baseline.
    The x-height is 500 of the drawing’s 903 units, Fizz’s small capitals
-   are 0.498 em high: 500 / 903 / 0.498 = 1.112 times the wordmark. */
+   are 0.498 em high: 500 / 903 / 0.498 = 1.112 times the wordmark.
+   The languages in the menu are smaller, as high as the capitals of the
+   language buttons on sebastiancarewe.com: those are 22px, 0.622 em high. */
 .lang-switch {
 	--wordmark-height: 26px;
 	position: relative;
@@ -318,16 +320,13 @@ header.site .column {
 	padding: 4px 14px 7px;
 	border-radius: var(--rounded-md);
 	color: var(--color-secondary);
+	font-size: calc(22px * 0.622 / 0.498);
 	line-height: 32px;
 	text-decoration: none;
 }
 
 .lang-menu a:hover {
 	background: var(--color-muted);
-	color: var(--color-primary);
-}
-
-.lang-menu a[aria-current] {
 	color: var(--color-primary);
 }
 

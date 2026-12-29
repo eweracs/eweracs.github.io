@@ -1217,21 +1217,22 @@
 		menu.className = "lang-menu";
 		menu.id = "lang-menu";
 		LANGUAGES.forEach(function (l) {
+			// The button names the language shown, the menu the others.
+			if (l[0] === shown) {
+				button.innerHTML = '<span>' + l[0] + '</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1"/></svg>';
+				button.setAttribute("aria-label", localized("Language") + ": " + l[1]);
+				return;
+			}
 			const item = document.createElement("li"), link = document.createElement("a");
 			link.href = addressIn(l[0]);
 			link.lang = link.hreflang = l[0];
 			link.textContent = l[0];
 			link.setAttribute("aria-label", l[1]);
-			if (l[0] === shown) {
-				link.setAttribute("aria-current", "true");
-				button.innerHTML = '<span>' + l[0] + '</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1L5 5L9 1"/></svg>';
-				button.setAttribute("aria-label", localized("Language") + ": " + l[1]);
-			}
 			link.addEventListener("click", function (event) {
 				if (event.metaKey || event.ctrlKey || event.shiftKey) return;
 				event.preventDefault();
 				setOpen(false);
-				if (l[0] !== language) switchTo(l[0]);
+				switchTo(l[0]);
 			});
 			item.appendChild(link);
 			menu.appendChild(item);
