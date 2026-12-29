@@ -287,10 +287,12 @@ header.site .column {
 	outline-offset: 4px;
 }
 
+/* Centred under the language and its arrow. */
 .lang-menu {
 	position: absolute;
 	top: calc(100% + 14px);
-	left: -23px;
+	left: 50%;
+	translate: -50%;
 	margin: 0;
 	padding: 8px;
 	list-style: none;
@@ -322,6 +324,7 @@ header.site .column {
 	color: var(--color-secondary);
 	font-size: calc(22px * 0.622 / 0.498);
 	line-height: 32px;
+	text-align: center;
 	text-decoration: none;
 }
 
