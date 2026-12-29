@@ -37,6 +37,18 @@ Count everyone who works for your organisation, whether employed or working free
 	</button>
 </div>
 
+<!-- Seats, part of the size step: the first at full price, each further
+     one at 20 % – the same rule the Worker prices from, server-side. The
+     stepper stops at the chosen size's data-max-seats. -->
+<div class="seat-row" id="seats" role="group" aria-label="Seats">
+	<div class="seat-stepper" id="seat-stepper">
+		<button type="button" id="seats-down" aria-label="One seat fewer">−</button>
+		<output id="seats-value" aria-live="polite">1 seat</output>
+		<button type="button" id="seats-up" aria-label="One seat more">+</button>
+	</div>
+	<p class="seat-text">One seat is one person, on up to three Macs. Each extra seat is 80% off.</p>
+</div>
+
 ## Licence {#licence}
 
 Not sure? Master credits suit an in-development project with no fixed timeline. If you are familiar with Italify and have many masters or a set timeline, time passes are ideal.
@@ -96,21 +108,6 @@ Unlimited masters while the pass runs. It starts when you start it in Italify.
 	<p class="renew-note" id="renew-note">Renews every <span id="renew-unit">month</span> until you cancel.</p>
 	<p class="renew-note" id="renew-unavailable" hidden>Automatic renewal is not available for weekly passes. A month pass is cheaper.</p>
 </div>
-
-## Seats {#seats}
-
-One seat is one person, on up to three Macs – and no more seats than your organisation size has people. Each extra seat is 80% off.
-
-<!-- Seats: the first at full price, each further one at 20 % – the
-     same rule the Worker prices from, server-side. The stepper stops at
-     the chosen size's data-max-seats; buy then fills in the note
-     below to say why. -->
-<div class="seat-stepper" id="seat-stepper">
-	<button type="button" id="seats-down" aria-label="One seat fewer">−</button>
-	<output id="seats-value" aria-live="polite">1 seat</output>
-	<button type="button" id="seats-up" aria-label="One seat more">+</button>
-</div>
-<p class="seat-note" id="seat-note" aria-live="polite" hidden></p>
 
 ## Your details {#order}
 

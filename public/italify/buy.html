@@ -164,6 +164,10 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.choice-card:disabled .choice-price { font-size: 16px; line-height: 22px; font-weight: 400; }
+	/* Under every price in the steps: it is the first seat's. The total
+	   for all seats is in the order summary. */
+	.price-seat { display: block; font-size: 16px; line-height: 22px; font-weight: 400; color: var(--color-secondary); }
+	.price-seat[hidden] { display: none; }
 	.kind-option { padding: 26px 28px; }
 	.kind-option .choice-name { font-size: 26px; line-height: 32px; }
 	.kind-option .choice-desc { font-size: 17px; line-height: 26px; max-width: 22rem; }
@@ -262,6 +266,7 @@
 	.credit-readout p { margin: 0; }
 	.readout-name { font-size: 26px; line-height: 32px; font-weight: 600; }
 	.readout-sub { margin-top: 2px; font-size: 16px; line-height: 22px; color: var(--color-secondary); }
+	.readout-cost { flex: none; text-align: right; }
 	.readout-price { font-size: 36px; line-height: 40px; font-weight: 650; font-variant-numeric: tabular-nums; }
 
 	/* ---- Renewal switch (month and year passes) ---- */
@@ -274,8 +279,11 @@
 	.renew-switch input:disabled { opacity: 0.45; cursor: default; }
 	.renew-note { margin: 6px 0 0; font-size: 16px; line-height: 24px; color: var(--color-secondary); }
 
-	/* ---- Seats ---- */
+	/* ---- Seats: the stepper under the size cards, its terms beside it ---- */
+	.seat-row { display: flex; align-items: center; gap: 16px 24px; margin-top: 28px; }
+	.seat-row .seat-text { margin: 0; font-size: 16px; line-height: 24px; color: var(--color-secondary); }
 	.seat-stepper {
+		flex: none;
 		display: inline-flex;
 		align-items: center;
 		border: 1px solid var(--color-border);
@@ -296,9 +304,9 @@
 	.seat-stepper button:hover:not(:disabled) { background: var(--color-muted); }
 	.seat-stepper button:disabled { color: var(--color-border); cursor: default; }
 	.seat-stepper output { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
-	/* Why the stepper stops: the chosen size has no more people. */
-	.seat-note { margin: 12px 0 0; font-size: 16px; line-height: 24px; color: var(--color-secondary); }
-	.seat-note[hidden] { display: none; }
+	@media (max-width: 700px) {
+		.seat-row { flex-direction: column; align-items: flex-start; }
+	}
 
 	/* ---- Your details ---- */
 	.order-form {
@@ -636,7 +644,7 @@ document.addEventListener("italify:rendered", function () {
 	// them. Everything stays in the order content/buy.md gives it.
 	var intro = main.querySelector("section:first-child");
 	if (intro && !intro.dataset.section) intro.classList.add("buy-intro");
-	var STEP_IDS = ["size", "licence", "credits", "time", "seats", "order"];
+	var STEP_IDS = ["size", "licence", "credits", "time", "order"];
 	var steps = STEP_IDS.map(section);
 	var shop = document.createElement("div");
 	shop.className = "shop";
@@ -659,7 +667,6 @@ document.addEventListener("italify:rendered", function () {
 	var seatsDown = document.getElementById("seats-down");
 	var seatsUp = document.getElementById("seats-up");
 	var seatsValue = document.getElementById("seats-value");
-	var seatNote = document.getElementById("seat-note");
 	var country = document.getElementById("order-country");
 	var vatRow = document.getElementById("order-vat-row");
 	var vatInput = document.getElementById("order-vat");
@@ -793,7 +800,8 @@ document.addEventListener("italify:rendered", function () {
 		picker.appendChild(tickRow);
 		var box = document.createElement("div");
 		box.className = "credit-readout";
-		box.innerHTML = '<div><p class="readout-name"></p><p class="readout-sub"></p></div><p class="readout-price"></p>';
+		box.innerHTML = '<div><p class="readout-name"></p><p class="readout-sub"></p></div>'
+			+ '<div class="readout-cost"><p class="readout-price"></p><p class="price-seat">First seat</p></div>';
 		readout = {
 			name: box.querySelector(".readout-name"),
 			sub: box.querySelector(".readout-sub"),
@@ -831,7 +839,7 @@ document.addEventListener("italify:rendered", function () {
 			card.className = "choice-card pass-option";
 			card.dataset.pass = pass.slug;
 			card.setAttribute("role", "radio");
-			card.innerHTML = '<span class="choice-name"></span><span class="choice-price"></span>';
+			card.innerHTML = '<span class="choice-name"></span><span class="choice-price"></span><span class="price-seat">First seat</span>';
 			card.querySelector(".choice-name").textContent = pass.label;
 			passGrid.appendChild(card);
 		});
@@ -949,6 +957,7 @@ document.addEventListener("italify:rendered", function () {
 				card.querySelector(".choice-price").textContent = price === null
 					? p.offeredBy.join(" and ") + " only"
 					: euros(price);
+				card.querySelector(".price-seat").hidden = price === null;
 			});
 			markChosen(passGrid, ".pass-option", function (card) { return pass && card.dataset.pass === pass.slug; });
 		}
@@ -967,16 +976,6 @@ document.addEventListener("italify:rendered", function () {
 		var covered = seatsCovered(size);
 		if (seatsDown) seatsDown.disabled = !!topUp || n <= 1;
 		if (seatsUp) seatsUp.disabled = !!topUp || n >= Math.min(MAX_SEATS, covered);
-		// Stopped by the size rather than the stepper: say why.
-		if (seatNote) {
-			var atSizeLimit = !topUp && covered < MAX_SEATS && n >= covered;
-			var why = !atSizeLimit ? "" : (covered === 1
-				? sizeNames[size] + " covers one person, so it has one seat."
-				: sizeNames[size] + " covers up to " + covered + " people, so it has up to " + covered + " seats.")
-				+ " For more, choose a larger organisation size.";
-			seatNote.hidden = !atSizeLimit;
-			if (seatNote.textContent !== why) seatNote.textContent = why;
-		}
 
 		// Summary.
 		var item = chosen();
