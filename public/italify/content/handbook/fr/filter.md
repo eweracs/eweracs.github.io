@@ -147,7 +147,7 @@ Tout argument omis prend la valeur entre parenthèses.
 
 ```more Instances entre les masters
 - Les paramètres enregistrés sont interpolés : à mi-chemin entre un master à 40 % et un autre à 100 %, une instance reçoit 70 %. Au-delà du dernier master, ses valeurs restent inchangées.
-- Il en va de même pour les valeurs d’un [point fixe](tags#fix-point), d’un [flux de courbe](tags#curve-flow) (lorsque chaque master en a un) et des [réglages d’une terminaison](tags#terminal-settings).
+- Il en va de même pour les valeurs d’un [point fixe](tags#fix-point), d’une [courbe centrale](tags#spine), d’un [flux de courbe](tags#curve-flow) (lorsque chaque master en a un) et des [réglages d’une terminaison](tags#terminal-settings).
 - Les diagonales et toutes les autres balises proviennent du premier master dont l’instance est issue.
 - Avec des crédits de master, chaque master dont l’instance est issue doit être [activé](settings#licences). Un pass couvre toutes les instances.
 ```

@@ -147,7 +147,7 @@ Lo que omita toma el valor entre paréntesis.
 
 ```more Instancias entre másteres
 - Los parámetros guardados se interpolan: a medio camino entre un máster con 40 % y otro con 100 %, una instancia recibe 70 %. Más allá del último máster, sus valores se mantienen.
-- Lo mismo ocurre con los valores de un [punto fijo](tags#fix-point), un [flujo de curva](tags#curve-flow) (cuando todos los másteres tienen uno) y los [ajustes de una terminación](tags#terminal-settings).
+- Lo mismo ocurre con los valores de un [punto fijo](tags#fix-point), una [espina](tags#spine), un [flujo de curva](tags#curve-flow) (cuando todos los másteres tienen uno) y los [ajustes de una terminación](tags#terminal-settings).
 - Las diagonales y todas las demás etiquetas proceden del primer máster del que se genera la instancia.
 - Con créditos de máster, todos los másteres de los que se genera la instancia tienen que estar [activados](settings#licences). Un pase cubre todas las instancias.
 ```

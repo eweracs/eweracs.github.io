@@ -93,6 +93,9 @@
 		"curve-flow": [48,
 			'<path class="p-soft" d="M4 9C18 9 27 14 32 24L22.5 29C19 22 13 19 4 19Z"/><path class="p-line" d="M4 9C18 9 27 14 32 24"/>' +
 			'<path class="m-teal-dash" d="M32 24C35 29 37 34 37 40"/><path class="m-teal" d="M37 35.5l4.5 4.5-4.5 4.5-4.5-4.5z"/>' + dot([32, 24], 2.4, "p-node"), 3],
+		"spine": [48,
+			'<path class="p-soft" d="M5 5C5 24 34 16 34 37V43H44V37C44 11 15 21 15 5Z"/><path class="p-line" d="M15 5C15 21 44 11 44 37"/>' +
+			'<path class="m-teal-line" d="M17 18.5L42 16"/>' + dot([17, 18.5], 3.4, "m-teal") + dot([42, 16], 3.4, "m-teal"), 4],
 		"no-curve-correction": [48,
 			'<path class="p-soft" d="M8 40C8 20 20 9 40 9V20C27 20 19 27 19 40Z"/>' +
 			'<path class="m-yellow-glow" d="M8 40C8 20 20 9 40 9"/><path class="m-yellow-line" d="M8 40C8 20 20 9 40 9"/>' + dot([8, 40], 2.4, "p-node") + dot([40, 9], 2.4, "p-node"), 4.6],
@@ -451,6 +454,37 @@
 			},
 			step: function (data, offset) {
 				return atKeys(data.steps, (offset - data.steps[0].offset) / (data.steps[1].offset - data.steps[0].offset));
+			},
+		},
+
+		// Both sides are selected, so that one line turns the two of them.
+		"spine": {
+			data: "spine",
+			controls: [{ id: "amount", label: "Spine", min: -100, max: 200, step: 1, at: 100, format: function (v) { return (v < -0.5 ? "−" : "") + percent(Math.abs(v)); } }],
+			tour: [{ amount: 0 }, { amount: 200 }, { amount: 100 }],
+			views: [[242, -248, 650], [262, -248, 650]],
+			canvas: function (data, s, px) { return canvas(data, px) + this.lines(data, s.amount, px); },
+			result: function (data, s) {
+				return result(data, this.step(data, s.amount).italic, this.step(data, 100).italic);
+			},
+			// The tagger’s control on either side: the line with its two grips,
+			// and once it is turned, the drawn tangent and the spine it gives.
+			lines: function (data, amount, px, arm) {
+				var step = this.step(data, amount), drawn = this.step(data, 100), self = this;
+				return data.spines.map(function (spine, i) {
+					var ends = self.ends(spine, step.lines[i], (arm || 50) * px), rest = self.ends(spine, drawn.lines[i], (arm || 50) * px);
+					return (Math.abs(amount - 100) < 0.5 ? "" : line(rest[0], rest[1], "m-teal-dash") + tag("path", { d: cubic(step.assumed[i]), "class": "m-teal-dash" })) +
+						line(ends[0], ends[1], "m-teal-thin") + ends.map(function (end) { return dot(end, 6 * px, "m-teal f-rim"); }).join("");
+				}).join("");
+			},
+			ends: function (spine, direction, arm) {
+				var length = Math.hypot(direction[0], direction[1]);
+				return [-1, 1].map(function (side) { return [0, 1].map(function (i) { return spine.centre[i] + side * arm * direction[i] / length; }); });
+			},
+			step: function (data, amount) {
+				var x = (amount - data.steps[0].amount) / (data.steps[1].amount - data.steps[0].amount);
+				function row(key) { return data.spines.map(function (spine, i) { return at(data.steps.map(function (step) { return step[key][i]; }), x); }); }
+				return { lines: row("lines"), assumed: row("assumed"), italic: at(data.steps.map(function (step) { return step.italic; }), x) };
 			},
 		},
 
@@ -1608,6 +1642,17 @@
 				var length = Math.hypot(now.tangent[0], now.tangent[1]) / 50 / px, handle = [corner[0] + now.tangent[0] / length, corner[1] + now.tangent[1] / length];
 				return faded(amount, tag("path", { d: cubic(now.assumed), "class": "m-teal-dash" }) + line(corner, handle, "m-teal-thin") + diamond(now.extreme, 7 * px, "m-teal f-rim") +
 					dot(handle, 6 * px, "m-teal f-rim") + pointer(handle, px, t > 0 && t < 1));
+			},
+		}),
+		// One line is turned, and the other side’s turns with it. The italic
+		// wears no mark: the dashed line shows what has changed.
+		"use-spine": tagInUse("spine", {
+			view: [252, -248, 620, 600], amount: 0,
+			goal: function (data) { return FIGURES.spine.step(data, this.amount).italic; }, plain: function (data) { return FIGURES.spine.step(data, 100).italic; },
+			mark: function () { return ""; },
+			tagging: function (data, t, px, amount) {
+				var now = mix(100, this.amount, part(t, 0)), step = FIGURES.spine.step(data, now), spine = data.spines[0];
+				return faded(amount, FIGURES.spine.lines(data, now, px) + pointer(FIGURES.spine.ends(spine, step.lines[0], 50 * px)[1], px, t > 0 && t < 1));
 			},
 		}),
 		// Angle 100 %, Position 50 %.

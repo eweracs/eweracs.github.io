@@ -61,6 +61,7 @@ window.ITALIFY_STRINGS = {
 		"Pause": ["Pause", "Pause", "Pausa"],
 		"Fix Point": ["Fixpunkt", "Point fixe", "Punto fijo"],
 		"Curve Flow": ["Kurvenfluss", "Flux de courbe", "Flujo de curva"],
+		"Spine": ["Rückgrat", "Courbe centrale", "Espina"],
 		"No Curve Correction": ["Keine Kurvenkorrektur", "Courbe non corrigée", "Sin corrección de curva"],
 		"Inktrap": ["Inktrap", "Piège à encre", "Trampa de tinta"],
 		"Outer line": ["Äußere Linie", "Ligne extérieure", "Línea exterior"],

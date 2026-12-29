@@ -12,7 +12,7 @@ Zu lange Anfasser verursachen ungewollte Wendepunkte.
 ## Verbundene Pfade | path-connected
 Eine glatt ansetzende Schulter sollte mit ihrem Stamm einen Pfad bilden.
 ## Keine Punkte an Wendestellen | path-inflection
-Ein *s* gelingt meist besser ohne Punkte in seinem Rückgrat.
+Ein *s* braucht keine Punkte in seinem Rückgrat.
 ```
 
 ```facts

@@ -12,7 +12,7 @@ Des poignées trop longues créent des inflexions indésirables.
 ## Des tracés reliés | path-connected
 Une épaule lisse doit former un seul tracé avec son fût.
 ## Pas de nœuds d’inflexion | path-inflection
-Un *s* est généralement plus réussi sans nœuds dans sa courbe centrale.
+Un *s* n’a pas besoin de nœuds dans sa courbe centrale.
 ```
 
 ```facts

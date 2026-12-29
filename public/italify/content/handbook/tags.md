@@ -7,6 +7,8 @@
 Keeps a node in place.
 ## [Curve Flow](#curve-flow) | curve-flow
 Changes how Italify continues a short curve.
+## [Spine](#spine) | spine
+Controls how inflecting curves transform.
 ## [No Curve Correction](#no-curve-correction) | no-curve-correction | N
 Only slant a curve.
 ## [Inktrap](#inktrap) | inktrap | I
@@ -52,6 +54,26 @@ Marker: Teal diamond, once adjusted
 Remove: [[⌫]] or *Reset Curve Flow*
 ```
 
+## Spine {#spine}
+
+Curves that contain an inflection can be corrected in unexpected ways. You can add extra control with the Spine tag.
+
+```figure spine
+caption: Adjust the line to control the spine. Dashed on the right: the spine at 100 %.
+```
+
+```facts
+Goes on: A curve that bends one way, then the other, with or without nodes along it. Not on quadratic curves.
+Adjust: Select a node or handle of the spine and drag either end of the line. Or click one and press [[↑]] [[↓]] for 1 %, with [[⇧]] for 10 %. With both sides of the spine selected, one line turns them both.
+Default: 100 %. The line settles there when you come close.
+Marker: Teal diamond, once adjusted
+Remove: [[⌫]] or *Reset Spine*
+```
+
+```more Masters and export
+- Each master keeps its own amount. [At export](filter#export), an instance between masters gets an amount in between; a master without one counts as 100 %.
+```
+
 ## No Curve Correction {#no-curve-correction}
 
 The curve is slanted and otherwise stays exactly as drawn.
@@ -63,7 +85,7 @@ caption: Dashed: the same curve, corrected.
 ```facts
 Goes on: Both end nodes of a curve segment
 Marker: Yellow line along the curve
-Overrides: [Fix Point](#fix-point) and [Curve Flow](#curve-flow) on that curve
+Overrides: [Fix Point](#fix-point), [Curve Flow](#curve-flow) and [Spine](#spine) on that curve
 ```
 
 ## Inktrap {#inktrap}

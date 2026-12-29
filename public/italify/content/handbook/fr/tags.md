@@ -7,6 +7,8 @@
 Garde un nœud en place.
 ## [Flux de courbe](#curve-flow) | curve-flow
 Change la façon dont Italify prolonge une courbe courte.
+## [Courbe centrale](#spine) | spine
+Contrôle la transformation des courbes à inflexion.
 ## [Courbe non corrigée](#no-curve-correction) | no-curve-correction | N
 Incline une courbe, sans plus.
 ## [Piège à encre](#inktrap) | inktrap | I
@@ -52,6 +54,26 @@ Repère: Losange bleu-vert, une fois ajusté
 Supprimer: [[⌫]] ou *Réinitialiser le flux de courbe*
 ```
 
+## Courbe centrale {#spine}
+
+Les courbes qui comportent une inflexion sont parfois corrigées de façon inattendue. La balise *Courbe centrale* vous donne un contrôle supplémentaire.
+
+```figure spine
+caption: Ajustez la ligne pour contrôler la courbe centrale. En pointillé à droite : la courbe centrale à 100 %.
+```
+
+```facts
+Se place sur: Une courbe qui tourne dans un sens, puis dans l’autre, avec ou sans nœuds intermédiaires. Pas sur les courbes quadratiques.
+Ajuster: Sélectionnez un nœud ou une poignée de la courbe centrale et faites glisser l’une des extrémités de la ligne. Ou cliquez sur l’une d’elles et appuyez sur [[↑]] [[↓]] pour 1 %, avec [[⇧]] pour 10 %. Si les deux côtés sont sélectionnés, une seule ligne les tourne tous les deux.
+Par défaut: 100 %. La ligne s’y cale quand vous vous en approchez.
+Repère: Losange bleu-vert, une fois ajustée
+Supprimer: [[⌫]] ou *Réinitialiser la courbe centrale*
+```
+
+```more Masters et exportation
+- Chaque master garde sa propre valeur. [À l’exportation](filter#export), une instance entre deux masters reçoit une valeur intermédiaire ; un master sans valeur propre compte pour 100 %.
+```
+
 ## Courbe non corrigée {#no-curve-correction}
 
 La courbe est inclinée et reste, pour le reste, exactement telle que dessinée.
@@ -63,7 +85,7 @@ caption: En pointillé : la même courbe, corrigée.
 ```facts
 Se place sur: Les deux nœuds d’extrémité d’un segment de courbe
 Repère: Ligne jaune le long de la courbe
-Prime sur: Le [point fixe](#fix-point) et le [flux de courbe](#curve-flow) de cette courbe
+Prime sur: Le [point fixe](#fix-point), le [flux de courbe](#curve-flow) et le réglage de [courbe centrale](#spine) de cette courbe
 ```
 
 ## Piège à encre {#inktrap}

@@ -7,6 +7,8 @@
 Hält einen Punkt an seinem Platz.
 ## [Kurvenfluss](#curve-flow) | curve-flow
 Ändert, wie Italify eine kurze Kurve weiterdenkt.
+## [Rückgrat](#spine) | spine
+Steuert, wie Kurven mit Wendepunkt umgeformt werden.
 ## [Keine Kurvenkorrektur](#no-curve-correction) | no-curve-correction | N
 Eine Kurve nur neigen.
 ## [Inktrap](#inktrap) | inktrap | I
@@ -52,6 +54,26 @@ Kennzeichen: Türkise Raute, sobald angepasst
 Entfernen: [[⌫]] oder *Kurvenfluss zurücksetzen*
 ```
 
+## Rückgrat {#spine}
+
+Kurven mit einem Wendepunkt werden manchmal anders korrigiert als erwartet. Mit dem Tag *Rückgrat* lassen sie sich genauer steuern.
+
+```figure spine
+caption: Über die Linie lässt sich das Rückgrat steuern. Rechts gestrichelt: das Rückgrat bei 100 %.
+```
+
+```facts
+Geeignet für: Eine Kurve, die sich erst in die eine, dann in die andere Richtung biegt, mit oder ohne Punkte dazwischen. Nicht für quadratische Kurven.
+Anpassen: Einen Punkt oder Anfasser des Rückgrats auswählen und eines der beiden Enden der Linie ziehen. Oder auf ein Ende klicken und [[↑]] [[↓]] für 1 % drücken, mit [[⇧]] für 10 %. Sind beide Seiten des Rückgrats ausgewählt, dreht eine Linie beide.
+Standard: 100 %. In der Nähe rastet die Linie dort ein.
+Kennzeichen: Türkise Raute, sobald angepasst
+Entfernen: [[⌫]] oder *Rückgrat zurücksetzen*
+```
+
+```more Master und Export
+- Jeder Master behält seinen eigenen Wert. [Beim Export](filter#export) erhält eine Instanz zwischen Mastern einen Wert dazwischen; ein Master ohne eigenen Wert zählt als 100 %.
+```
+
 ## Keine Kurvenkorrektur {#no-curve-correction}
 
 Die Kurve wird geneigt und bleibt sonst genau so, wie sie gezeichnet ist.
@@ -63,7 +85,7 @@ caption: Gestrichelt: dieselbe Kurve, korrigiert.
 ```facts
 Geeignet für: Beide Endpunkte eines Kurvensegments
 Kennzeichen: Gelbe Linie entlang der Kurve
-Hat Vorrang vor: [Fixpunkt](#fix-point) und [Kurvenfluss](#curve-flow) auf dieser Kurve
+Hat Vorrang vor: [Fixpunkt](#fix-point), [Kurvenfluss](#curve-flow) und [Rückgrat](#spine) auf dieser Kurve
 ```
 
 ## Inktrap {#inktrap}

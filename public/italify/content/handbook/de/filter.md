@@ -147,7 +147,7 @@ Was weggelassen wird, erhält den Wert in Klammern.
 
 ```more Instanzen zwischen Mastern
 - Gespeicherte Parameter werden interpoliert: Auf halbem Weg zwischen einem Master mit 40 % und einem mit 100 % erhält eine Instanz 70 %. Jenseits des äußersten Masters bleiben dessen Werte unverändert.
-- Das gilt auch für die Werte eines [Fixpunkts](tags#fix-point), eines [Kurvenflusses](tags#curve-flow) (sofern jeder Master einen hat) und die [Einstellungen eines Strichendes](tags#terminal-settings).
+- Das gilt auch für die Werte eines [Fixpunkts](tags#fix-point), eines [Rückgrats](tags#spine), eines [Kurvenflusses](tags#curve-flow) (sofern jeder Master einen hat) und die [Einstellungen eines Strichendes](tags#terminal-settings).
 - Diagonalen und alle anderen Tags stammen vom ersten Master, aus dem die Instanz entsteht.
 - Bei Master-Credits muss jeder Master, aus dem die Instanz entsteht, [aktiviert](settings#licences) sein. Ein Pass deckt alle Instanzen ab.
 ```

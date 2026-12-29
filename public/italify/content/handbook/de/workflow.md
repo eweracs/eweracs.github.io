@@ -54,6 +54,8 @@ Ausnahmen mit den passenden [Tags](tags) anpassen:
 Festlegen, wie weit sich ein bestimmter Punkt bewegt.
 ## [Kurvenfluss](tags#curve-flow) | use-curve-flow
 Anpassen, wie kurze Kurvensegmente umgeformt werden.
+## [Rückgrat](tags#spine) | use-spine
+Steuern, wie Kurven mit Wendepunkt behandelt werden.
 ## [Inktrap](tags#inktrap) | use-inktrap | I
 Die Länge von Inktraps beibehalten.
 ## [Strichende](tags#terminal) | use-terminal | C

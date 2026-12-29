@@ -38,7 +38,7 @@ On both ends of a straight segment
 
 ```facts
 [[⌫]]: Remove what is selected: a tag, a diagonal, a corner, the links of an anchor
-[[↑]] [[↓]]: Fix Point by 1 %, Curve Flow by 0.5°. Ten times as much with [[⇧]]. Click the knob or handle first.
+[[↑]] [[↓]]: Fix Point and Spine by 1 %, Curve Flow by 0.5°. Ten times as much with [[⇧]]. Click the knob or handle first.
 [[⇧]] + drag: Move both lines of a [terminal’s Curve Flow](tags#terminal-curve-flow) in opposite directions
 ```
 

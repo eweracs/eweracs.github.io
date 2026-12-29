@@ -38,7 +38,7 @@ En los dos extremos de un segmento recto
 
 ```facts
 [[⌫]]: Quitar lo que está seleccionado: una etiqueta, una diagonal, una esquina, los vínculos de un ancla
-[[↑]] [[↓]]: Punto fijo en pasos de 1 %, flujo de curva en pasos de 0,5°. Diez veces más con [[⇧]]. Haga clic antes en el tirador.
+[[↑]] [[↓]]: Punto fijo y espina en pasos de 1 %, flujo de curva en pasos de 0,5°. Diez veces más con [[⇧]]. Haga clic antes en el tirador.
 [[⇧]] + arrastrar: Mover en sentidos opuestos las dos líneas del [flujo de curva de una terminación](tags#terminal-curve-flow)
 ```
 

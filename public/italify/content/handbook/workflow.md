@@ -54,6 +54,8 @@ Use the appropriate [tags](tags) to adjust exceptions:
 Control how much a specific node moves.
 ## [Curve Flow](tags#curve-flow) | use-curve-flow
 Adjust the transformation of short curve segments.
+## [Spine](tags#spine) | use-spine
+Control how inflecting curves transform.
 ## [Inktrap](tags#inktrap) | use-inktrap | I
 Keep ink trap lengths in place.
 ## [Terminal](tags#terminal) | use-terminal | C

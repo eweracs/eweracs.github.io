@@ -147,7 +147,7 @@ Anything you leave out takes the value in brackets.
 
 ```more Instances between masters
 - Saved parameters are interpolated: halfway between a master at 40 % and one at 100 %, an instance gets 70 %. Beyond the outermost master, its values stay as they are.
-- So are the amounts of a [Fix Point](tags#fix-point), a [Curve Flow](tags#curve-flow) (when every master has one) and a [terminal’s settings](tags#terminal-settings).
+- So are the amounts of a [Fix Point](tags#fix-point), a [Spine](tags#spine), a [Curve Flow](tags#curve-flow) (when every master has one) and a [terminal’s settings](tags#terminal-settings).
 - Diagonals and all other tags come from the first master the instance is made from.
 - With master credits, every master the instance is made from has to be [activated](settings#licences). A time pass covers all instances.
 ```

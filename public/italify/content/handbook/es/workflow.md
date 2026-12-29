@@ -54,6 +54,8 @@ Use las [etiquetas](tags) adecuadas para ajustar las excepciones:
 Controle cuánto se mueve un nodo concreto.
 ## [Flujo de curva](tags#curve-flow) | use-curve-flow
 Ajuste la transformación de los segmentos de curva cortos.
+## [Espina](tags#spine) | use-spine
+Controle cómo se transforman las curvas con inflexión.
 ## [Trampa de tinta](tags#inktrap) | use-inktrap | I
 Conserve la longitud de las trampas de tinta.
 ## [Terminación](tags#terminal) | use-terminal | C

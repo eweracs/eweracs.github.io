@@ -38,7 +38,7 @@ Auf beiden Enden eines geraden Segments
 
 ```facts
 [[⌫]]: Entfernen, was ausgewählt ist: einen Tag, eine Diagonale, eine Ecke, die Verknüpfungen eines Ankers
-[[↑]] [[↓]]: Fixpunkt um 1 %, Kurvenfluss um 0,5°. Mit [[⇧]] das Zehnfache. Vorher auf den Griff klicken.
+[[↑]] [[↓]]: Fixpunkt und Rückgrat um 1 %, Kurvenfluss um 0,5°. Mit [[⇧]] das Zehnfache. Vorher auf den Griff klicken.
 [[⇧]] + ziehen: Beide Linien beim [Kurvenfluss eines Strichendes](tags#terminal-curve-flow) in entgegengesetzte Richtungen bewegen
 ```
 

@@ -43,7 +43,7 @@ Every **mutating** call returns an `ItalifyResult`:
 
 Refusals are **returned, not raised**, by default. Set `italify.strict = True` (module-wide) or pass `strict=True` to a single call to make a refusal raise `ItalifyError` (carrying the same `.reason` / `.message`) instead. Read calls return plain values – lists, tuples, or booleans.
 
-Every mutating call is **one undo step**. Most accept an `all_masters=True` keyword that fans the change out to compatible layers of the glyph in the same step – the scripted equivalent of the tool’s [[⌥]] modifier; incompatible layers are skipped.
+Every mutating call is **one undo step**. Most accept an `all_masters=True` keyword that fans the change out to compatible layers of the glyph in the same step – the scripted equivalent of the tool’s [[⌥]] modifier; incompatible layers are skipped, and so are masters that read that kind of data from another master ([linked masters](handbook/sync-masters#linked-masters)).
 
 ## Quick start {#quick-start}
 
@@ -234,37 +234,40 @@ Whether a node carries the [Inktrap](handbook/tags#inktrap) tag. The tag sits on
 
 - `bool` – `True` when the tag is set
 
-**`terminal(node)`**
+**`terminal(node, other=None)`**
 
 The [Terminal](handbook/tags#terminal) override for the segment `node` bounds. The tag sits on both endpoints, so either identifies the segment.
 
 *Parameters:*
 
 - `node` (`GSNode`) – the node to query (this verb takes no `layer`)
+- `other` (`GSNode`, optional) – the segment’s other end. A node between two terminals has a tag for each; this says which one is meant
 
 *Returns:*
 
 - `bool | None` – `True` (force-terminal), `False` (opt out), or `None` (no override – auto detection decides)
 
-**`terminal_angle(node)`** · **`terminal_position(node)`**
+**`terminal_angle(node, other=None)`** · **`terminal_position(node, other=None)`**
 
 A terminal’s [own angle / position](handbook/tags#terminal-settings) – the value that replaces the filter’s *Keep terminals → Angle* / *Position* for the one terminal `node` bounds. Like the Terminal tag, each sits on both endpoints, so either identifies the terminal.
 
 *Parameters:*
 
 - `node` (`GSNode`) – the node to query (these verbs take no `layer`)
+- `other` (`GSNode`, optional) – the terminal’s other end, as for `terminal`
 
 *Returns:*
 
 - `float | None` – the stored value (angle `0 … 1`; position `−1 … 2`, where `0` is where the curve correction carries the cut and `1` where a plain slant puts it), or `None` when the terminal follows the filter
 
-**`terminal_curve_flow(node)`**
+**`terminal_curve_flow(node, other=None)`**
 
 A terminal’s [Curve Flow](handbook/tags#terminal-settings). Italify sets it automatically – the two extreme lines as far apart as the stroke is thick, following the outline – and each side can be moved off that. Like the other terminal values, it sits on both endpoints, so either identifies the terminal.
 
 *Parameters:*
 
 - `node` (`GSNode`) – the node to query (this verb takes no `layer`)
+- `other` (`GSNode`, optional) – the terminal’s other end, as for `terminal`
 
 *Returns:*
 
@@ -929,7 +932,6 @@ When a write is refused, `result.reason` is one of these machine codes (`result.
 | `lockedHandle` | Those handles stay extras while both ends of their curve belong to the diagonal. |
 | `handleWithoutOncurve` | Handles can only become extras when the on-curve node they belong to is part of the diagonal – select that node too. |
 | `notFound` | No matching diagonal, anchor, or node was found on the layer. |
-| `trialBlocked` | The action requires a licensed copy of Italify. |
 | `masterNotActivated` | The layer’s master hasn’t been activated with a licence credit. |
 | `notCurveSegment` | The two nodes must be on-curve endpoints of the same curve segment, with at least one off-curve between them. |
 | `notInktrapSegment` | The two nodes must be directly-connected, unsmooth on-curve endpoints of a straight segment. |

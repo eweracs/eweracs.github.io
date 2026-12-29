@@ -54,6 +54,8 @@ Traitez les exceptions avec les [balises](tags) appropriées :
 Déterminez de combien un nœud donné se déplace.
 ## [Flux de courbe](tags#curve-flow) | use-curve-flow
 Ajustez la transformation des segments de courbe courts.
+## [Courbe centrale](tags#spine) | use-spine
+Contrôlez la transformation des courbes à inflexion.
 ## [Piège à encre](tags#inktrap) | use-inktrap | I
 Conservez la longueur des pièges à encre.
 ## [Terminaison](tags#terminal) | use-terminal | C

@@ -38,7 +38,7 @@ Sur les deux extrémités d’un segment droit
 
 ```facts
 [[⌫]]: Supprimer ce qui est sélectionné : une balise, une diagonale, un coin, les liens d’une ancre
-[[↑]] [[↓]]: Point fixe par pas de 1 %, flux de courbe par pas de 0,5°. Dix fois plus avec [[⇧]]. Cliquez d’abord sur la pastille ou la poignée.
+[[↑]] [[↓]]: Point fixe et courbe centrale par pas de 1 %, flux de courbe par pas de 0,5°. Dix fois plus avec [[⇧]]. Cliquez d’abord sur la pastille ou la poignée.
 [[⇧]] + glisser: Déplacer les deux lignes du [flux de courbe d’une terminaison](tags#terminal-curve-flow) dans des sens opposés
 ```
 

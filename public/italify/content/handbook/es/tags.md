@@ -7,6 +7,8 @@
 Mantiene un nodo en su sitio.
 ## [Flujo de curva](#curve-flow) | curve-flow
 Cambia cómo prolonga Italify una curva corta.
+## [Espina](#spine) | spine
+Controla cómo se transforman las curvas con inflexión.
 ## [Sin corrección de curva](#no-curve-correction) | no-curve-correction | N
 Solo inclina una curva.
 ## [Trampa de tinta](#inktrap) | inktrap | I
@@ -52,6 +54,26 @@ Marca: Rombo turquesa, una vez ajustado
 Quitar: [[⌫]] o *Restablecer flujo de curva*
 ```
 
+## Espina {#spine}
+
+Las curvas con una inflexión pueden corregirse de forma inesperada. La etiqueta *Espina* le da un control adicional.
+
+```figure spine
+caption: Ajuste la línea para controlar la espina. Línea discontinua a la derecha: la espina al 100 %.
+```
+
+```facts
+Se coloca en: Una curva que gira primero hacia un lado y luego hacia el otro, con o sin nodos intermedios. No en curvas cuadráticas.
+Ajustar: Seleccione un nodo o un manejador de la espina y arrastre cualquiera de los extremos de la línea. O haga clic en uno y presione [[↑]] [[↓]] para 1 %, con [[⇧]] para 10 %. Con los dos lados de la espina seleccionados, una sola línea gira ambos.
+Por defecto: 100 %. La línea se ajusta ahí al acercarse.
+Marca: Rombo turquesa, una vez ajustada
+Quitar: [[⌫]] o *Restablecer espina*
+```
+
+```more Másteres y exportación
+- Cada máster conserva su propio valor. [Al exportar](filter#export), una instancia entre másteres recibe un valor intermedio; un máster sin valor propio cuenta como 100 %.
+```
+
 ## Sin corrección de curva {#no-curve-correction}
 
 La curva se inclina y, por lo demás, se queda exactamente como está dibujada.
@@ -63,7 +85,7 @@ caption: Línea discontinua: la misma curva, corregida.
 ```facts
 Se coloca en: Los dos nodos finales de un segmento de curva
 Marca: Línea amarilla a lo largo de la curva
-Prevalece sobre: El [punto fijo](#fix-point) y el [flujo de curva](#curve-flow) de esa curva
+Prevalece sobre: El [punto fijo](#fix-point), el [flujo de curva](#curve-flow) y la [espina](#spine) de esa curva
 ```
 
 ## Trampa de tinta {#inktrap}

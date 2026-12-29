@@ -12,7 +12,7 @@ Handles that overshoot cause inflections you don’t want.
 ## Connected paths | path-connected
 A smooth shoulder should be one path with its stem.
 ## No inflection nodes | path-inflection
-An *s* usually comes out better without nodes in its spine.
+An *s* doesn’t need nodes in its spine.
 ```
 
 ```facts

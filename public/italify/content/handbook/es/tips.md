@@ -12,7 +12,7 @@ Los manejadores demasiado largos causan inflexiones no deseadas.
 ## Trazados conectados | path-connected
 Un hombro suave debe formar un solo trazado con su asta.
 ## Sin nodos de inflexión | path-inflection
-Una *s* suele quedar mejor sin nodos en su espina.
+Una *s* no necesita nodos en su espina.
 ```
 
 ```facts
