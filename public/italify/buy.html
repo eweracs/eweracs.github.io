@@ -140,12 +140,13 @@
 		background: var(--color-muted);
 	}
 	.choice-card:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
-	/* A filled tick in the corner of the chosen card. */
+	/* A filled tick on the corner of the chosen card – centred on the
+	   rounded corner itself, so it is clear of the name at every width. */
 	.choice-card[aria-checked="true"]::after {
 		content: "";
 		position: absolute;
-		top: 16px;
-		right: 16px;
+		top: -9px;
+		right: -9px;
 		width: 22px;
 		height: 22px;
 		border-radius: var(--rounded-full);
