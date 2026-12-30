@@ -35,7 +35,7 @@ window.ITALIFY_STRINGS = {
 		/* ---- The chapters ---- */
 		"Italify Handbook": ["Italify-Handbuch", "Manuel d’Italify", "Manual de Italify"],
 		"Installation": ["Installation", "Installation", "Instalación"],
-		"A typical workflow": ["Typischer Arbeitsablauf", "Un flux de travail type", "Un flujo de trabajo típico"],
+		"A typical workflow": ["Typischer Arbeitsablauf", "Exemple de flux de travail", "Un flujo de trabajo típico"],
 		"The filter": ["Der Filter", "Le filtre", "El filtro"],
 		"The tagger": ["Der Tagger", "Le Tagger", "El Tagger"],
 		"Diagonals": ["Diagonalen", "Diagonales", "Diagonales"], // also in the figures

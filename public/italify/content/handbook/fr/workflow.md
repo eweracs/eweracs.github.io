@@ -1,4 +1,4 @@
-# Un flux de travail type {#workflow}
+# Exemple de flux de travail {#workflow}
 
 @lede Italify s’utilise à n’importe quelle étape de votre projet et vous évite de faire deux fois le même travail.
 

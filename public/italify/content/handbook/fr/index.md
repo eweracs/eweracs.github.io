@@ -1,11 +1,11 @@
 # Manuel d’Italify
 
-@lede Vous découvrez Italify ? Commencez par la [présentation](../), puis suivez le [flux de travail type](workflow).
+@lede Vous découvrez Italify ? Commencez par la [présentation](../), puis suivez l’[exemple de flux de travail](workflow).
 
 ```tiles
 ## [Installation](installation) | installation
 Installer Italify et le trouver dans Glyphs.
-## [Un flux de travail type](workflow) | workflow
+## [Exemple de flux de travail](workflow) | workflow
 Du romain à l’italique, étape par étape.
 ## [Le filtre](filter) | filter
 [Paramètres](filter#parameters), [enregistrement](filter#saving-parameters), [exportation](filter#export).
