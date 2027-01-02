@@ -6,13 +6,15 @@ caption: Font in use: [MNKY Wilson](https://mnkytype.com/wilson).
 [Get Italify](buy) primary
 ```
 
-## A corrected oblique in an instant {#overview}
+## Full speed, full control {#overview}
 
-The Glyphs plugin is available directly from the Plugin Manager in Glyphs 3 and Glyphs 4, and is licensed per master or per time period. I am happy to give you a demo, in person or by video: hello<span class="email-italify"></span>
+A Glyphs plugin that allows for rapid development of obliques, while leaving you in full control. Keep your obliques in sync with your upright masters and generate updated obliques in an instant.
+
+Questions? Ask on the forum or get in touch: hello<span class="email-italify"></span>
 
 ```buttons
-[Read the handbook](handbook/) primary
-[See the Python API](python-api)
+[Join the forum](https://italify.discourse.group) primary
+[Read the handbook](handbook/)
 ```
 
 ```screenshot wide
@@ -90,6 +92,8 @@ We used Italify on a custom project – with striking results. In general, it cr
 Italify can be licensed per master or per time period.
 
 **Are you a student or working on a minority script?** Get in touch directly for free masters credits covering your complete project.
+
+hello<span class="email-italify"></span>
 
 ```buttons
 [Buy Italify](buy) primary
